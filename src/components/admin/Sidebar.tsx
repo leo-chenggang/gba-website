@@ -1,0 +1,100 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
+
+const navGroups = [
+  {
+    group: '内容管理',
+    items: [
+      { label: '仪表盘',   href: '/admin',         icon: '📊' },
+      { label: '首页管理', href: '/admin/home',     icon: '🏠' },
+      { label: '关于我们', href: '/admin/about',    icon: '🏢' },
+      { label: '服务内容', href: '/admin/services', icon: '⚕️' },
+      { label: '团队管理', href: '/admin/team',     icon: '👥' },
+      { label: '新闻管理', href: '/admin/news',     icon: '📰' },
+      { label: '合作伙伴', href: '/admin/partners', icon: '🤝' },
+      { label: '药品中心', href: '/admin/pharmacy', icon: '💊' },
+    ],
+  },
+  {
+    group: '系统',
+    items: [
+      { label: '客户留言', href: '/admin/messages', icon: '💬' },
+      { label: '媒体库',   href: '/admin/media',    icon: '🖼️' },
+      { label: '全局设置', href: '/admin/settings', icon: '⚙️' },
+    ],
+  },
+]
+
+export default function Sidebar() {
+  const pathname = usePathname()
+  const router = useRouter()
+
+  const handleLogout = async () => {
+    await fetch('/api/auth', { method: 'DELETE' })
+    router.push('/admin/login')
+  }
+
+  const isActive = (href: string) =>
+    href === '/admin' ? pathname === '/admin' : pathname.startsWith(href)
+
+  return (
+    <aside className="w-64 min-h-screen bg-[#0A2647] text-white flex flex-col">
+
+      {/* ── Logo ── */}
+      <div className="px-6 py-5 border-b border-white/10 flex items-center gap-3">
+        <div className="w-9 h-9 rounded-lg bg-[#C9A84C] flex items-center justify-center font-bold text-[#0A2647] text-base shrink-0">
+          G
+        </div>
+        <div>
+          <p className="font-bold text-sm leading-tight">GBA Life Science</p>
+          <p className="text-[11px] text-white/45">后台管理系统</p>
+        </div>
+      </div>
+
+      {/* ── Nav ── */}
+      <nav className="flex-1 px-3 py-4 overflow-y-auto">
+        {navGroups.map(({ group, items }) => (
+          <div key={group} className="mb-6">
+            <p className="ml-3 mb-1.5 text-[10px] font-semibold tracking-widest uppercase text-white/35">
+              {group}
+            </p>
+            <ul className="space-y-0.5">
+              {items.map((item) => {
+                const active = isActive(item.href)
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-all duration-150 ${
+                        active
+                          ? 'bg-[#C9A84C] text-[#0A2647] font-semibold'
+                          : 'text-white/70 hover:bg-white/10 hover:text-white'
+                      }`}
+                    >
+                      <span className="text-base leading-none">{item.icon}</span>
+                      {item.label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      {/* ── Logout ── */}
+      <div className="p-3 border-t border-white/10">
+        <button
+          onClick={handleLogout}
+          className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm text-white/60 hover:bg-white/10 hover:text-white transition-all duration-150"
+        >
+          <span className="text-base leading-none">🚪</span>
+          退出登录
+        </button>
+      </div>
+
+    </aside>
+  )
+}

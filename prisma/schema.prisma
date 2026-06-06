@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SiteSettings {
+  id        Int  @id @default(autoincrement())
+  siteName  String   @default("GBA Life Science")
+  logoUrl   String?
+  email     String?
+  phone     String?
+  address   String?
+  weChat    String?
+  linkedIn  String?
+  aboutIntro       String?
+  aboutMilestones  String?
+  aboutCredentials String?
+  aboutCSR         String?
+  updatedAt DateTime @updatedAt
+}
+
+model HeroBanner {
+  id        Int  @id @default(autoincrement())
+  title     String
+  subtitle  String?
+  imageUrl  String?
+  linkUrl   String?
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TeamMember {
+  id          Int  @id @default(autoincrement())
+  name        String
+  nameEn      String?
+  title       String
+  titleEn     String?
+  category    String
+  photoUrl    String?
+  bio         String?
+  specialties String?
+  slug        String   @unique
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model NewsArticle {
+  id            Int   @id @default(autoincrement())
+  title         String
+  titleEn       String?
+  slug          String    @unique
+  summary       String?
+  content       String
+  coverImageUrl String?
+  category      String    @default("news")
+  published     Boolean   @default(false)
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Partner {
+  id         Int  @id @default(autoincrement())
+  name       String
+  logoUrl    String?
+  websiteUrl String?
+  category   String   @default("medical")
+  sortOrder  Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model ServiceSection {
+  id          Int  @id @default(autoincrement())
+  key         String   @unique
+  title       String
+  titleEn     String?
+  description String?
+  imageUrl    String?
+  updatedAt   DateTime @updatedAt
+}
+
+model DrugProduct {
+  id          Int  @id @default(autoincrement())
+  name        String
+  nameEn      String?
+  category    String
+  description String?
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MediaFile {
+  id        Int  @id @default(autoincrement())
+  filename  String
+  url       String
+  mimeType  String?
+  size      Int?
+  folder    String?
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

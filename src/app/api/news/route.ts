@@ -1,0 +1,37 @@
+import { NextRequest, NextResponse } from 'next/server'
+import prisma from '@/lib/prisma'
+
+// GET 获取新闻列表
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url)
+  const page  = parseInt(searchParams.get('page')  || '1')
+  const limit = parseInt(searchParams.get('limit') || '20')
+  const skip  = (page - 1) * limit
+
+  const [items, total] = await Promise.all([
+    prisma.newsArticle.findMany({
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take: limit,
+    }),
+    prisma.newsArticle.count(),
+  ])
+
+  return NextResponse.json({ items, total, page, limit })
+}
+
+// POST 新增新闻
+export async function POST(req: NextRequest) {
+  const body = await req.json()
+  const { title, slug, summary, content, coverImageUrl, category, published } = body
+
+  if (!title || !slug) {
+    return NextResponse.json({ error: '标题和 slug 为必填项' }, { status: 400 })
+  }
+
+  const article = await prisma.newsArticle.create({
+    data: { title, slug, summary, content, coverImageUrl, category, published: published ?? false },
+  })
+
+  return NextResponse.json(article, { status: 201 })
+}

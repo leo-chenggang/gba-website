@@ -1,0 +1,22 @@
+import { NextRequest, NextResponse } from 'next/server'
+import prisma from '@/lib/prisma'
+
+export async function GET() {
+  const partners = await prisma.partner.findMany({ orderBy: { sortOrder: 'asc' } })
+  return NextResponse.json(partners)
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const { name, logoUrl, websiteUrl, category, sortOrder } = body
+    if (!name) return NextResponse.json({ error: '名称为必填项' }, { status: 400 })
+    const partner = await prisma.partner.create({
+      data: { name, logoUrl, websiteUrl, category, sortOrder: sortOrder ?? 0 },
+    })
+    return NextResponse.json(partner, { status: 201 })
+  } catch (err) {
+    console.error('[POST /api/partners] Error:', err)
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}

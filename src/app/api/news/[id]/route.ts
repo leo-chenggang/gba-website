@@ -1,0 +1,56 @@
+import { NextRequest, NextResponse } from 'next/server'
+import prisma from '@/lib/prisma'
+
+type Ctx = { params: Promise<{ id: string }> }
+
+export async function GET(_: NextRequest, { params }: Ctx) {
+  const { id: rawId } = await params
+  const id = parseInt(rawId)
+  if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
+
+  const article = await prisma.newsArticle.findUnique({ where: { id } })
+  if (!article) return NextResponse.json({ error: '未找到' }, { status: 404 })
+  return NextResponse.json(article)
+}
+
+export async function PUT(req: NextRequest, { params }: Ctx) {
+  const { id: rawId } = await params
+  const id = parseInt(rawId)
+  if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
+
+  try {
+    const body = await req.json()
+    const { title, titleEn, slug, summary, content, coverImageUrl, category, published } = body
+
+    const article = await prisma.newsArticle.update({
+      where: { id },
+      data: {
+        title,
+        titleEn:      titleEn      ?? null,
+        slug,
+        summary:      summary      ?? null,
+        content:      content      ?? '',
+        coverImageUrl: coverImageUrl ?? null,
+        category:     category     ?? 'news',
+        published:    published    ?? false,
+        publishedAt:  published ? new Date() : null,
+      },
+    })
+    return NextResponse.json(article)
+  } catch (err) {
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}
+
+export async function DELETE(_: NextRequest, { params }: Ctx) {
+  const { id: rawId } = await params
+  const id = parseInt(rawId)
+  if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
+
+  try {
+    await prisma.newsArticle.delete({ where: { id } })
+    return NextResponse.json({ success: true })
+  } catch (err) {
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}
