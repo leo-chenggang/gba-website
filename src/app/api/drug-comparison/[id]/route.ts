@@ -1,0 +1,42 @@
+import { NextRequest, NextResponse } from 'next/server'
+import prisma from '@/lib/prisma'
+
+// PUT — 更新對照條目
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await params
+    const body = await req.json()
+    const { genericName, genericNameEn, cnBrandName, cnPrice, hkBrandName, hkPrice, category, sortOrder, isActive } = body
+
+    const item = await prisma.drugComparison.update({
+      where: { id: parseInt(id) },
+      data: {
+        genericName,
+        genericNameEn,
+        cnBrandName,
+        cnPrice,
+        hkBrandName,
+        hkPrice,
+        category,
+        sortOrder,
+        isActive,
+      },
+    })
+    return NextResponse.json(item)
+  } catch (err) {
+    console.error('[PUT /api/drug-comparison]', err)
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}
+
+// DELETE — 刪除對照條目
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await params
+    await prisma.drugComparison.delete({ where: { id: parseInt(id) } })
+    return NextResponse.json({ success: true })
+  } catch (err) {
+    console.error('[DELETE /api/drug-comparison]', err)
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}

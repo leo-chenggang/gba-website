@@ -3,6 +3,7 @@ import HeroBanner from '@/components/frontend/HeroBanner'
 import StatsCounter from '@/components/frontend/StatsCounter'
 import ServiceCard from '@/components/frontend/ServiceCard'
 import PartnerLogo from '@/components/frontend/PartnerLogo'
+import DrugComparisonTable from '@/components/frontend/DrugComparisonTable'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,6 +15,8 @@ export default async function HomePage() {
   return (
     <>
       <HeroBanner />
+
+      <DrugComparisonTable />
 
       <StatsCounter />
 

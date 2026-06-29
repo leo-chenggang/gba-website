@@ -15,6 +15,7 @@ const navGroups = [
       { label: '新闻管理', href: '/admin/news',     icon: '📰' },
       { label: '合作伙伴', href: '/admin/partners', icon: '🤝' },
       { label: '药品中心', href: '/admin/pharmacy', icon: '💊' },
+      { label: '药品对照', href: '/admin/drug-comparison', icon: '📋' },
     ],
   },
   {
