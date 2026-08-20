@@ -17,7 +17,7 @@ export default function NewsCard({ title, summary, coverImageUrl, category, publ
     >
       <div className="bg-gray-50 overflow-hidden flex items-center justify-center h-48">
         {coverImageUrl ? (
-          <img loading="lazy" src={coverImageUrl} alt={title} className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+          <img loading="lazy" decoding="async" src={coverImageUrl} alt={title} className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300" />
         ) : (
           <span className="text-gray-300 text-4xl">📰</span>
         )}

@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
@@ -34,7 +34,7 @@ export default async function PrescriptionPage() {
                 <div key={p.id} className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-all flex gap-4">
                   <div className="shrink-0 w-20 h-20 bg-gray-50 rounded-xl overflow-hidden">
                     {p.imageUrl ? (
-                      <img loading="lazy" src={p.imageUrl} alt={p.name} className="w-full h-full object-contain" />
+                      <img loading="lazy" decoding="async" src={p.imageUrl} alt={p.name} className="w-full h-full object-contain" />
                     ) : (
                       <div className="flex items-center justify-center h-full text-2xl text-gray-300">💊</div>
                     )}

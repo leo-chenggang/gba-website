@@ -1,8 +1,9 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 600
 
 import prisma from '@/lib/prisma'
 import TeamCard from '@/components/frontend/TeamCard'
 import TeamTabs from '@/components/frontend/TeamTabs'
+import PageBanner from '@/components/frontend/PageBanner'
 import Link from 'next/link'
 
 export default async function TeamPage() {
@@ -19,12 +20,7 @@ export default async function TeamPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-3">专家团队</h1>
-          <p className="text-gray-300">汇聚大湾区顶级医疗专家</p>
-        </div>
-      </section>
+      <PageBanner title="专业团队" subtitle="Greater Bay Area Medical Experts" />
 
       <TeamTabs current="all" />
 

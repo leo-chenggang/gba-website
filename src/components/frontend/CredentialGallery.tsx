@@ -26,7 +26,7 @@ export default function CredentialGallery({ credentials }: { credentials: Creden
               <>
                 <div className="min-h-[200px] max-h-64 bg-gray-50 flex items-center justify-center overflow-hidden">
                   <img
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     src={c.imageUrl}
                     alt={c.name}
                     className="max-w-full max-h-60 object-contain group-hover:scale-105 transition-transform duration-300"

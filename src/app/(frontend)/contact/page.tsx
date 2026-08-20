@@ -1,19 +1,15 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 import prisma from '@/lib/prisma'
 import ContactForm from '@/components/frontend/ContactForm'
+import PageBanner from '@/components/frontend/PageBanner'
 
 export default async function ContactPage() {
   const settings = await prisma.siteSettings.findFirst()
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-3">联系我们</h1>
-          <p className="text-gray-300">期待与您沟通</p>
-        </div>
-      </section>
+      <PageBanner title="联系我们" subtitle="Get in Touch" />
 
       <section className="py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

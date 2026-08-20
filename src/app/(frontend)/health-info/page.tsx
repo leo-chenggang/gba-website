@@ -1,8 +1,9 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 600
 
 import prisma from '@/lib/prisma'
 import NewsCard from '@/components/frontend/NewsCard'
 import NewsCategoryTabs from '@/components/frontend/NewsCategoryTabs'
+import PageBanner from '@/components/frontend/PageBanner'
 
 export default async function HealthInfoPage() {
   const latest = await prisma.newsArticle.findMany({
@@ -13,12 +14,7 @@ export default async function HealthInfoPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-3">健康资讯</h1>
-          <p className="text-gray-300">最新医疗动态与健康知识</p>
-        </div>
-      </section>
+      <PageBanner title="健康资讯" subtitle="Health Information & News" />
 
       <NewsCategoryTabs current="全部" />
 

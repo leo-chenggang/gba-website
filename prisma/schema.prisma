@@ -135,3 +135,20 @@ model ContactMessage {
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+
+model HkfcpProduct {
+  id         Int      @id
+  name       String
+  price      Int      @default(0)
+  salePrice  Int?
+  type       String   @default("簡單")
+  inStock    Boolean  @default(true)
+  categories String   @default("")
+  attributes String   @default("")
+  source     String   @default("HKFCP")
+  rating     Float?
+  reviews    Int?
+  specs      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

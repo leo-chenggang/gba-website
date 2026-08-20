@@ -1,19 +1,15 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 import prisma from '@/lib/prisma'
 import AboutTabs from '@/components/frontend/AboutTabs'
+import PageBanner from '@/components/frontend/PageBanner'
 
 export default async function AboutPage() {
   const settings = await prisma.siteSettings.findFirst()
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-3">公司简介</h1>
-          <p className="text-gray-300">关于大湾区生命科技</p>
-        </div>
-      </section>
+      <PageBanner title="关于我们" subtitle="About Greater Bay Area Life Science" />
       <AboutTabs current="company" />
       <section className="py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

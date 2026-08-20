@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import prisma from '@/lib/prisma'
 import { notFound } from 'next/navigation'
@@ -20,7 +20,7 @@ export default async function ServiceDetailPage() {
       <section className="py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {service.imageUrl && (
-            <img loading="lazy" src={service.imageUrl} alt={service.title} className="w-full rounded-xl mb-8 max-h-80 object-contain" />
+            <img loading="lazy" decoding="async" src={service.imageUrl} alt={service.title} className="w-full rounded-xl mb-8 max-h-80 object-contain" />
           )}
           <div className="prose max-w-none text-gray-600 leading-relaxed whitespace-pre-wrap">
             {service.description || '内容完善中。'}

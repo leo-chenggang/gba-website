@@ -1,7 +1,8 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
+import PageBanner from '@/components/frontend/PageBanner'
 
 export default async function PharmacyPage() {
   const products = await prisma.drugProduct.findMany({
@@ -11,12 +12,7 @@ export default async function PharmacyPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-3">药品中心</h1>
-          <p className="text-gray-300">大湾区跨境药品服务</p>
-        </div>
-      </section>
+      <PageBanner title="药品中心" subtitle="Cross-border Pharmacy Services" />
 
       <section className="py-8 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -44,7 +40,7 @@ export default async function PharmacyPage() {
                 <div key={p.id} className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-all flex gap-4">
                   <div className="shrink-0 w-20 h-20 bg-gray-50 rounded-xl overflow-hidden">
                     {p.imageUrl ? (
-                      <img loading="lazy" src={p.imageUrl} alt={p.name} className="w-full h-full object-contain" />
+                      <img loading="lazy" decoding="async" src={p.imageUrl} alt={p.name} className="w-full h-full object-contain" />
                     ) : (
                       <div className="flex items-center justify-center h-full text-2xl text-gray-300">💊</div>
                     )}

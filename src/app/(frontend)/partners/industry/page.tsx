@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
@@ -34,7 +34,7 @@ export default async function IndustryPartnersPage() {
                 const card = (
                   <div className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-all text-center">
                     {p.logoUrl ? (
-                      <img loading="lazy" src={p.logoUrl} alt={p.name} className="h-16 w-auto mx-auto mb-3 object-contain" />
+                      <img loading="lazy" decoding="async" src={p.logoUrl} alt={p.name} className="h-16 w-auto mx-auto mb-3 object-contain" />
                     ) : (
                       <div className="h-16 flex items-center justify-center text-gray-300 text-3xl mb-3">🏢</div>
                     )}

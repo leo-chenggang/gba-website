@@ -4,8 +4,9 @@ import StatsCounter from '@/components/frontend/StatsCounter'
 import ServiceCard from '@/components/frontend/ServiceCard'
 import PartnerLogo from '@/components/frontend/PartnerLogo'
 import DrugComparisonTable from '@/components/frontend/DrugComparisonTable'
+import ProductSearch from '@/components/frontend/ProductSearch'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 30
 
 export default async function HomePage() {
   const services = await prisma.serviceSection.findMany({
@@ -17,6 +18,7 @@ export default async function HomePage() {
       <HeroBanner />
 
       <DrugComparisonTable />
+      <ProductSearch />
 
       <StatsCounter />
 

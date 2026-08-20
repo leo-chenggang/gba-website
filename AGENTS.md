@@ -1,5 +1,33 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# GBA官网 (gbalifescience.cn) · 栈项目
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+> 港医网官方网站 · Next.js 14+ · Prisma 5 · Ant Design 5
+> 版本: v2.0 | 更新: 2026-07-22 | 总架构师: 程刚
+
+## 技术栈
+- Frontend: Next.js 14 App Router + React 18 + Ant Design 5 + Tailwind CSS
+- Backend: Next.js API Routes
+- Database: PostgreSQL + Prisma 5 (10 models)
+- Cache: Redis
+- Deploy: Tencent Cloud
+
+## 自动加载技能
+
+| 技能 | 触发条件 | 用途 |
+|------|---------|------|
+| chief-architect | 始终 | 6企对齐·ADR·技术选型 |
+| unified-dev-orchestrator | 开发任务 | 81角色×14阶段 |
+| code-intelligence-unified | 代码分析 | 代码图谱·影响面 |
+| gba-website-deployment | 部署 | TencentOS 部署 |
+| open-seo-monitor | SEO | 关键词·排名·反向链接 |
+| api-security-audit | 安全 | API 端点审计 |
+| frontend-root-cause-audit | 审计 | 前端全根因 |
+| deep-governance-audit | 治理 | 深度治理·依赖热力 |
+| fullstack-root-cause-audit | 全栈 | 全栈逐模块审计 |
+| data-privacy-law | 合规 | PIPL·隐私合规 |
+
+## Prisma 模型
+SiteSettings · HeroBanner · TeamMember · NewsArticle · Partner · ServiceSection · DrugProduct · MediaFile · ContactMessage · HkfcpProduct
+
+## 文档索引
+- 栈配置: stack-manifest.json
+- 部署: deploy/ (TencentOS)

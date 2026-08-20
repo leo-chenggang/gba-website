@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 600
 
 import prisma from '@/lib/prisma'
 import { notFound } from 'next/navigation'
@@ -32,7 +32,7 @@ export default async function TeamDetailPage({
             <div className="shrink-0">
               <div className="w-48 h-48 rounded-2xl bg-gray-100 overflow-hidden flex items-center justify-center">
                 {member.photoUrl ? (
-                  <img loading="lazy" src={member.photoUrl} alt={member.name} className="max-w-full max-h-full object-contain" />
+                  <img loading="lazy" decoding="async" src={member.photoUrl} alt={member.name} className="max-w-full max-h-full object-contain" />
                 ) : (
                   <div className="flex items-center justify-center h-full text-gray-400 text-6xl">👤</div>
                 )}

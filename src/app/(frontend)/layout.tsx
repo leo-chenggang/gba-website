@@ -2,6 +2,7 @@ import CookieBanner from '@/components/frontend/CookieBanner'
 import Navbar from '@/components/frontend/Navbar'
 import Footer from '@/components/frontend/Footer'
 import AutoRefresh from '@/components/frontend/AutoRefresh'
+import ScrollToTop from '@/components/frontend/ScrollToTop'
 
 export default function FrontendLayout({
   children,
@@ -15,6 +16,7 @@ export default function FrontendLayout({
       <Footer />
       <CookieBanner />
       <AutoRefresh interval={60} />
+      <ScrollToTop />
     </>
   )
 }

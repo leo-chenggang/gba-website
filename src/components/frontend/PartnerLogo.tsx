@@ -20,7 +20,7 @@ export default async function PartnerLogo() {
             const content = (
               <div key={p.id} className="flex flex-col items-center p-4 bg-gray-50 rounded-xl hover:shadow-md transition-shadow">
                 {p.logoUrl ? (
-                  <img loading="lazy" src={p.logoUrl} alt={p.name} className="h-12 w-auto mb-2 object-contain" />
+                  <img loading="lazy" decoding="async" src={p.logoUrl} alt={p.name} className="h-12 w-auto mb-2 object-contain" />
                 ) : (
                   <div className="h-12 flex items-center justify-center text-gray-400 text-2xl mb-2">🤝</div>
                 )}

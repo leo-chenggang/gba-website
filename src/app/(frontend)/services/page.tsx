@@ -1,8 +1,9 @@
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
 import ServiceTabs from '@/components/frontend/ServiceTabs'
+import PageBanner from '@/components/frontend/PageBanner'
 
 const SERVICE_META: Record<string, { icon: string; desc: string }> = {
   teleconsultation: { icon: '🩺', desc: '连接香港专科医生与大湾区患者，提供在线视频问诊、处方开具、病历管理等一站式远程医疗服务。' },
@@ -17,12 +18,7 @@ export default async function ServicesPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-3">服务内容</h1>
-          <p className="text-gray-300">覆盖跨境医疗全流程的一站式服务</p>
-        </div>
-      </section>
+      <PageBanner title="服务内容" subtitle="One-stop Cross-border Medical Services" />
 
       <ServiceTabs current="all" />
 

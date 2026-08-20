@@ -19,7 +19,7 @@ export default function TeamCard({ name, title, category, photoUrl, specialties,
     >
       <div className="w-32 h-32 mx-auto mb-4 rounded-2xl bg-gray-100 overflow-hidden flex items-center justify-center">
         {photoUrl ? (
-          <img loading="lazy" src={photoUrl} alt={name} className="max-w-full max-h-full object-contain" />
+          <img loading="lazy" decoding="async" src={photoUrl} alt={name} className="max-w-full max-h-full object-contain" />
         ) : (
           <div className="text-gray-400 text-4xl">👤</div>
         )}
