@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import ImageUploader from '@/components/ui/ImageUploader'
+import RichTextEditor from '@/components/ui/RichTextEditor'
 
 function generateSlug(title: string) {
   const ts = Date.now()
@@ -105,10 +106,9 @@ export default function NewNewsPage() {
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">正文内容 *</label>
-          <textarea required value={form.content}
-            onChange={(e) => set('content', e.target.value)}
-            rows={10}
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y"
+          <RichTextEditor
+            value={form.content}
+            onChange={(html) => set('content', html)}
             placeholder="请输入新闻正文..."
           />
         </div>

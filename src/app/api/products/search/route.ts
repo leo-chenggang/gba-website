@@ -290,14 +290,16 @@ export async function GET(request: NextRequest) {
 
   // ── 6.5 DB 覆盖：后台编辑过的药名/图片/功能描述以数据库为准 ──
   const ids = results.map(r => parseInt(r.id)).filter(id => !isNaN(id))
-  let dbMap = new Map<number, { name: string; imageUrl: string | null; description: string | null }>()
+  const dbMap = new Map<number, { name: string; imageUrl: string | null; description: string | null }>()
   if (ids.length > 0) {
     try {
       const dbProducts = await prisma.hkfcpProduct.findMany({
         where: { id: { in: ids } },
         select: { id: true, name: true, imageUrl: true, description: true },
       })
-      dbMap = new Map(dbProducts.map(p => [p.id, p]))
+      for (const p of dbProducts) {
+        dbMap.set(p.id, { name: p.name, imageUrl: p.imageUrl, description: p.description })
+      }
     } catch (err) {
       console.error('[products/search] DB overlay failed:', err)
     }
