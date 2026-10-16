@@ -11,6 +11,7 @@ interface Settings {
   address:  string
   weChat:   string
   linkedIn: string
+  icpNumber: string
 }
 
 const defaultSettings: Settings = {
@@ -21,6 +22,7 @@ const defaultSettings: Settings = {
   address:  '',
   weChat:   '',
   linkedIn: '',
+  icpNumber: '',
 }
 
 export default function SettingsPage() {
@@ -156,6 +158,22 @@ export default function SettingsPage() {
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
               placeholder="https://linkedin.com/company/..."
             />
+          </div>
+        </div>
+
+        {/* ── 网站备案 ── */}
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4">
+          <h3 className="text-sm font-semibold text-gray-700 border-b border-gray-100 pb-3">网站备案</h3>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">ICP 备案号</label>
+            <input
+              value={form.icpNumber}
+              onChange={(e) => set('icpNumber', e.target.value)}
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              placeholder="例如：粤ICP备XXXXXXXX号"
+            />
+            <p className="text-xs text-gray-400 mt-1">内地网站备案号，将显示在网站底部并链接至工信部备案系统</p>
           </div>
         </div>
 

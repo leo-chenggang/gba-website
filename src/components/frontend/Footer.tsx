@@ -124,6 +124,20 @@ export default async function Footer() {
             </Link>
           </div>
         </div>
+
+        {/* 備案號（內地網站備案） */}
+        {settings?.icpNumber && (
+          <div className="pt-4 text-center">
+            <a
+              href="https://beian.miit.gov.cn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-gray-500 hover:text-gray-300 transition-colors"
+            >
+              {settings.icpNumber}
+            </a>
+          </div>
+        )}
       </div>
     </footer>
   )
