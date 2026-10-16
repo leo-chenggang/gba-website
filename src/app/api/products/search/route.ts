@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import * as fs from 'fs'
 import * as path from 'path'
+import prisma from '@/lib/prisma'
 
 // ══════════════════════════════════════════
 // Types
@@ -287,12 +288,33 @@ export async function GET(request: NextRequest) {
     score: Math.round(s.score * 10000) / 10000,
   }))
 
+  // ── 6.5 DB 覆盖：后台编辑过的药名/图片/功能描述以数据库为准 ──
+  const ids = results.map(r => parseInt(r.id)).filter(id => !isNaN(id))
+  let dbMap = new Map<number, { name: string; imageUrl: string | null; description: string | null }>()
+  if (ids.length > 0) {
+    try {
+      const dbProducts = await prisma.hkfcpProduct.findMany({
+        where: { id: { in: ids } },
+        select: { id: true, name: true, imageUrl: true, description: true },
+      })
+      dbMap = new Map(dbProducts.map(p => [p.id, p]))
+    } catch (err) {
+      console.error('[products/search] DB overlay failed:', err)
+    }
+  }
+  const finalResults = results.map(r => {
+    const db = dbMap.get(parseInt(r.id))
+    return db
+      ? { ...r, name: db.name, imageUrl: db.imageUrl, description: db.description }
+      : { ...r, imageUrl: null, description: null }
+  })
+
   // ── 7. Facets ──
   const allCandidates = combined.map(s => s.idx)
   const facets = countFacets(allCandidates, index)
 
   return NextResponse.json({
-    results,
+    results: finalResults,
     total: prioritized.length,
     query: rawQ,
     facets,

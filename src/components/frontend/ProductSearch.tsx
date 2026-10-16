@@ -12,6 +12,8 @@ interface SearchResult {
   in_stock: boolean
   type: string
   score: number
+  imageUrl?: string | null
+  description?: string | null
 }
 
 export default function ProductSearch() {
@@ -131,8 +133,18 @@ export default function ProductSearch() {
                       onClick={() => setOpen(false)}
                     >
                       <div className="flex items-start gap-3">
+                        {r.imageUrl ? (
+                          <img src={r.imageUrl} alt={r.name} className="w-10 h-10 rounded-lg object-contain bg-gray-50 shrink-0" />
+                        ) : (
+                          <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center shrink-0">
+                            <span className="text-gray-300 text-xs">💊</span>
+                          </div>
+                        )}
                         <div className="flex-1 min-w-0">
                           <div className="text-sm font-semibold text-gray-800 truncate">{r.name}</div>
+                          {r.description && (
+                            <div className="text-xs text-gray-500 truncate mt-0.5">{r.description}</div>
+                          )}
                           <div className="flex flex-wrap gap-1 mt-1">
                             {r.categories.slice(0, 3).map((cat) => (
                               <span key={cat} className="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded">
