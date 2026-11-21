@@ -24,6 +24,7 @@ const navGroups = [
     items: [
       { label: '客户留言', href: '/admin/messages', icon: '💬' },
       { label: '媒体库',   href: '/admin/media',    icon: '🖼️' },
+      { label: '合规模块', href: '/admin/compliance', icon: '🔒' },
       { label: '全局设置', href: '/admin/settings', icon: '⚙️' },
     ],
   },

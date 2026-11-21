@@ -155,3 +155,49 @@ model HkfcpProduct {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 }
+
+model PartnerAccount {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String
+  companyName  String
+  accessCode   String    @unique
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  accessLogs   ComplianceAccessLog[]
+}
+
+model ComplianceAccessLog {
+  id               Int            @id @default(autoincrement())
+  partnerAccountId Int
+  partnerAccount   PartnerAccount @relation(fields: [partnerAccountId], references: [id])
+  ip               String?
+  userAgent        String?
+  action           String
+  createdAt        DateTime       @default(now())
+}
+
+model ComplianceDocument {
+  id            Int      @id @default(autoincrement())
+  title         String
+  category      String
+  fileUrl       String?
+  isPlaceholder Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ComplianceSection {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  title       String
+  titleEn     String?
+  conclusion  String
+  riskLevel   String   @default("ok")
+  contentHtml String   @default("")
+  sortOrder   Int      @default(0)
+  updatedAt   DateTime @updatedAt
+}

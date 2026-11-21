@@ -31,3 +31,12 @@ SiteSettings · HeroBanner · TeamMember · NewsArticle · Partner · ServiceSec
 ## 文档索引
 - 栈配置: stack-manifest.json
 - 部署: deploy/ (TencentOS)
+
+---
+
+## 🔴 规则0: 全域治理自动加载 (v2.0)
+
+每次会话启动·切换工作区·项目上下文变化 → 自动加载:
+1. 读取 ~/.hermes/governance/constitution.md (全域宪法·含开发层铁律§1.4+代码注释铁律§1.5)
+2. 读取 ~/.hermes/governance/copilot-instructions.md (全域 AI 行为约束)
+3. 加载 universal-governance-autoload Skill (零触发词自动检测)
