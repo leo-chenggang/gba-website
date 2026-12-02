@@ -16,6 +16,21 @@ interface SearchResult {
   description?: string | null
 }
 
+// 热门搜索词（对齐 GoodRx Popular searches）
+const POPULAR_SEARCHES = ['膽固醇', '血壓', '糖尿病', '益生菌', '減重', '止痛', '生髮', '濕疹']
+
+// 关键词高亮（对齐 Algolia 高亮）
+function highlight(text: string, query: string) {
+  if (!query.trim()) return text
+  const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
+  return parts.map((part, i) =>
+    part.toLowerCase() === query.trim().toLowerCase()
+      ? <mark key={i} className="bg-[#C9A84C]/30 text-[#0A2647] font-semibold rounded px-0.5">{part}</mark>
+      : part
+  )
+}
+
 export default function ProductSearch() {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<SearchResult[]>([])
@@ -72,7 +87,6 @@ export default function ProductSearch() {
       e.preventDefault()
       setSelectedIdx((prev) => Math.max(prev - 1, -1))
     } else if (e.key === 'Enter' && selectedIdx >= 0) {
-      // Could redirect to product detail page
       setOpen(false)
     } else if (e.key === 'Escape') {
       setOpen(false)
@@ -111,6 +125,22 @@ export default function ProductSearch() {
             )}
           </div>
 
+          {/* 热门搜索词（query 为空时显示） */}
+          {!query && (
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs text-gray-400">热门搜索：</span>
+              {POPULAR_SEARCHES.map((term) => (
+                <button
+                  key={term}
+                  onClick={() => { setQuery(term); inputRef.current?.focus() }}
+                  className="px-3 py-1 rounded-full text-xs text-[#0A2647] bg-white border border-gray-200 hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+          )}
+
           {/* Results dropdown */}
           {open && (
             <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-200 max-h-96 overflow-y-auto z-50">
@@ -141,9 +171,9 @@ export default function ProductSearch() {
                           </div>
                         )}
                         <div className="flex-1 min-w-0">
-                          <div className="text-sm font-semibold text-gray-800 truncate">{r.name}</div>
+                          <div className="text-sm font-semibold text-gray-800 truncate">{highlight(r.name, query)}</div>
                           {r.description && (
-                            <div className="text-xs text-gray-500 truncate mt-0.5">{r.description}</div>
+                            <div className="text-xs text-gray-500 truncate mt-0.5">{highlight(r.description, query)}</div>
                           )}
                           <div className="flex flex-wrap gap-1 mt-1">
                             {r.categories.slice(0, 3).map((cat) => (
@@ -158,6 +188,9 @@ export default function ProductSearch() {
                             </span>
                           </div>
                         </div>
+                        {r.price > 0 && (
+                          <div className="text-sm font-bold text-[#0A2647] shrink-0">HK${r.price}</div>
+                        )}
                       </div>
                     </div>
                   ))}

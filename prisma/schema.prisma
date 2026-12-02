@@ -114,18 +114,22 @@ model MediaFile {
 }
 
 model DrugComparison {
-  id            Int     @id @default(autoincrement())
-  genericName   String
-  genericNameEn String?
-  cnBrandName   String
-  cnPrice       String?
-  hkBrandName   String
-  hkPrice       String?
-  category      String
-  sortOrder     Int     @default(0)
-  isActive      Boolean @default(true)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id              Int     @id @default(autoincrement())
+  genericName     String
+  genericNameEn   String?
+  cnBrandName     String
+  cnPrice         String?
+  hkBrandName     String
+  hkPrice         String?
+  hkRegNo         String?          // 香港注册编号
+  activeIngredient String?         // 活性成分（英文）
+  dosage          String?          // 剂量/规格
+  indication      String?          // 适应症
+  category        String
+  sortOrder       Int     @default(0)
+  isActive        Boolean @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 model ContactMessage {

@@ -19,7 +19,8 @@ const CATEGORIES = ['降压药', '降脂药', '降糖药', '呼吸系统', '其�
 
 const EMPTY_FORM = {
   genericName: '', genericNameEn: '', cnBrandName: '', cnPrice: '',
-  hkBrandName: '', hkPrice: '', category: '降压药', sortOrder: 0,
+  hkBrandName: '', hkPrice: '', hkRegNo: '', activeIngredient: '', dosage: '', indication: '',
+  category: '降压药', sortOrder: 0,
 }
 
 export default function DrugComparisonAdminPage() {
@@ -140,6 +141,30 @@ export default function DrugComparisonAdminPage() {
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
           </div>
           <div>
+            <label className="block text-xs text-gray-500 mb-1">香港注册编号</label>
+            <input value={addForm.hkRegNo} onChange={e => setAF('hkRegNo', e.target.value)}
+              placeholder="如：HK-33731"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+          </div>
+          <div>
+            <label className="block text-xs text-gray-500 mb-1">活性成分（英文）</label>
+            <input value={addForm.activeIngredient} onChange={e => setAF('activeIngredient', e.target.value)}
+              placeholder="如：amlodipine (as besilate)"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+          </div>
+          <div>
+            <label className="block text-xs text-gray-500 mb-1">剂量/规格</label>
+            <input value={addForm.dosage} onChange={e => setAF('dosage', e.target.value)}
+              placeholder="如：5mg"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+          </div>
+          <div>
+            <label className="block text-xs text-gray-500 mb-1">适应症</label>
+            <input value={addForm.indication} onChange={e => setAF('indication', e.target.value)}
+              placeholder="如：高血压；慢性稳定型心绞痛"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+          </div>
+          <div>
             <label className="block text-xs text-gray-500 mb-1">分类 *</label>
             <select value={addForm.category} onChange={e => setAF('category', e.target.value)}
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]">
@@ -203,6 +228,18 @@ export default function DrugComparisonAdminPage() {
                               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">香港参考价</label>
                             <input value={editForm.hkPrice || ''} onChange={e => setEditForm({ ...editForm, hkPrice: e.target.value })}
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                          <div><label className="block text-xs font-medium text-gray-600 mb-1">香港注册编号</label>
+                            <input value={editForm.hkRegNo || ''} onChange={e => setEditForm({ ...editForm, hkRegNo: e.target.value })}
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                          <div><label className="block text-xs font-medium text-gray-600 mb-1">活性成分</label>
+                            <input value={editForm.activeIngredient || ''} onChange={e => setEditForm({ ...editForm, activeIngredient: e.target.value })}
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                          <div><label className="block text-xs font-medium text-gray-600 mb-1">剂量/规格</label>
+                            <input value={editForm.dosage || ''} onChange={e => setEditForm({ ...editForm, dosage: e.target.value })}
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                          <div><label className="block text-xs font-medium text-gray-600 mb-1">适应症</label>
+                            <input value={editForm.indication || ''} onChange={e => setEditForm({ ...editForm, indication: e.target.value })}
                               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">分类</label>
                             <select value={editForm.category} onChange={e => setEditForm({ ...editForm, category: e.target.value })}

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 
-const CATEGORIES = ['降压药', '降脂药', '降糖药', '呼吸系统', '其他']
+const CATEGORIES = ['降压药', '心血管药', '降糖药', '降尿酸/抗炎', '骨松药', '女性健康', '男性健康', '呼吸系统', '消化系统', '其他']
 
 // GET — 取得所有藥品對照（支持 ?category= 篩選）
 export async function GET(req: NextRequest) {
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { genericName, genericNameEn, cnBrandName, cnPrice, hkBrandName, hkPrice, category, sortOrder } = body
+    const { genericName, genericNameEn, cnBrandName, cnPrice, hkBrandName, hkPrice, hkRegNo, activeIngredient, dosage, indication, category, sortOrder } = body
 
     if (!genericName || !cnBrandName || !hkBrandName || !category) {
       return NextResponse.json({ error: '化学通用名、内地商品名、香港商品名、分类为必填项' }, { status: 400 })
@@ -35,6 +35,10 @@ export async function POST(req: NextRequest) {
         cnPrice:       cnPrice       ?? null,
         hkBrandName,
         hkPrice:       hkPrice       ?? null,
+        hkRegNo:       hkRegNo       ?? null,
+        activeIngredient: activeIngredient ?? null,
+        dosage:        dosage        ?? null,
+        indication:    indication    ?? null,
         category,
         sortOrder:     sortOrder     ?? 0,
       },

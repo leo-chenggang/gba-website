@@ -6,7 +6,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   try {
     const { id } = await params
     const body = await req.json()
-    const { genericName, genericNameEn, cnBrandName, cnPrice, hkBrandName, hkPrice, category, sortOrder, isActive } = body
+    const { genericName, genericNameEn, cnBrandName, cnPrice, hkBrandName, hkPrice, hkRegNo, activeIngredient, dosage, indication, category, sortOrder, isActive } = body
 
     const item = await prisma.drugComparison.update({
       where: { id: parseInt(id) },
@@ -17,6 +17,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         cnPrice,
         hkBrandName,
         hkPrice,
+        hkRegNo,
+        activeIngredient,
+        dosage,
+        indication,
         category,
         sortOrder,
         isActive,
