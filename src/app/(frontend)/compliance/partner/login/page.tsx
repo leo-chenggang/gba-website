@@ -47,7 +47,7 @@ export default function PartnerLoginPage() {
             G
           </div>
           <h1 className="text-xl font-bold text-gray-800">合作方合规模块</h1>
-          <p className="text-sm text-gray-400 mt-1">港医网 · 授权账号登录</p>
+          <p className="text-sm text-gray-400 mt-1">港壹医 · 授权账号登录</p>
         </div>
 
         {/* 登录方式切换 */}

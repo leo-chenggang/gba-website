@@ -1,0 +1,26 @@
+import { NextRequest, NextResponse } from 'next/server'
+import prisma from '@/lib/prisma'
+
+export async function GET() {
+  const packages = await prisma.rightPackage.findMany({ orderBy: { sortOrder: 'asc' } })
+  return NextResponse.json(packages)
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const { key, type, title, titleEn, fit, services, drugRx, supplement, tagline, ageRange, icon, sortOrder } = body
+    if (!key) return NextResponse.json({ error: 'key 为必填项' }, { status: 400 })
+    if (!title) return NextResponse.json({ error: '名称为必填项' }, { status: 400 })
+    const pkg = await prisma.rightPackage.create({
+      data: {
+        key, type: type || 'disease', title, titleEn, fit, services,
+        drugRx, supplement, tagline, ageRange, icon, sortOrder: sortOrder ?? 0,
+      },
+    })
+    return NextResponse.json(pkg, { status: 201 })
+  } catch (err) {
+    console.error('[POST /api/rights] Error:', err)
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}

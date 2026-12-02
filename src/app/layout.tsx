@@ -4,23 +4,23 @@ import "./globals.css"
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.gbalifescience.cn"),
   title: {
-    default: "GBA Life Science — 大湾区生命科技",
-    template: "%s | GBA Life Science",
+    default: "港壹醫 — 大湾区生命科技",
+    template: "%s | 港壹醫",
   },
   description: "连接粤港澳大湾区优质医疗资源，提供香港医生跨境远程问诊、香港原产地药品配送、健康管理、内地药品香港注册上市辅导等一站式医疗服务。",
   keywords: "大湾区, 粤港澳, 跨境医疗, 远程问诊, 药品配送, 香港医生, 互联网医院, 健康管理",
-  authors: [{ name: "GBA Life Science" }],
+  authors: [{ name: "港壹醫 · 大湾区生命科技" }],
   openGraph: {
     type: "website",
     locale: "zh_HK",
-    siteName: "GBA Life Science",
-    title: "GBA Life Science — 连接大湾区优质医疗资源",
+    siteName: "港壹醫",
+    title: "港壹醫 — 连接大湾区优质医疗资源",
     description: "跨境远程问诊、药品配送、健康管理一站式医疗服务",
     images: "/images/og-image.jpg",
   },
   twitter: {
     card: "summary_large_image",
-    title: "GBA Life Science — 连接大湾区优质医疗资源",
+    title: "港壹醫 — 连接大湾区优质医疗资源",
     description: "跨境远程问诊、药品配送、健康管理一站式医疗服务",
   },
   robots: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "MedicalOrganization",
-  "name": "GBA Life Science 港醫港藥",
+  "name": "港壹醫",
   "alternateName": "大湾区生命科技 · 信興互聯網醫院",
   "url": "https://www.gbalifescience.cn",
   "logo": "https://www.gbalifescience.cn/uploads/logo/de20d785-8f82-49b8-8874-4e9a785d4bee.png",
@@ -53,7 +53,7 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "GBA Life Science 港醫港藥",
+  "name": "港壹醫",
   "url": "https://www.gbalifescience.cn",
   "inLanguage": "zh-HK",
 }

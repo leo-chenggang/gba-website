@@ -1,0 +1,27 @@
+import { NextRequest, NextResponse } from 'next/server'
+import prisma from '@/lib/prisma'
+
+// 前台只返回启用的相关网站（软删过滤 isActive）
+export async function GET() {
+  const sites = await prisma.relatedSite.findMany({
+    where: { isActive: true },
+    orderBy: { sortOrder: 'asc' },
+  })
+  return NextResponse.json(sites)
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const { name, nameEn, domain, url, description, sortOrder } = body
+    if (!name) return NextResponse.json({ error: '名称为必填项' }, { status: 400 })
+    if (!url) return NextResponse.json({ error: '链接地址为必填项' }, { status: 400 })
+    const site = await prisma.relatedSite.create({
+      data: { name, nameEn, domain, url, description, sortOrder: sortOrder ?? 0 },
+    })
+    return NextResponse.json(site, { status: 201 })
+  } catch (err) {
+    console.error('[POST /api/related-sites] Error:', err)
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}

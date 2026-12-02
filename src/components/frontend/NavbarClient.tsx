@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import LanguageSwitcher from './LanguageSwitcher'
 
 interface Props {
   siteName: string
@@ -37,6 +38,10 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
             ))}
           </nav>
 
+          <div className="hidden lg:flex items-center gap-3 ml-2">
+            <LanguageSwitcher />
+          </div>
+
           {/* Mobile toggle */}
           <button
             onClick={() => setOpen(!open)}
@@ -67,6 +72,9 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
                 {link.label}
               </Link>
             ))}
+            <div className="px-4 py-3">
+              <LanguageSwitcher />
+            </div>
           </nav>
         )}
       </div>

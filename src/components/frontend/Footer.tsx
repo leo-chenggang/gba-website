@@ -4,6 +4,7 @@ import prisma from '@/lib/prisma'
 export default async function Footer() {
   const settings = await prisma.siteSettings.findFirst()
   const siteName = settings?.siteName || 'GBA Life Science'
+  const sites = await prisma.relatedSite.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } })
 
   const navColumns = [
     {
@@ -108,6 +109,26 @@ export default async function Footer() {
             ))}
           </div>
         </div>
+
+        {/* 相關網站（GBALS 生態 · 數據驅動） */}
+        {sites.length > 0 && (
+          <div className="mt-10 pt-6 border-t border-white/10">
+            <h4 className="text-sm font-semibold mb-4 text-gray-100 tracking-wide">相关网站</h4>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {sites.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  {s.name} <span className="text-xs text-gray-600">({s.domain})</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* 底層：版權 + 法律鏈接 */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">

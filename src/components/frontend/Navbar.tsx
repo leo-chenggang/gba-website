@@ -7,6 +7,9 @@ export default async function Navbar() {
 
   const links = [
     { href: '/', label: '首页' },
+    { href: '/rights', label: '慢病权益包' },
+    { href: '/smart-health', label: '数智家医' },
+    { href: '/platform', label: '平台介绍' },
     { href: '/about', label: '关于我们' },
     { href: '/services', label: '服务' },
     { href: '/team', label: '团队' },

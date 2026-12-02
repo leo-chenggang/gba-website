@@ -14,7 +14,7 @@ export default function ComplianceAdminPage() {
     <div>
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-gray-800">合规模块管理</h2>
-        <p className="text-sm text-gray-500 mt-1">港医网合作方合规模块 · 授权账号 · 证明文件 · 章节内容</p>
+        <p className="text-sm text-gray-500 mt-1">港壹医合作方合规模块 · 授权账号 · 证明文件 · 章节内容</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {items.map((it) => (

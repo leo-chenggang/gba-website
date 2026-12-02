@@ -18,7 +18,7 @@ const SECTIONS = [
   { key: 'ch3',  num: '三', title: '《药品管理法实施条例》第四十八条', risk: 'ok', concl: '个人自用跨境药品通道具备「法律＋行政法规」双层依据，以「自用」与「合理数量」两项原则为边界。' },
   { key: 'ch4',  num: '四', title: '清关实操：五步执行与材料流转', risk: 'ok', concl: '将「人、病、药、审、运」五个环节串联，每一份申报均有对应材料支撑，实现各环节留痕。' },
   { key: 'ch5',  num: '五', title: '信兴互联网医院资质与诊疗边界', risk: 'ok', concl: '信兴是香港医生接入内地合规体系的关键节点，使香港医生能在内地法律框架内合法接诊、开方。' },
-  { key: 'ch6',  num: '六', title: '独立体系：与「港澳药械通」的区分', risk: 'red', concl: '港医网走「个人自用药品跨境申报」独立通道，与「港澳药械通」是两套不同体系，不得混同表述。' },
+  { key: 'ch6',  num: '六', title: '独立体系：与「港澳药械通」的区分', risk: 'red', concl: '港壹医走「个人自用药品跨境申报」独立通道，与「港澳药械通」是两套不同体系，不得混同表述。' },
   { key: 'ch7',  num: '七', title: '医生内地行医权：法律论证', risk: 'ok', concl: '接诊医生经短期执业备案在内地合法接诊开方，非「无资格行医」，是两条执业路径的依法衔接。' },
   { key: 'ch8',  num: '八', title: '内地执业权形成：备案流程与条件', risk: 'ok', concl: '内地行医权由四项法定条件叠加形成，四者齐备处方方具内地合规效力。' },
   { key: 'ch9',  num: '九', title: '双轨处方：两地处方的法律定位', risk: 'ok', concl: '同一医生依同一病历开具双轨处方，避免药品与剂量错配，是整条服务链成立的前提。' },
@@ -156,7 +156,7 @@ export default function ComplianceDoc({ companyName }: { companyName: string }) 
           <button onClick={() => setDrawerOpen(true)} className="md:hidden text-[#C9A84C] text-xl leading-none">☰</button>
           <div className="w-8 h-8 rounded-lg bg-[#C9A84C] text-[#0A2647] font-extrabold flex items-center justify-center text-sm">G</div>
           <div>
-            <p className="font-semibold text-[14px] leading-tight">港医网合作方合规说明</p>
+            <p className="font-semibold text-[14px] leading-tight">港壹医合作方合规说明</p>
             <p className="text-[11px] text-white/50">{companyName} · v5.1 · 机密</p>
           </div>
         </div>
@@ -186,7 +186,7 @@ export default function ComplianceDoc({ companyName }: { companyName: string }) 
           {/* 封面 */}
           <div className="relative overflow-hidden bg-gradient-to-br from-[#0A2647] via-[#0d3060] to-[#123c6b] text-white rounded-2xl p-6 md:p-12 mb-6">
             <div className="text-[13px] text-white/60 tracking-wide mb-4">大湾区生命科技有限公司 · GBA LIFE TECHNOLOGY CO., LTD.</div>
-            <h1 className="text-2xl md:text-4xl font-extrabold leading-tight">港医网合作方<br />合规说明</h1>
+            <h1 className="text-2xl md:text-4xl font-extrabold leading-tight">港壹医合作方<br />合规说明</h1>
             <p className="mt-3 text-[13px] md:text-[14px] text-white/70">香港注册医生远程复诊 · 香港注册药房合规配药 · 个人自用跨境药品申报通道</p>
             <div className="inline-flex items-center gap-1.5 mt-5 bg-red-700 text-white text-[12px] font-bold px-3.5 py-1.5 rounded-full">🔒 机密 · 仅供合作方内部参考</div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-6">
@@ -296,7 +296,7 @@ function SectionOne() {
     <section data-ch="ch1" className="bg-white border border-gray-200 rounded-2xl p-5 md:p-8 mb-6">
       <ChapterHead num="一" title="摘要与五方责任架构" en="Summary & Five-Party Responsibility Structure" />
       <ConclusionBar risk="ok" concl="五项职能分属五个有资质主体，平台运营方不从事诊疗、不销售药品、不接触药品货款，实现责任隔离。" />
-      <p className="text-[14px] text-gray-600 leading-relaxed">本文件面向拟与港医网开展合作的机构，就合作方最关切的四项问题作出书面说明：<b className="text-[#0A2647]">平台为何合规、信兴互联网医院资质的特殊性、接诊医生缘何可在内地行医、服务范围为何及于全国</b>。全文以现行有效法律法规为依据，逐项标注法规全称与条款。</p>
+      <p className="text-[14px] text-gray-600 leading-relaxed">本文件面向拟与港壹医开展合作的机构，就合作方最关切的四项问题作出书面说明：<b className="text-[#0A2647]">平台为何合规、信兴互联网医院资质的特殊性、接诊医生缘何可在内地行医、服务范围为何及于全国</b>。全文以现行有效法律法规为依据，逐项标注法规全称与条款。</p>
       <h3 className="text-[15px] font-bold text-[#0A2647] mt-6 mb-3">核心结论</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {[
@@ -465,9 +465,9 @@ function SectionSix() {
   return (
     <section data-ch="ch6" className="bg-white border border-gray-200 rounded-2xl p-5 md:p-8 mb-6">
       <ChapterHead num="六" title="独立体系：与「港澳药械通」的区分" en='Distinct from "HK-Macau Drug Connect"' />
-      <ConclusionBar risk="red" concl="港医网走「个人自用药品跨境申报」独立通道，与「港澳药械通」是两套不同体系，不得混同表述。" />
-      <p className="text-[14px] text-gray-600 leading-relaxed">须明确区分：港医网走的是「个人自用药品跨境申报」独立通道，与「港澳药械通」是两套不同的政策体系与业务路径，不得混同表述。</p>
-      <Table head={['对比维度','港医网（本平台）','港澳药械通']} card
+      <ConclusionBar risk="red" concl="港壹医走「个人自用药品跨境申报」独立通道，与「港澳药械通」是两套不同体系，不得混同表述。" />
+      <p className="text-[14px] text-gray-600 leading-relaxed">须明确区分：港壹医走的是「个人自用药品跨境申报」独立通道，与「港澳药械通」是两套不同的政策体系与业务路径，不得混同表述。</p>
+      <Table head={['对比维度','港壹医（本平台）','港澳药械通']} card
         rows={[
           [<b className="text-[#0A2647]" key="a">政策依据</b>,'《药品管理法实施条例》第48条：个人自用、合理数量','指定医疗机构进口临床急需药品/器械的政策安排'],
           [<b className="text-[#0A2647]" key="b">适用主体</b>,'患者个人','指定的医疗机构'],
@@ -475,7 +475,7 @@ function SectionSix() {
           [<b className="text-[#0A2647]" key="d">监管侧重</b>,'海关个人物品进境管理＋自用合理性认定','医疗机构进口审批与临床使用监管'],
           [<b className="text-[#0A2647]" key="e">业务性质</b>,'面向个人的跨境药品服务通道','面向医疗机构的临床急需药械进口'],
         ]} />
-      <Note tone="warn"><b>◆ 表述纪律</b><ul className="ml-4 mt-1 space-y-1"><li>对外沟通中不得将港医网表述为「港澳药械通体系」或「依托药械通通道」。</li><li>港医网是依据《药品管理法实施条例》第48条建立的独立个人自用跨境药品申报体系。</li><li>两者在政策依据、适用主体、药品去向三个层面均不相同。</li></ul></Note>
+      <Note tone="warn"><b>◆ 表述纪律</b><ul className="ml-4 mt-1 space-y-1"><li>对外沟通中不得将港壹医表述为「港澳药械通体系」或「依托药械通通道」。</li><li>港壹医是依据《药品管理法实施条例》第48条建立的独立个人自用跨境药品申报体系。</li><li>两者在政策依据、适用主体、药品去向三个层面均不相同。</li></ul></Note>
     </section>
   )
 }
@@ -563,7 +563,7 @@ function SectionTen() {
     <section data-ch="ch10" className="bg-white border border-gray-200 rounded-2xl p-5 md:p-8 mb-6">
       <ChapterHead num="十" title="服务范围：面向全国患者的依据" en="Service Scope: Nationwide" />
       <ConclusionBar risk="ok" concl="服务面向全国符合复诊条件的患者，不以户籍或常住地为准入条件，不提供首诊。" />
-      <p className="text-[14px] text-gray-600 leading-relaxed">港医网的服务对象并非「在内地生活的香港人」，而是全国范围内符合复诊条件的患者。其依据在于：服务载体是内地持牌医疗机构，接诊医生已完成内地执业备案。</p>
+      <p className="text-[14px] text-gray-600 leading-relaxed">港壹医的服务对象并非「在内地生活的香港人」，而是全国范围内符合复诊条件的患者。其依据在于：服务载体是内地持牌医疗机构，接诊医生已完成内地执业备案。</p>
       <LawBlock name="《互联网诊疗管理办法（试行）》第五条" meta="部门规章（规范性文件）">
         <p className="text-gray-800">「医疗机构开展互联网诊疗活动，应当符合医疗管理相关法律法规和诊疗规范。」</p>
         <p className="text-gray-600 text-[13px] mt-2"><b className="text-[#0A2647]">本平台适用：</b>服务以持牌互联网医院为载体开展，不以户籍或常住地作为准入条件。</p>
@@ -661,7 +661,7 @@ function SectionApp1() {
     <section data-ch="app1" className="bg-white border border-gray-200 rounded-2xl p-5 md:p-8 mb-6">
       <ChapterHead num="附一" title="跨境支付：不占个人外汇额度" en="Appendix 1: Cross-Border Payment" />
       <ConclusionBar risk="ok" concl="蚂蚁国际（持牌）凭真实订单电子信息办理结售汇，不占用个人年度5万美元便利化额度。" />
-      <p className="text-[14px] text-gray-600 leading-relaxed">港医网引入蚂蚁集团旗下蚂蚁国际（Antom／支付宝跨境支付体系）作为持牌跨境支付通道。用户端以人民币支付，结算为港币至香港持牌药房（华兴药行）账户。</p>
+      <p className="text-[14px] text-gray-600 leading-relaxed">港壹医引入蚂蚁集团旗下蚂蚁国际（Antom／支付宝跨境支付体系）作为持牌跨境支付通道。用户端以人民币支付，结算为港币至香港持牌药房（华兴药行）账户。</p>
       <Note tone="info"><b>资金流：</b>用户人民币支付 → 蚂蚁跨境支付（持牌）→ 银行端真实订单购汇 → 港币结算至香港药房账户 → 药房配药清关</Note>
       <h3 className="text-[15px] font-bold text-[#0A2647] mt-6 mb-3">「不占用个人外汇额度」的合规依据</h3>
       <Table head={['法律与监管文件','要点']} card
@@ -766,7 +766,7 @@ function SectionApp5() {
       <h3 className="text-[15px] font-bold text-[#0A2647] mb-3">可选合作模式</h3>
       <Table head={['模式','适用对象','对接内容','要点']} card
         rows={[
-          [<b className="text-[#0A2647]" key="a">API 嵌入</b>,'保险机构、健康管理平台','将问诊/处方/药品能力嵌入合作方自有入口','用户留在合作方平台，交易与合规闭环由港医网承担'],
+          [<b className="text-[#0A2647]" key="a">API 嵌入</b>,'保险机构、健康管理平台','将问诊/处方/药品能力嵌入合作方自有入口','用户留在合作方平台，交易与合规闭环由港壹医承担'],
           [<b className="text-[#0A2647]" key="b">联合运营</b>,'渠道、康养机构','共同服务客群，合作方负责用户触达与落地','合作方不诊疗、不代开方、不碰货款'],
           [<b className="text-[#0A2647]" key="c">渠道分销</b>,'药房、经销商','以合作方渠道销售合规药品服务','以正式协议约定分润、服务范围与数据责任'],
         ]} />

@@ -9,7 +9,7 @@ datasource db {
 
 model SiteSettings {
   id        Int  @id @default(autoincrement())
-  siteName  String   @default("GBA Life Science")
+  siteName  String   @default("港壹醫")
   logoUrl   String?
   email     String?
   phone     String?
@@ -200,4 +200,62 @@ model ComplianceSection {
   contentHtml String   @default("")
   sortOrder   Int      @default(0)
   updatedAt   DateTime @updatedAt
+}
+
+// 相关网站链接（GBALS 项目矩阵，可扩展）
+model RelatedSite {
+  id          Int      @id @default(autoincrement())
+  name        String
+  nameEn      String?
+  domain      String
+  url         String
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 慢病共治权益包（专治包 + 人群包）
+model RightPackage {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  type        String            // disease=慢病专治包 / people=人群关爱包
+  title       String
+  titleEn     String?
+  fit         String?           // 适合人群
+  services    String?           // 服务清单（换行分隔）
+  drugRx      String?           // 处方药配对
+  supplement  String?           // 保健品配对
+  tagline     String?           // 配搭要点
+  ageRange    String?           // 人群包年龄范围
+  icon        String?           // emoji 图标
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 处方药↔保健品配对目录（权益包底层产品数据）
+model DrugSupplementPairing {
+  id               Int      @id @default(autoincrement())
+  topic            String             // 主题（高血壓/心臟/血糖/痛風/三高/女人病/男士/女士/老年人/眼睛）
+  subTopic         String?            // 子方向/临床场景
+  drugBrand        String             // 处方药品牌中文名
+  drugName         String             // 香港注册产品名
+  regNo            String?            // 香港注册编号
+  activeIngredient String?            // 活性成分（英文）
+  genericName      String?            // 内地通用名
+  dosage           String?            // 剂量/规格
+  packaging        String?            // 包装
+  level            String   @default("POM") // 处方级别
+  risks            String?            // 主要风险/禁忌
+  supplementSpeed  String?            // SpeedMalls 保健品配对
+  supplementIsdg   String?            // iSDG 保健品配对
+  retailPrice      Int?               // SpeedMalls 零售价（HK$/组合）
+  costPrice        Int?               // SpeedMalls 成本价（HK$，35%）
+  sortOrder        Int      @default(0)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 }
