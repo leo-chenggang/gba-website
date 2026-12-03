@@ -48,7 +48,8 @@ export async function DELETE(_: NextRequest, { params }: Ctx) {
   if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
 
   try {
-    await prisma.newsArticle.delete({ where: { id } })
+    // 软删：标记 isActive=false（可恢复，对齐手册④软删 isActive）
+    await prisma.newsArticle.update({ where: { id }, data: { isActive: false } })
     return NextResponse.json({ success: true })
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 })

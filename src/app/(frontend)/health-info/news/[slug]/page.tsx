@@ -11,7 +11,7 @@ export default async function NewsDetailPage({
 }) {
   const { slug } = await params
   const article = await prisma.newsArticle.findUnique({ where: { slug } })
-  if (!article || !article.published) notFound()
+  if (!article || !article.published || !article.isActive) notFound()
 
   return (
     <div>
@@ -40,7 +40,7 @@ export default async function NewsDetailPage({
             <img
               src={article.coverImageUrl}
               alt={article.title}
-              className="w-full rounded-xl mb-8 object-contain max-h-96"
+              className="w-full rounded-xl mb-8 object-cover max-h-96"
             />
           )}
           {article.summary && (
@@ -50,7 +50,7 @@ export default async function NewsDetailPage({
           )}
           <div
             className="prose max-w-none text-gray-600 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: article.content.replace(/\n/g, '<br/>') }}
+            dangerouslySetInnerHTML={{ __html: article.content }}
           />
         </article>
       </section>

@@ -15,11 +15,13 @@ export default function NewsCard({ title, summary, coverImageUrl, category, publ
       href={`/health-info/news/${slug}`}
       className="group bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-lg hover:border-[#C9A84C]/30 transition-all"
     >
-      <div className="bg-gray-50 overflow-hidden flex items-center justify-center h-48">
+      <div className="relative bg-gray-50 overflow-hidden h-48">
         {coverImageUrl ? (
-          <img loading="lazy" decoding="async" src={coverImageUrl} alt={title} className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+          <img loading="lazy" decoding="async" src={coverImageUrl} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         ) : (
-          <span className="text-gray-300 text-4xl">📰</span>
+          <div className="w-full h-full flex items-center justify-center">
+            <span className="text-gray-300 text-4xl">📰</span>
+          </div>
         )}
       </div>
       <div className="p-5">

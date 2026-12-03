@@ -103,7 +103,7 @@ export default function DrugComparisonTable() {
                   <tr className="bg-gray-50 text-left">
                     <th className="px-4 py-3 font-semibold text-gray-600 text-xs whitespace-nowrap">化学通用名</th>
                     <th className="px-4 py-3 font-semibold text-gray-600 text-xs whitespace-nowrap">内地商品名 / 参考价</th>
-                    <th className="px-4 py-3 font-semibold text-gray-600 text-xs whitespace-nowrap">香港商品名 / 参考价</th>
+                    <th className="px-4 py-3 font-semibold text-gray-600 text-xs whitespace-nowrap">香港商品名</th>
                     <th className="px-4 py-3 font-semibold text-gray-600 text-xs whitespace-nowrap">适应症</th>
                   </tr>
                 </thead>
@@ -129,7 +129,6 @@ export default function DrugComparisonTable() {
                       {/* 香港 */}
                       <td className="px-4 py-3.5">
                         <p className="font-medium text-[#C9A84C]">{drug.hkBrandName}</p>
-                        {drug.hkPrice && <p className="text-xs text-gray-500 mt-1 whitespace-pre-line">{drug.hkPrice}</p>}
                         {drug.hkRegNo && (
                           <span className="inline-block mt-1.5 px-2 py-0.5 rounded text-[11px] bg-[#0A2647]/5 text-[#0A2647] font-medium">
                             注册号 {drug.hkRegNo}

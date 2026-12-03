@@ -1,10 +1,32 @@
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
 
-export default async function NewsListPage() {
+export const dynamic = 'force-dynamic'
+
+export default async function NewsListPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>
+}) {
+  const { category } = await searchParams
+
+  const where = {
+    isActive: true,
+    ...(category && category !== '全部' ? { category } : {}),
+  }
+
   const articles = await prisma.newsArticle.findMany({
+    where,
     orderBy: { createdAt: 'desc' },
   })
+
+  // 动态提取分类（数据驱动，新增分类无需改代码）
+  const allCategories = await prisma.newsArticle.findMany({
+    where: { isActive: true },
+    select: { category: true },
+    distinct: ['category'],
+  })
+  const categories = ['全部', ...allCategories.map((c) => c.category)]
 
   return (
     <div>
@@ -22,6 +44,23 @@ export default async function NewsListPage() {
         </Link>
       </div>
 
+      {/* 分类筛选 */}
+      <div className="flex flex-wrap gap-2 mb-4">
+        {categories.map((cat) => (
+          <Link
+            key={cat}
+            href={cat === '全部' ? '/admin/news' : `/admin/news?category=${encodeURIComponent(cat)}`}
+            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              (category || '全部') === cat
+                ? 'bg-[#0A2647] text-white'
+                : 'bg-white text-gray-600 border border-gray-200 hover:border-[#0A2647] hover:text-[#0A2647]'
+            }`}
+          >
+            {cat}
+          </Link>
+        ))}
+      </div>
+
       {/* 列表 */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         {articles.length === 0 ? (
@@ -33,6 +72,7 @@ export default async function NewsListPage() {
           <table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
+                <th className="text-left px-5 py-3 font-semibold text-gray-600 w-20">封面</th>
                 <th className="text-left px-5 py-3 font-semibold text-gray-600">标题</th>
                 <th className="text-left px-5 py-3 font-semibold text-gray-600">分类</th>
                 <th className="text-left px-5 py-3 font-semibold text-gray-600">状态</th>
@@ -43,9 +83,24 @@ export default async function NewsListPage() {
             <tbody className="divide-y divide-gray-50">
               {articles.map((a) => (
                 <tr key={a.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-5 py-4 font-medium text-gray-800 max-w-xs truncate">{a.title}</td>
-                  <td className="px-5 py-4 text-gray-500">{a.category || '—'}</td>
-                  <td className="px-5 py-4">
+                  {/* 封面缩略图 */}
+                  <td className="px-5 py-3">
+                    {a.coverImageUrl ? (
+                      <img
+                        src={a.coverImageUrl}
+                        alt={a.title}
+                        loading="lazy"
+                        className="w-14 h-10 rounded object-cover bg-gray-50"
+                      />
+                    ) : (
+                      <div className="w-14 h-10 rounded bg-gray-50 flex items-center justify-center text-gray-300">
+                        📰
+                      </div>
+                    )}
+                  </td>
+                  <td className="px-5 py-3 font-medium text-gray-800 max-w-xs truncate">{a.title}</td>
+                  <td className="px-5 py-3 text-gray-500">{a.category || '—'}</td>
+                  <td className="px-5 py-3">
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                       a.published
                         ? 'bg-green-100 text-green-700'
@@ -54,10 +109,10 @@ export default async function NewsListPage() {
                       {a.published ? '已发布' : '草稿'}
                     </span>
                   </td>
-                  <td className="px-5 py-4 text-gray-500">
+                  <td className="px-5 py-3 text-gray-500">
                     {new Date(a.createdAt).toLocaleDateString('zh-CN')}
                   </td>
-                  <td className="px-5 py-4 text-right">
+                  <td className="px-5 py-3 text-right">
                     <Link
                       href={`/admin/news/${a.id}`}
                       className="text-[#1E6FBF] hover:underline font-medium"

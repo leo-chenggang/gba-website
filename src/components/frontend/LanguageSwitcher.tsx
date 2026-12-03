@@ -16,7 +16,7 @@ function getTw2cn() {
   return tw2cn!
 }
 
-type Lang = 'cn' | 'tw'
+type Lang = 'cn' | 'tw' | 'en'
 
 // 深度遍历 DOM 文本节点做简繁转换
 function walk(node: Node, converter: (s: string) => string) {
@@ -38,13 +38,15 @@ export default function LanguageSwitcher() {
     if (saved === 'tw') {
       setLang('tw')
       walk(document.body, getCn2tw())
+    } else if (saved === 'en') {
+      setLang('en')
     }
   }, [])
 
   const switchLang = (l: Lang) => {
     if (l === lang) return
     document.cookie = `lang=${l}; path=/; max-age=31536000`
-    // 刷新页面让服务端按偏好重渲染，客户端再按偏好转换（保证一致）
+    // 刷新页面让服务端按偏好重渲染（导航英文）/客户端按偏好转换（简繁）
     location.reload()
   }
 
@@ -63,6 +65,13 @@ export default function LanguageSwitcher() {
         className={`px-2 py-1 text-xs rounded-md transition-colors ${lang === 'tw' ? 'bg-[#0A2647] text-white font-semibold' : 'text-gray-500 hover:text-[#0A2647]'}`}
       >
         繁
+      </button>
+      <button
+        onClick={() => switchLang('en')}
+        aria-label="English"
+        className={`px-2 py-1 text-xs rounded-md transition-colors ${lang === 'en' ? 'bg-[#0A2647] text-white font-semibold' : 'text-gray-500 hover:text-[#0A2647]'}`}
+      >
+        EN
       </button>
     </div>
   )

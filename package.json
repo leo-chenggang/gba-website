@@ -6,7 +6,8 @@
     "dev": "next dev -p 3110",
     "build": "next build",
     "start": "next start -p 3110",
-    "lint": "eslint"
+    "lint": "eslint",
+    "e2e": "cypress run"
   },
   "dependencies": {
     "@libsql/client": "^0.17.3",
@@ -33,6 +34,7 @@
     "prisma": "^7.8.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.6.0",
     "uuid": "^14.0.0"
   },
@@ -43,6 +45,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/uuid": "^10.0.0",
+    "cypress": "^15.21.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "tailwindcss": "^4",

@@ -7,7 +7,7 @@ import PageBanner from '@/components/frontend/PageBanner'
 
 export default async function HealthInfoPage() {
   const latest = await prisma.newsArticle.findMany({
-    where: { published: true },
+    where: { published: true, isActive: true },
     orderBy: { publishedAt: 'desc' },
     take: 6,
   })
