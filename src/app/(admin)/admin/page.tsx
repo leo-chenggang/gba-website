@@ -1,5 +1,6 @@
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
+import { Newspaper } from 'lucide-react'
 
 export default async function DashboardPage() {
   const [newsCount, teamCount, partnerCount, mediaCount] = await Promise.all([
@@ -21,7 +22,7 @@ export default async function DashboardPage() {
         <Link href="/admin/news"
           className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md hover:border-[#0A2647]/20 transition-all"
         >
-          <p className="text-3xl mb-1">📰</p>
+          <Newspaper className="w-7 h-7 mb-1 text-[#0A2647]" />
           <p className="text-2xl font-bold text-gray-800">{newsCount}</p>
           <p className="text-sm text-gray-500">新闻文章</p>
         </Link>

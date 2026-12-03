@@ -281,3 +281,16 @@ model VisitorLog {
   isBot     Boolean  @default(false) // 是否机器人/AI 爬虫（过滤）
   createdAt DateTime @default(now())
 }
+
+// 社交媒体链接（支持多个 LinkedIn/微信等，团队个人 LinkedIn 可多添加）
+model SocialLink {
+  id        Int      @id @default(autoincrement())
+  type      String            // wechat / linkedin / facebook / youtube / x / instagram
+  name      String            // 显示名（如"官方公众号"、"张医生 LinkedIn"）
+  url       String?           // 链接 URL（linkedin 等）
+  account   String?           // 账号（微信等无 URL 的）
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

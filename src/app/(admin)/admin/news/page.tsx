@@ -1,6 +1,7 @@
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
 import RestoreNewsButton from '@/components/admin/RestoreNewsButton'
+import { Newspaper } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -89,7 +90,7 @@ export default async function NewsListPage({
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         {articles.length === 0 ? (
           <div className="text-center py-16 text-gray-400">
-            <p className="text-4xl mb-3">📰</p>
+            <Newspaper className="w-10 h-10 mb-3 mx-auto text-gray-300" />
             <p className="text-sm">{showDeleted ? '回收站为空' : '暂无新闻，点击右上角发布第一篇'}</p>
           </div>
         ) : (
@@ -112,7 +113,7 @@ export default async function NewsListPage({
                       <img src={a.coverImageUrl} alt={a.title} loading="lazy"
                         className="w-14 h-10 rounded object-cover bg-gray-50" />
                     ) : (
-                      <div className="w-14 h-10 rounded bg-gray-50 flex items-center justify-center text-gray-300">📰</div>
+                      <div className="w-14 h-10 rounded bg-gray-50 flex items-center justify-center text-gray-300"><Newspaper className="w-5 h-5" /></div>
                     )}
                   </td>
                   <td className="px-5 py-3 font-medium text-gray-800 max-w-xs truncate">{a.title}</td>

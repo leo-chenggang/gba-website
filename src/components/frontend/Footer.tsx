@@ -1,10 +1,22 @@
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
+import { Mail, Phone, MapPin, Linkedin, MessageCircle, Facebook, Youtube, Twitter, Instagram } from 'lucide-react'
+
+const SOCIAL_ICONS: Record<string, any> = {
+  wechat: MessageCircle,
+  linkedin: Linkedin,
+  facebook: Facebook,
+  youtube: Youtube,
+  x: Twitter,
+  twitter: Twitter,
+  instagram: Instagram,
+}
 
 export default async function Footer() {
   const settings = await prisma.siteSettings.findFirst()
   const siteName = settings?.siteName || 'GBA Life Science'
   const sites = await prisma.relatedSite.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } })
+  const socials = await prisma.socialLink.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } })
 
   const navColumns = [
     {
@@ -50,7 +62,7 @@ export default async function Footer() {
         {/* 上層：Logo + 導航列 */}
         <div className="flex flex-col lg:flex-row gap-10">
           {/* 左側：Logo + 簡介 */}
-          <div className="lg:w-64 shrink-0">
+          <div className="lg:w-72 shrink-0">
             <div className="flex items-center gap-3 mb-4">
               {settings?.logoUrl ? (
                 <img src={settings.logoUrl} alt={siteName} className="h-8 w-auto brightness-0 invert" />
@@ -58,32 +70,60 @@ export default async function Footer() {
                 <h3 className="text-xl font-bold tracking-wide">{siteName}</h3>
               )}
             </div>
-            <p className="text-sm text-gray-300 leading-relaxed mb-4">
+            <p className="text-sm text-gray-300 leading-relaxed mb-5">
               连接粤港澳大湾区优质医疗资源，提供跨境远程问诊、药品配送、健康管理等一站式医疗服务。
             </p>
+
             {/* 聯係方式 */}
-            <ul className="space-y-1.5 text-xs text-gray-400">
+            <ul className="space-y-2 text-xs text-gray-400 mb-6">
               {settings?.email && (
-                <li className="flex items-center gap-2">
-                  <span className="text-gray-500 shrink-0">📧</span>
+                <li className="flex items-center gap-2.5">
+                  <Mail className="w-3.5 h-3.5 text-gray-500 shrink-0" />
                   <a href={`mailto:${settings.email}`} className="hover:text-white transition-colors break-all">
                     {settings.email}
                   </a>
                 </li>
               )}
               {settings?.phone && (
-                <li className="flex items-center gap-2">
-                  <span className="text-gray-500 shrink-0">📞</span>
+                <li className="flex items-center gap-2.5">
+                  <Phone className="w-3.5 h-3.5 text-gray-500 shrink-0" />
                   <span>{settings.phone}</span>
                 </li>
               )}
               {settings?.address && (
-                <li className="flex items-start gap-2">
-                  <span className="text-gray-500 shrink-0 mt-0.5">📍</span>
+                <li className="flex items-start gap-2.5">
+                  <MapPin className="w-3.5 h-3.5 text-gray-500 shrink-0 mt-0.5" />
                   <span>{settings.address}</span>
                 </li>
               )}
             </ul>
+
+            {/* 社交媒體（對齊 Mayo/Cleveland footer 社交圖標） */}
+            {socials.length > 0 && (
+              <div className="flex flex-wrap gap-2.5">
+                {socials.map((s) => {
+                  const Icon = SOCIAL_ICONS[s.type] || Linkedin
+                  const href = s.url || (s.type === 'wechat' ? undefined : s.account)
+                  const content = (
+                    <span
+                      title={s.name}
+                      className="flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+                    >
+                      <Icon className="w-4.5 h-4.5" />
+                    </span>
+                  )
+                  return href ? (
+                    <a key={s.id} href={href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                      {content}
+                    </a>
+                  ) : (
+                    <span key={s.id} title={s.name}>
+                      {content}
+                    </span>
+                  )
+                })}
+              </div>
+            )}
           </div>
 
           {/* 右側：多列導航 */}

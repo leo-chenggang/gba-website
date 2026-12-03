@@ -37,7 +37,7 @@ export default async function HeroBanner() {
       {/* 背景图片 */}
       {b.imageUrl && (
         <div className="absolute inset-0 opacity-30">
-          <img loading="lazy" decoding="async" src={b.imageUrl} alt="" className="w-full h-full object-contain" />
+          <img loading="lazy" decoding="async" src={b.imageUrl} alt="" className="w-full h-full object-cover" />
         </div>
       )}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">

@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, Home, Building2, Stethoscope, Package, Users,
   Newspaper, Handshake, Pill, Table, Link2, Search, MessageSquare,
-  Image as ImageIcon, ShieldCheck, Globe, Settings, LogOut, BarChart3,
+  Image as ImageIcon, ShieldCheck, Globe, Settings, LogOut, BarChart3, Share2,
 } from 'lucide-react'
 
 const navGroups = [
@@ -30,6 +30,7 @@ const navGroups = [
     group: '系统',
     items: [
       { label: '客户留言', href: '/admin/messages', icon: MessageSquare },
+      { label: '社交媒体', href: '/admin/social-links', icon: Share2 },
       { label: '访客分析', href: '/admin/analytics', icon: BarChart3 },
       { label: '媒体库',   href: '/admin/media',    icon: ImageIcon },
       { label: '合规模块', href: '/admin/compliance', icon: ShieldCheck },
