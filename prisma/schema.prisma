@@ -266,3 +266,16 @@ model DrugSupplementPairing {
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 }
+
+// 访客访问日志（IP 分布 + 浏览量追踪，对齐 Plausible/Umami 隐私友好分析）
+model VisitorLog {
+  id        Int      @id @default(autoincrement())
+  ip        String?           // 匿名化 IP（哈希后）
+  ipHash    String?           // IP 哈希（唯一访客识别，sha256 前 16 位）
+  country   String?           // 国家（可选 GeoIP 解析）
+  page      String            // 访问页面路径
+  userAgent String?           // User-Agent
+  referrer  String?           // 来源 URL
+  isBot     Boolean  @default(false) // 是否机器人/AI 爬虫（过滤）
+  createdAt DateTime @default(now())
+}

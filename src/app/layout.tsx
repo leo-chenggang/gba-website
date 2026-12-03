@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import "./globals.css"
+import VisitorTracker from "@/components/frontend/VisitorTracker"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.gbalifescience.cn"),
@@ -78,6 +79,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-gray-900">
+        <VisitorTracker />
         {children}
       </body>
     </html>
