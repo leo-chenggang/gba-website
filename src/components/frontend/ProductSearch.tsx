@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { Search, X, Loader2 } from 'lucide-react'
+import { Search, X, Loader2, Pill } from 'lucide-react'
 
 interface SearchResult {
   id: string
@@ -185,7 +185,7 @@ export default function ProductSearch() {
                           <img src={r.imageUrl} alt={r.name} className="w-10 h-10 rounded-lg object-contain bg-gray-50 shrink-0" />
                         ) : (
                           <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center shrink-0">
-                            <span className="text-gray-300 text-xs">💊</span>
+                            <Pill className="w-4 h-4 text-gray-300" />
                           </div>
                         )}
                         <div className="flex-1 min-w-0">

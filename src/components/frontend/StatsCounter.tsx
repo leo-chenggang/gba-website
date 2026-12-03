@@ -3,14 +3,14 @@ import prisma from '@/lib/prisma'
 export default async function StatsCounter() {
   const [teamCount, drugCount, partnerCount, serviceCount] = await Promise.all([
     prisma.teamMember.count({ where: { isActive: true } }),
-    prisma.drugProduct.count({ where: { isActive: true } }),
+    prisma.hkfcpProduct.count({ where: { inStock: true } }),
     prisma.partner.count({ where: { isActive: true } }),
     prisma.serviceSection.count(),
   ])
 
   const stats = [
     { value: teamCount, label: '医疗专家' },
-    { value: drugCount, label: '药品品类' },
+    { value: drugCount, label: '香港药品' },
     { value: partnerCount, label: '合作伙伴' },
     { value: serviceCount, label: '服务板块' },
   ]

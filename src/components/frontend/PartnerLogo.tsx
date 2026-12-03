@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import { Handshake } from 'lucide-react'
 
 export default async function PartnerLogo() {
   const partners = await prisma.partner.findMany({
@@ -22,7 +23,7 @@ export default async function PartnerLogo() {
                 {p.logoUrl ? (
                   <img loading="lazy" decoding="async" src={p.logoUrl} alt={p.name} className="h-12 w-auto mb-2 object-contain" />
                 ) : (
-                  <div className="h-12 flex items-center justify-center text-gray-400 text-2xl mb-2">🤝</div>
+                  <div className="h-12 flex items-center justify-center text-gray-300 mb-2"><Handshake className="w-8 h-8" /></div>
                 )}
                 <span className="text-xs text-gray-600 text-center">{p.name}</span>
               </div>

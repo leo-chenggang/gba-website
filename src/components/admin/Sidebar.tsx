@@ -2,33 +2,38 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import {
+  LayoutDashboard, Home, Building2, Stethoscope, Package, Users,
+  Newspaper, Handshake, Pill, Table, Link2, Search, MessageSquare,
+  Image as ImageIcon, ShieldCheck, Globe, Settings, LogOut,
+} from 'lucide-react'
 
 const navGroups = [
   {
     group: '内容管理',
     items: [
-      { label: '仪表盘',   href: '/admin',         icon: '📊' },
-      { label: '首页管理', href: '/admin/home',     icon: '🏠' },
-      { label: '关于我们', href: '/admin/about',    icon: '🏢' },
-      { label: '服务内容', href: '/admin/services', icon: '⚕️' },
-      { label: '权益包',   href: '/admin/rights',   icon: '💊' },
-      { label: '团队管理', href: '/admin/team',     icon: '👥' },
-      { label: '新闻管理', href: '/admin/news',     icon: '📰' },
-      { label: '合作伙伴', href: '/admin/partners', icon: '🤝' },
-      { label: '药品中心', href: '/admin/pharmacy', icon: '💊' },
-      { label: '药品对照', href: '/admin/drug-comparison', icon: '📋' },
-      { label: '处方药配对', href: '/admin/pairings', icon: '🔗' },
-      { label: '搜索药品', href: '/admin/products', icon: '🔍' },
+      { label: '仪表盘',   href: '/admin',         icon: LayoutDashboard },
+      { label: '首页管理', href: '/admin/home',     icon: Home },
+      { label: '关于我们', href: '/admin/about',    icon: Building2 },
+      { label: '服务内容', href: '/admin/services', icon: Stethoscope },
+      { label: '权益包',   href: '/admin/rights',   icon: Package },
+      { label: '团队管理', href: '/admin/team',     icon: Users },
+      { label: '新闻管理', href: '/admin/news',     icon: Newspaper },
+      { label: '合作伙伴', href: '/admin/partners', icon: Handshake },
+      { label: '药品中心', href: '/admin/pharmacy', icon: Pill },
+      { label: '药品对照', href: '/admin/drug-comparison', icon: Table },
+      { label: '处方药配对', href: '/admin/pairings', icon: Link2 },
+      { label: '搜索药品', href: '/admin/products', icon: Search },
     ],
   },
   {
     group: '系统',
     items: [
-      { label: '客户留言', href: '/admin/messages', icon: '💬' },
-      { label: '媒体库',   href: '/admin/media',    icon: '🖼️' },
-      { label: '合规模块', href: '/admin/compliance', icon: '🔒' },
-      { label: '相关网站', href: '/admin/related-sites', icon: '🔗' },
-      { label: '全局设置', href: '/admin/settings', icon: '⚙️' },
+      { label: '客户留言', href: '/admin/messages', icon: MessageSquare },
+      { label: '媒体库',   href: '/admin/media',    icon: ImageIcon },
+      { label: '合规模块', href: '/admin/compliance', icon: ShieldCheck },
+      { label: '相关网站', href: '/admin/related-sites', icon: Globe },
+      { label: '全局设置', href: '/admin/settings', icon: Settings },
     ],
   },
 ]
@@ -69,6 +74,7 @@ export default function Sidebar() {
             <ul className="space-y-0.5">
               {items.map((item) => {
                 const active = isActive(item.href)
+                const Icon = item.icon
                 return (
                   <li key={item.href}>
                     <Link
@@ -79,7 +85,7 @@ export default function Sidebar() {
                           : 'text-white/70 hover:bg-white/10 hover:text-white'
                       }`}
                     >
-                      <span className="text-base leading-none">{item.icon}</span>
+                      <Icon className="w-4 h-4 shrink-0" />
                       {item.label}
                     </Link>
                   </li>
@@ -96,7 +102,7 @@ export default function Sidebar() {
           onClick={handleLogout}
           className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm text-white/60 hover:bg-white/10 hover:text-white transition-all duration-150"
         >
-          <span className="text-base leading-none">🚪</span>
+          <LogOut className="w-4 h-4" />
           退出登录
         </button>
       </div>
