@@ -1,16 +1,7 @@
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
-import { Mail, Phone, MapPin, Linkedin, MessageCircle, Facebook, Youtube, Twitter, Instagram } from 'lucide-react'
-
-const SOCIAL_ICONS: Record<string, any> = {
-  wechat: MessageCircle,
-  linkedin: Linkedin,
-  facebook: Facebook,
-  youtube: Youtube,
-  x: Twitter,
-  twitter: Twitter,
-  instagram: Instagram,
-}
+import { Mail, Phone, MapPin } from 'lucide-react'
+import SocialIcon from './SocialIcon'
 
 export default async function Footer() {
   const settings = await prisma.siteSettings.findFirst()
@@ -102,14 +93,13 @@ export default async function Footer() {
             {socials.length > 0 && (
               <div className="flex flex-wrap gap-2.5">
                 {socials.map((s) => {
-                  const Icon = SOCIAL_ICONS[s.type] || Linkedin
                   const href = s.url || (s.type === 'wechat' ? undefined : s.account)
                   const content = (
                     <span
                       title={s.name}
                       className="flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
                     >
-                      <Icon className="w-4.5 h-4.5" />
+                      <SocialIcon type={s.type} className="w-4 h-4" />
                     </span>
                   )
                   return href ? (

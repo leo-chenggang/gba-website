@@ -3,17 +3,8 @@ export const revalidate = 3600
 import prisma from '@/lib/prisma'
 import ContactForm from '@/components/frontend/ContactForm'
 import PageBanner from '@/components/frontend/PageBanner'
-import { Mail, Phone, MapPin, MessageCircle, Linkedin, Facebook, Youtube, Twitter, Instagram } from 'lucide-react'
-
-const SOCIAL_ICONS: Record<string, any> = {
-  wechat: MessageCircle,
-  linkedin: Linkedin,
-  facebook: Facebook,
-  youtube: Youtube,
-  x: Twitter,
-  twitter: Twitter,
-  instagram: Instagram,
-}
+import SocialIcon from '@/components/frontend/SocialIcon'
+import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react'
 
 export default async function ContactPage() {
   const settings = await prisma.siteSettings.findFirst()
@@ -67,11 +58,10 @@ export default async function ContactPage() {
                   <h3 className="text-sm font-semibold text-gray-700 mb-4">关注我们</h3>
                   <div className="flex flex-wrap gap-3">
                     {socials.map((s) => {
-                      const Icon = SOCIAL_ICONS[s.type] || Linkedin
                       const href = s.url || undefined
                       const content = (
                         <span className="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-100 hover:border-gray-200 hover:bg-gray-50 transition-colors">
-                          <Icon className="w-4 h-4 text-[#1B6CA8]" />
+                          <SocialIcon type={s.type} className="w-4 h-4 text-[#1B6CA8]" />
                           <span className="text-xs text-gray-600">{s.name}</span>
                         </span>
                       )

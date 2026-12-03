@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Linkedin, MessageCircle, Facebook, Youtube, Twitter, Instagram, Plus, Pencil, Trash2, Check, X } from 'lucide-react'
+import SocialIcon from '@/components/frontend/SocialIcon'
+import { Plus, Pencil, Trash2 } from 'lucide-react'
 
 interface SocialLink {
   id: number
@@ -13,13 +14,13 @@ interface SocialLink {
   isActive: boolean
 }
 
-const TYPE_META: Record<string, { label: string; icon: any; color: string }> = {
-  wechat:     { label: '微信',     icon: MessageCircle, color: '#07C160' },
-  linkedin:   { label: 'LinkedIn', icon: Linkedin,      color: '#0A66C2' },
-  facebook:   { label: 'Facebook', icon: Facebook,      color: '#1877F2' },
-  youtube:    { label: 'YouTube',  icon: Youtube,       color: '#FF0000' },
-  x:          { label: 'X/Twitter',icon: Twitter,       color: '#000000' },
-  instagram:  { label: 'Instagram',icon: Instagram,     color: '#E4405F' },
+const TYPE_META: Record<string, { label: string; color: string }> = {
+  wechat:     { label: '微信',     color: '#07C160' },
+  linkedin:   { label: 'LinkedIn', color: '#0A66C2' },
+  facebook:   { label: 'Facebook', color: '#1877F2' },
+  youtube:    { label: 'YouTube',  color: '#FF0000' },
+  x:          { label: 'X/Twitter',color: '#000000' },
+  instagram:  { label: 'Instagram',color: '#E4405F' },
 }
 
 const EMPTY = { type: 'linkedin', name: '', url: '', account: '', sortOrder: 0 }
@@ -83,10 +84,9 @@ export default function SocialLinksPage() {
             <tbody className="divide-y divide-gray-50">
               {links.map((l) => {
                 const meta = TYPE_META[l.type] || TYPE_META.linkedin
-                const Icon = meta.icon
                 return (
                   <tr key={l.id} className={l.isActive ? '' : 'opacity-50'}>
-                    <td className="px-4 py-3"><Icon className="w-5 h-5" style={{ color: meta.color }} /></td>
+                    <td className="px-4 py-3" style={{ color: meta.color }}><SocialIcon type={l.type} className="w-5 h-5" /></td>
                     <td className="px-4 py-3">
                       <div className="font-medium text-gray-700">{l.name}</div>
                       <div className="text-xs text-gray-400">{meta.label}</div>
