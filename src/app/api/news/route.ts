@@ -23,14 +23,14 @@ export async function GET(req: NextRequest) {
 // POST 新增新闻
 export async function POST(req: NextRequest) {
   const body = await req.json()
-  const { title, slug, summary, content, coverImageUrl, category, published } = body
+  const { title, slug, summary, summaryEn, content, contentEn, coverImageUrl, category, published } = body
 
   if (!title || !slug) {
     return NextResponse.json({ error: '标题和 slug 为必填项' }, { status: 400 })
   }
 
   const article = await prisma.newsArticle.create({
-    data: { title, slug, summary, content, coverImageUrl, category, published: published ?? false },
+    data: { title, slug, summary, summaryEn, content, contentEn, coverImageUrl, category, published: published ?? false },
   })
 
   return NextResponse.json(article, { status: 201 })

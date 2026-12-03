@@ -59,7 +59,9 @@ model NewsArticle {
   titleEn       String?
   slug          String    @unique
   summary       String?
+  summaryEn     String?
   content       String
+  contentEn     String?
   coverImageUrl String?
   category      String    @default("news")
   published     Boolean   @default(false)

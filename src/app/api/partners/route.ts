@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 
-export async function GET() {
-  const partners = await prisma.partner.findMany({ orderBy: { sortOrder: 'asc' } })
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url)
+  const all = searchParams.get('all') === '1'
+  const partners = await prisma.partner.findMany({
+    where: all ? undefined : { isActive: true },
+    orderBy: { sortOrder: 'asc' },
+  })
   return NextResponse.json(partners)
 }
 

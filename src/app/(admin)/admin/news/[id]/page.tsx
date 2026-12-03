@@ -11,7 +11,9 @@ interface Article {
   titleEn: string | null
   slug: string
   summary: string | null
+  summaryEn: string | null
   content: string
+  contentEn: string | null
   coverImageUrl: string | null
   category: string
   published: boolean
@@ -138,11 +140,29 @@ export default function EditNewsPage() {
         </div>
 
         <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">英文摘要（English Summary）</label>
+          <textarea value={form.summaryEn || ''}
+            onChange={(e) => set('summaryEn', e.target.value)}
+            rows={2}
+            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-none"
+          />
+        </div>
+
+        <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">正文内容 *</label>
           <RichTextEditor
             value={form.content}
             onChange={(html) => set('content', html)}
             placeholder="请输入新闻正文..."
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">英文正文（English Content）</label>
+          <RichTextEditor
+            value={form.contentEn || ''}
+            onChange={(html) => set('contentEn', html)}
+            placeholder="Enter English content (optional)..."
           />
         </div>
 

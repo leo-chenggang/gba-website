@@ -21,10 +21,10 @@ export async function PUT(
   const id = parseInt(idStr)
   if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
   try {
-    const { name, logoUrl, websiteUrl, category, sortOrder } = await req.json()
+    const { name, logoUrl, websiteUrl, category, sortOrder, isActive } = await req.json()
     const partner = await prisma.partner.update({
       where: { id },
-      data: { name, logoUrl, websiteUrl, category, sortOrder: sortOrder ?? 0 },
+      data: { name, logoUrl, websiteUrl, category, sortOrder: sortOrder ?? 0, ...(isActive !== undefined ? { isActive } : {}) },
     })
     return NextResponse.json(partner)
   } catch (err) {
@@ -41,7 +41,8 @@ export async function DELETE(
   const id = parseInt(idStr)
   if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
   try {
-    await prisma.partner.delete({ where: { id } })
+    // 软删（对齐手册④软删 isActive）
+    await prisma.partner.update({ where: { id }, data: { isActive: false } })
     return NextResponse.json({ ok: true })
   } catch (err) {
     console.error('[DELETE /api/partners/[id]] Error:', err)

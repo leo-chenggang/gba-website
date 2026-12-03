@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Newspaper } from 'lucide-react'
 
 interface Props {
@@ -18,7 +19,7 @@ export default function NewsCard({ title, summary, coverImageUrl, category, publ
     >
       <div className="relative bg-gray-50 overflow-hidden h-48">
         {coverImageUrl ? (
-          <img loading="lazy" decoding="async" src={coverImageUrl} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <Image src={coverImageUrl} alt={title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-300" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <Newspaper className="w-8 h-8 text-gray-300" />

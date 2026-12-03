@@ -20,7 +20,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
 
   try {
     const body = await req.json()
-    const { title, titleEn, slug, summary, content, coverImageUrl, category, published, isActive } = body
+    const { title, titleEn, slug, summary, summaryEn, content, contentEn, coverImageUrl, category, published, isActive } = body
 
     const article = await prisma.newsArticle.update({
       where: { id },
@@ -29,7 +29,9 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
         titleEn:      titleEn      ?? null,
         slug,
         summary:      summary      ?? null,
+        summaryEn:    summaryEn    ?? null,
         content:      content      ?? '',
+        contentEn:    contentEn    ?? null,
         coverImageUrl: coverImageUrl ?? null,
         category:     category     ?? 'news',
         published:    published    ?? false,

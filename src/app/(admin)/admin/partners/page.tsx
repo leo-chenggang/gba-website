@@ -10,6 +10,7 @@ interface Partner {
   websiteUrl: string | null
   category: string | null
   sortOrder: number
+  isActive: boolean
 }
 
 const EMPTY_FORM = { name: '', logoUrl: '', websiteUrl: '', category: '医疗机构', sortOrder: 0 }
@@ -280,6 +281,20 @@ export default function PartnersPage() {
                       className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5 transition-colors"
                     >
                       编辑
+                    </button>
+                    <button
+                      onClick={async () => {
+                        await fetch(`/api/partners/${p.id}`, {
+                          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ isActive: !p.isActive }),
+                        })
+                        load()
+                      }}
+                      className={`px-3 py-1.5 text-xs font-medium border rounded-lg transition-colors ${
+                        p.isActive ? 'text-gray-500 border-gray-200 hover:bg-gray-100' : 'text-emerald-600 border-emerald-200 hover:bg-emerald-50'
+                      }`}
+                    >
+                      {p.isActive ? '禁用' : '启用'}
                     </button>
                     <button onClick={() => handleDelete(p.id)}
                       className="px-3 py-1.5 text-xs font-medium text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-colors"
