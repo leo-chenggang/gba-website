@@ -2,22 +2,33 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { ChevronDown } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
 
+interface NavChildLink {
+  href: string
+  label: string
+}
+interface NavLink {
+  href: string
+  label: string
+  children?: NavChildLink[]
+}
 interface Props {
   siteName: string
   logoUrl?: string
-  navLinks: { href: string; label: string }[]
+  navLinks: NavLink[]
 }
 
 export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
   const [open, setOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2 shrink-0" onClick={() => setOpen(false)}>
+          <Link href="/" className="flex items-center gap-2 shrink-0" onClick={() => { setOpen(false); setOpenMenu(null) }}>
             {logoUrl ? (
               <img src={logoUrl} alt={siteName} className="h-8 w-auto" />
             ) : (
@@ -25,27 +36,58 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
             )}
           </Link>
 
-          {/* Desktop nav */}
+          {/* Desktop nav（hover 下拉） */}
           <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="px-3 py-2 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 rounded-lg transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.children ? (
+                <div key={link.href} className="relative group">
+                  <Link
+                    href={link.href}
+                    className="flex items-center gap-1 px-3 py-2 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 rounded-lg transition-colors"
+                  >
+                    {link.label}
+                    <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
+                  </Link>
+                  {/* 下拉面板 */}
+                  <div className="absolute top-full left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all translate-y-1 group-hover:translate-y-0">
+                    {link.children.map((c) => (
+                      <Link
+                        key={c.href}
+                        href={c.href}
+                        className="block px-4 py-2 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 transition-colors"
+                      >
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="px-3 py-2 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 rounded-lg transition-colors"
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
           </nav>
 
           <div className="hidden lg:flex items-center gap-3 ml-2">
             <LanguageSwitcher />
+            <Link
+              href="/contact"
+              className="px-3 py-2 text-sm font-semibold text-[#0A2647] border border-[#0A2647] rounded-lg hover:bg-[#0A2647] hover:text-white transition-colors"
+            >
+              联系我们
+            </Link>
           </div>
 
           {/* Mobile toggle */}
           <button
             onClick={() => setOpen(!open)}
             className="lg:hidden p-2 text-gray-500 hover:text-[#0A2647]"
+            aria-label="菜单"
           >
             {open ? (
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -59,21 +101,54 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
           </button>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile menu（手风琴展开） */}
         {open && (
           <nav className="lg:hidden pb-4 border-t border-gray-100">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="block px-4 py-3 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 rounded-lg transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="px-4 py-3">
+            {navLinks.map((link) =>
+              link.children ? (
+                <div key={link.href}>
+                  <button
+                    onClick={() => setOpenMenu(openMenu === link.href ? null : link.href)}
+                    className="w-full flex items-center justify-between px-4 py-3 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+                  >
+                    {link.label}
+                    <ChevronDown className={`w-4 h-4 transition-transform ${openMenu === link.href ? 'rotate-180' : ''}`} />
+                  </button>
+                  {openMenu === link.href && (
+                    <div className="bg-gray-50">
+                      {link.children.map((c) => (
+                        <Link
+                          key={c.href}
+                          href={c.href}
+                          onClick={() => setOpen(false)}
+                          className="block px-8 py-2.5 text-sm text-gray-500 hover:text-[#0A2647] transition-colors"
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block px-4 py-3 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 transition-colors"
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
+            <div className="flex items-center justify-between px-4 py-3">
               <LanguageSwitcher />
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="px-3 py-1.5 text-sm font-semibold text-[#0A2647] border border-[#0A2647] rounded-lg"
+              >
+                联系我们
+              </Link>
             </div>
           </nav>
         )}
