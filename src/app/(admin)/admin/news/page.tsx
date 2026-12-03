@@ -1,17 +1,19 @@
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
+import RestoreNewsButton from '@/components/admin/RestoreNewsButton'
 
 export const dynamic = 'force-dynamic'
 
 export default async function NewsListPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>
+  searchParams: Promise<{ category?: string; deleted?: string }>
 }) {
-  const { category } = await searchParams
+  const { category, deleted } = await searchParams
+  const showDeleted = deleted === '1'
 
   const where = {
-    isActive: true,
+    isActive: !showDeleted,
     ...(category && category !== '全部' ? { category } : {}),
   }
 
@@ -20,7 +22,7 @@ export default async function NewsListPage({
     orderBy: { createdAt: 'desc' },
   })
 
-  // 动态提取分类（数据驱动，新增分类无需改代码）
+  // 动态提取分类（数据驱动）
   const allCategories = await prisma.newsArticle.findMany({
     where: { isActive: true },
     select: { category: true },
@@ -34,7 +36,7 @@ export default async function NewsListPage({
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-2xl font-bold text-gray-800">新闻管理</h2>
-          <p className="text-sm text-gray-500 mt-1">共 {articles.length} 篇文章</p>
+          <p className="text-sm text-gray-500 mt-1">共 {articles.length} 篇文章{showDeleted ? '（已删除）' : ''}</p>
         </div>
         <Link
           href="/admin/news/new"
@@ -44,29 +46,51 @@ export default async function NewsListPage({
         </Link>
       </div>
 
-      {/* 分类筛选 */}
-      <div className="flex flex-wrap gap-2 mb-4">
-        {categories.map((cat) => (
-          <Link
-            key={cat}
-            href={cat === '全部' ? '/admin/news' : `/admin/news?category=${encodeURIComponent(cat)}`}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-              (category || '全部') === cat
-                ? 'bg-[#0A2647] text-white'
-                : 'bg-white text-gray-600 border border-gray-200 hover:border-[#0A2647] hover:text-[#0A2647]'
-            }`}
-          >
-            {cat}
-          </Link>
-        ))}
+      {/* 状态标签（全部 / 已删除） */}
+      <div className="flex flex-wrap gap-2 mb-3">
+        <Link
+          href="/admin/news"
+          className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+            !showDeleted ? 'bg-[#0A2647] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-[#0A2647]'
+          }`}
+        >
+          全部文章
+        </Link>
+        <Link
+          href="/admin/news?deleted=1"
+          className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+            showDeleted ? 'bg-red-500 text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-red-400 hover:text-red-500'
+          }`}
+        >
+          🗑 已删除
+        </Link>
       </div>
+
+      {/* 分类筛选（仅"全部文章"时显示） */}
+      {!showDeleted && (
+        <div className="flex flex-wrap gap-2 mb-4">
+          {categories.map((cat) => (
+            <Link
+              key={cat}
+              href={cat === '全部' ? '/admin/news' : `/admin/news?category=${encodeURIComponent(cat)}`}
+              className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                (category || '全部') === cat
+                  ? 'bg-[#0A2647] text-white'
+                  : 'bg-white text-gray-600 border border-gray-200 hover:border-[#0A2647] hover:text-[#0A2647]'
+              }`}
+            >
+              {cat}
+            </Link>
+          ))}
+        </div>
+      )}
 
       {/* 列表 */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         {articles.length === 0 ? (
           <div className="text-center py-16 text-gray-400">
             <p className="text-4xl mb-3">📰</p>
-            <p className="text-sm">暂无新闻，点击右上角发布第一篇</p>
+            <p className="text-sm">{showDeleted ? '回收站为空' : '暂无新闻，点击右上角发布第一篇'}</p>
           </div>
         ) : (
           <table className="w-full text-sm">
@@ -83,42 +107,35 @@ export default async function NewsListPage({
             <tbody className="divide-y divide-gray-50">
               {articles.map((a) => (
                 <tr key={a.id} className="hover:bg-gray-50 transition-colors">
-                  {/* 封面缩略图 */}
                   <td className="px-5 py-3">
                     {a.coverImageUrl ? (
-                      <img
-                        src={a.coverImageUrl}
-                        alt={a.title}
-                        loading="lazy"
-                        className="w-14 h-10 rounded object-cover bg-gray-50"
-                      />
+                      <img src={a.coverImageUrl} alt={a.title} loading="lazy"
+                        className="w-14 h-10 rounded object-cover bg-gray-50" />
                     ) : (
-                      <div className="w-14 h-10 rounded bg-gray-50 flex items-center justify-center text-gray-300">
-                        📰
-                      </div>
+                      <div className="w-14 h-10 rounded bg-gray-50 flex items-center justify-center text-gray-300">📰</div>
                     )}
                   </td>
                   <td className="px-5 py-3 font-medium text-gray-800 max-w-xs truncate">{a.title}</td>
                   <td className="px-5 py-3 text-gray-500">{a.category || '—'}</td>
                   <td className="px-5 py-3">
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                      a.published
-                        ? 'bg-green-100 text-green-700'
-                        : 'bg-gray-100 text-gray-500'
+                      !a.isActive ? 'bg-red-50 text-red-600'
+                        : a.published ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
                     }`}>
-                      {a.published ? '已发布' : '草稿'}
+                      {!a.isActive ? '已删除' : a.published ? '已发布' : '草稿'}
                     </span>
                   </td>
                   <td className="px-5 py-3 text-gray-500">
                     {new Date(a.createdAt).toLocaleDateString('zh-CN')}
                   </td>
                   <td className="px-5 py-3 text-right">
-                    <Link
-                      href={`/admin/news/${a.id}`}
-                      className="text-[#1E6FBF] hover:underline font-medium"
-                    >
-                      编辑
-                    </Link>
+                    {showDeleted ? (
+                      <RestoreNewsButton id={a.id} />
+                    ) : (
+                      <Link href={`/admin/news/${a.id}`} className="text-[#1E6FBF] hover:underline font-medium">
+                        编辑
+                      </Link>
+                    )}
                   </td>
                 </tr>
               ))}

@@ -17,6 +17,7 @@ const navGroups = [
       { label: '合作伙伴', href: '/admin/partners', icon: '🤝' },
       { label: '药品中心', href: '/admin/pharmacy', icon: '💊' },
       { label: '药品对照', href: '/admin/drug-comparison', icon: '📋' },
+      { label: '处方药配对', href: '/admin/pairings', icon: '🔗' },
       { label: '搜索药品', href: '/admin/products', icon: '🔍' },
     ],
   },

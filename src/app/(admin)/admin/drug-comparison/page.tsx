@@ -7,19 +7,21 @@ interface DrugComparisonItem {
   genericName: string
   genericNameEn: string | null
   cnBrandName: string
-  cnPrice: string | null
   hkBrandName: string
-  hkPrice: string | null
+  hkRegNo: string | null
+  activeIngredient: string | null
+  dosage: string | null
+  indication: string | null
   category: string
   sortOrder: number
   isActive: boolean
 }
 
-const CATEGORIES = ['降压药', '降脂药', '降糖药', '呼吸系统', '其他']
+const CATEGORIES = ['降压药', '心血管药', '降糖药', '降尿酸/抗炎', '骨松药', '女性健康', '男性健康', '呼吸系统', '消化系统', '其他']
 
 const EMPTY_FORM = {
-  genericName: '', genericNameEn: '', cnBrandName: '', cnPrice: '',
-  hkBrandName: '', hkPrice: '', hkRegNo: '', activeIngredient: '', dosage: '', indication: '',
+  genericName: '', genericNameEn: '', cnBrandName: '',
+  hkBrandName: '', hkRegNo: '', activeIngredient: '', dosage: '', indication: '',
   category: '降压药', sortOrder: 0,
 }
 
@@ -123,21 +125,9 @@ export default function DrugComparisonAdminPage() {
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
           </div>
           <div>
-            <label className="block text-xs text-gray-500 mb-1">内地参考价</label>
-            <input value={addForm.cnPrice} onChange={e => setAF('cnPrice', e.target.value)}
-              placeholder="如：28/5mg*7片"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
-          </div>
-          <div>
             <label className="block text-xs text-gray-500 mb-1">香港商品名 *</label>
             <input value={addForm.hkBrandName} onChange={e => setAF('hkBrandName', e.target.value)}
               placeholder="如：Norvasc 健壓樂"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
-          </div>
-          <div>
-            <label className="block text-xs text-gray-500 mb-1">香港参考价</label>
-            <input value={addForm.hkPrice} onChange={e => setAF('hkPrice', e.target.value)}
-              placeholder="如：HK$255 (30片)"
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
           </div>
           <div>
@@ -220,14 +210,8 @@ export default function DrugComparisonAdminPage() {
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">内地商品名</label>
                             <input value={editForm.cnBrandName} onChange={e => setEditForm({ ...editForm, cnBrandName: e.target.value })}
                               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
-                          <div><label className="block text-xs font-medium text-gray-600 mb-1">内地参考价</label>
-                            <input value={editForm.cnPrice || ''} onChange={e => setEditForm({ ...editForm, cnPrice: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">香港商品名</label>
                             <input value={editForm.hkBrandName} onChange={e => setEditForm({ ...editForm, hkBrandName: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
-                          <div><label className="block text-xs font-medium text-gray-600 mb-1">香港参考价</label>
-                            <input value={editForm.hkPrice || ''} onChange={e => setEditForm({ ...editForm, hkPrice: e.target.value })}
                               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">香港注册编号</label>
                             <input value={editForm.hkRegNo || ''} onChange={e => setEditForm({ ...editForm, hkRegNo: e.target.value })}
