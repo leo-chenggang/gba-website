@@ -21,6 +21,7 @@ const TYPE_META: Record<string, { label: string; color: string }> = {
   youtube:    { label: 'YouTube',  color: '#FF0000' },
   x:          { label: 'X/Twitter',color: '#000000' },
   instagram:  { label: 'Instagram',color: '#E4405F' },
+  whatsapp:   { label: 'WhatsApp', color: '#25D366' },
 }
 
 const EMPTY = { type: 'linkedin', name: '', url: '', account: '', sortOrder: 0 }
