@@ -3,7 +3,7 @@ export const revalidate = 3600
 import prisma from '@/lib/prisma'
 import ContactForm from '@/components/frontend/ContactForm'
 import PageBanner from '@/components/frontend/PageBanner'
-import SocialIcon from '@/components/frontend/SocialIcon'
+import SocialLinks from '@/components/frontend/SocialLinks'
 import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react'
 
 export default async function ContactPage() {
@@ -56,22 +56,7 @@ export default async function ContactPage() {
               {socials.length > 0 && (
                 <div className="mt-8 pt-6 border-t border-gray-100">
                   <h3 className="text-sm font-semibold text-gray-700 mb-4">关注我们</h3>
-                  <div className="flex flex-wrap gap-3">
-                    {socials.map((s) => {
-                      const href = s.url || undefined
-                      const content = (
-                        <span className="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-100 hover:border-gray-200 hover:bg-gray-50 transition-colors">
-                          <SocialIcon type={s.type} className="w-4 h-4 text-[#1B6CA8]" />
-                          <span className="text-xs text-gray-600">{s.name}</span>
-                        </span>
-                      )
-                      return href ? (
-                        <a key={s.id} href={href} target="_blank" rel="noopener noreferrer">{content}</a>
-                      ) : (
-                        <span key={s.id}>{content}</span>
-                      )
-                    })}
-                  </div>
+                  <SocialLinks links={socials} variant="contact" />
                 </div>
               )}
             </div>

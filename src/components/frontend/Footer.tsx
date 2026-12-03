@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
 import { Mail, Phone, MapPin } from 'lucide-react'
-import SocialIcon from './SocialIcon'
+import SocialLinks from './SocialLinks'
 
 export default async function Footer() {
   const settings = await prisma.siteSettings.findFirst()
@@ -91,28 +91,7 @@ export default async function Footer() {
 
             {/* 社交媒體（對齊 Mayo/Cleveland footer 社交圖標） */}
             {socials.length > 0 && (
-              <div className="flex flex-wrap gap-2.5">
-                {socials.map((s) => {
-                  const href = s.url || (s.type === 'wechat' ? undefined : s.account)
-                  const content = (
-                    <span
-                      title={s.name}
-                      className="flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-                    >
-                      <SocialIcon type={s.type} className="w-4 h-4" />
-                    </span>
-                  )
-                  return href ? (
-                    <a key={s.id} href={href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
-                      {content}
-                    </a>
-                  ) : (
-                    <span key={s.id} title={s.name}>
-                      {content}
-                    </span>
-                  )
-                })}
-              </div>
+              <SocialLinks links={socials} variant="footer" />
             )}
           </div>
 
