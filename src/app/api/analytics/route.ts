@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
   // 排除机器人（对齐 Plausible bot filtering）
   const logs = await prisma.visitorLog.findMany({
     where: { isBot: false, createdAt: { gte: since } },
-    select: { ipHash: true, page: true, createdAt: true },
+    select: { ipHash: true, page: true, country: true, city: true, createdAt: true },
   })
 
   const todayLogs = logs.filter((l) => l.createdAt >= todayStart)
@@ -43,13 +43,27 @@ export async function GET(req: NextRequest) {
     .sort((a, b) => b.pv - a.pv)
     .slice(0, 10)
 
-  // IP 分布（top 访客哈希，隐私友好匿名化）
-  const ipMap = new Map<string, number>()
-  for (const l of logs) ipMap.set(l.ipHash, (ipMap.get(l.ipHash) || 0) + 1)
-  const topIps = Array.from(ipMap.entries())
-    .map(([ip, pv]) => ({ ip: ip.slice(0, 8) + '…', pv }))
+  // 国家分布（DB-IP 离线解析）
+  const countryMap = new Map<string, number>()
+  for (const l of logs) {
+    const c = l.country || '未知'
+    countryMap.set(c, (countryMap.get(c) || 0) + 1)
+  }
+  const countries = Array.from(countryMap.entries())
+    .map(([name, pv]) => ({ name, pv }))
     .sort((a, b) => b.pv - a.pv)
-    .slice(0, 20)
+    .slice(0, 15)
+
+  // 城市分布
+  const cityMap = new Map<string, number>()
+  for (const l of logs) {
+    const c = l.city ? `${l.country || ''} ${l.city}` : '未知'
+    cityMap.set(c, (cityMap.get(c) || 0) + 1)
+  }
+  const cities = Array.from(cityMap.entries())
+    .map(([name, pv]) => ({ name, pv }))
+    .sort((a, b) => b.pv - a.pv)
+    .slice(0, 15)
 
   // 最近访问
   const recent = await prisma.visitorLog.findMany({
@@ -60,7 +74,7 @@ export async function GET(req: NextRequest) {
   })
 
   return NextResponse.json({
-    totalPv, totalUv, todayPv, todayUv, trend, topPages, topIps,
+    totalPv, totalUv, todayPv, todayUv, trend, topPages, countries, cities,
     recent: recent.map((r) => ({ page: r.page, ip: r.ipHash?.slice(0, 8) + '…', time: r.createdAt.toISOString() })),
   })
 }

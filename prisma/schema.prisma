@@ -272,7 +272,9 @@ model VisitorLog {
   id        Int      @id @default(autoincrement())
   ip        String?           // 匿名化 IP（哈希后）
   ipHash    String?           // IP 哈希（唯一访客识别，sha256 前 16 位）
-  country   String?           // 国家（可选 GeoIP 解析）
+  country   String?           // 国家（DB-IP 离线解析）
+  region    String?           // 省份/州
+  city      String?           // 城市
   page      String            // 访问页面路径
   userAgent String?           // User-Agent
   referrer  String?           // 来源 URL

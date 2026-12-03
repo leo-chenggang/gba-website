@@ -9,7 +9,8 @@ interface Analytics {
   todayUv: number
   trend: { date: string; pv: number }[]
   topPages: { page: string; pv: number }[]
-  topIps: { ip: string; pv: number }[]
+  countries: { name: string; pv: number }[]
+  cities: { name: string; pv: number }[]
   recent: { page: string; ip: string; time: string }[]
 }
 
@@ -27,6 +28,7 @@ export default function AnalyticsPage() {
 
   const maxTrend = Math.max(1, ...data.trend.map((t) => t.pv))
   const maxPage = Math.max(1, ...data.topPages.map((p) => p.pv))
+  const maxCountry = Math.max(1, ...data.countries.map((c) => c.pv))
 
   const card = (label: string, value: number, sub: string, color: string) => (
     <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
@@ -104,27 +106,50 @@ export default function AnalyticsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-        {/* IP 分布 */}
+        {/* 国家分布 */}
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
-          <h3 className="font-semibold text-gray-700 mb-4">访客 IP 分布（匿名化）</h3>
-          {data.topIps.length === 0 ? (
+          <h3 className="font-semibold text-gray-700 mb-4">访客国家/地区分布</h3>
+          {data.countries.length === 0 ? (
+            <p className="text-sm text-gray-400 py-8 text-center">暂无数据</p>
+          ) : (
+            <ul className="space-y-3">
+              {data.countries.map((c) => (
+                <li key={c.name}>
+                  <div className="flex items-center justify-between text-sm mb-1">
+                    <span className="text-gray-600">{c.name}</span>
+                    <span className="text-gray-400 text-xs">{c.pv}</span>
+                  </div>
+                  <div className="h-1.5 bg-gray-50 rounded-full">
+                    <div className="h-full bg-[#0A2647] rounded-full" style={{ width: `${(c.pv / maxCountry) * 100}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* 城市分布 */}
+        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+          <h3 className="font-semibold text-gray-700 mb-4">访客城市分布</h3>
+          {data.cities.length === 0 ? (
             <p className="text-sm text-gray-400 py-8 text-center">暂无数据</p>
           ) : (
             <table className="w-full text-sm">
               <tbody className="divide-y divide-gray-50">
-                {data.topIps.map((ip) => (
-                  <tr key={ip.ip}>
-                    <td className="py-2 text-gray-500 font-mono text-xs">{ip.ip}</td>
-                    <td className="py-2 text-right text-gray-600">{ip.pv} 次</td>
+                {data.cities.map((c) => (
+                  <tr key={c.name}>
+                    <td className="py-2 text-gray-600">{c.name}</td>
+                    <td className="py-2 text-right text-gray-500">{c.pv} 次</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           )}
         </div>
+      </div>
 
-        {/* 最近访问 */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+      {/* 最近访问 */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 mt-6">
           <h3 className="font-semibold text-gray-700 mb-4">最近访问</h3>
           {data.recent.length === 0 ? (
             <p className="text-sm text-gray-400 py-8 text-center">暂无数据</p>
@@ -142,7 +167,6 @@ export default function AnalyticsPage() {
             </table>
           )}
         </div>
-      </div>
     </div>
   )
 }

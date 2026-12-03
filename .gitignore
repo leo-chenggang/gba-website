@@ -45,3 +45,6 @@ next-env.d.ts
 # database (SQLite — 运行时生成，通过 prisma migrate + seed 重建)
 *.db
 *.db-journal
+
+# GeoIP 数据库（130MB，服务器下载，不入 git）
+/lib/geoip/*.mmdb
