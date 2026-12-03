@@ -1,7 +1,9 @@
 export const revalidate = 300
 
 import prisma from '@/lib/prisma'
+import Image from 'next/image'
 import Link from 'next/link'
+import { Pill } from 'lucide-react'
 import PageBanner from '@/components/frontend/PageBanner'
 
 export default async function PharmacyPage() {
@@ -18,13 +20,16 @@ export default async function PharmacyPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-3">
             <Link href="/pharmacy" className="px-4 py-2 bg-[#0A2647] text-white text-sm rounded-lg font-semibold">
-              全部产品
+              药品中心
             </Link>
             <Link href="/pharmacy/prescription" className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg hover:bg-gray-200">
-              处方药 & 非处方药
+              处方药
             </Link>
             <Link href="/pharmacy/supplements" className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg hover:bg-gray-200">
-              保健品 & 器械
+              保健品
+            </Link>
+            <Link href="/pharmacy/categories" className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg hover:bg-gray-200">
+              药品分类
             </Link>
           </div>
         </div>
@@ -38,11 +43,11 @@ export default async function PharmacyPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {products.map((p) => (
                 <div key={p.id} className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-all flex gap-4">
-                  <div className="shrink-0 w-20 h-20 bg-gray-50 rounded-xl overflow-hidden">
+                  <div className="relative shrink-0 w-20 h-20 bg-gray-50 rounded-xl overflow-hidden">
                     {p.imageUrl ? (
-                      <img loading="lazy" decoding="async" src={p.imageUrl} alt={p.name} className="w-full h-full object-contain" />
+                      <Image src={p.imageUrl} alt={p.name} fill className="object-contain" sizes="80px" />
                     ) : (
-                      <div className="flex items-center justify-center h-full text-2xl text-gray-300">💊</div>
+                      <div className="flex items-center justify-center h-full text-gray-300"><Pill className="w-8 h-8" /></div>
                     )}
                   </div>
                   <div className="flex-1 min-w-0">

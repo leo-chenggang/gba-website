@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 const TABS = [
   { href: '/about', label: '公司简介', key: 'company' },
+  { href: '/platform', label: '平台介绍', key: 'platform' },
   { href: '/about/milestones', label: '发展历程', key: 'milestones' },
   { href: '/team', label: '专业团队', key: 'team' },
   { href: '/about/compliance-credentials', label: '资质证书', key: 'credentials' },

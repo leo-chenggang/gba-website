@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Newspaper } from 'lucide-react'
@@ -12,14 +15,18 @@ interface Props {
 }
 
 export default function NewsCard({ title, summary, coverImageUrl, category, publishedAt, slug }: Props) {
+  const [imgError, setImgError] = useState(false)
+
   return (
     <Link
       href={`/health-info/news/${slug}`}
       className="group bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-lg hover:border-[#C9A84C]/30 transition-all"
     >
       <div className="relative bg-gray-50 overflow-hidden h-48">
-        {coverImageUrl ? (
-          <Image src={coverImageUrl} alt={title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-300" />
+        {coverImageUrl && !imgError ? (
+          <Image src={coverImageUrl} alt={title} fill sizes="(max-width: 768px) 100vw, 33vw"
+            onError={() => setImgError(true)}
+            className="object-cover group-hover:scale-105 transition-transform duration-300" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <Newspaper className="w-8 h-8 text-gray-300" />

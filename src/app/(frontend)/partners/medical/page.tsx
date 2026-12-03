@@ -1,7 +1,9 @@
 export const revalidate = 3600
 
 import prisma from '@/lib/prisma'
+import Image from 'next/image'
 import Link from 'next/link'
+import { Stethoscope } from 'lucide-react'
 
 export default async function MedicalPartnersPage() {
   const partners = await prisma.partner.findMany({
@@ -34,9 +36,9 @@ export default async function MedicalPartnersPage() {
                 const card = (
                   <div className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-all text-center">
                     {p.logoUrl ? (
-                      <img loading="lazy" decoding="async" src={p.logoUrl} alt={p.name} className="h-16 w-auto mx-auto mb-3 object-contain" />
+                      <Image loading="lazy" src={p.logoUrl} alt={p.name} width={96} height={64} className="h-16 w-auto mx-auto mb-3 object-contain" />
                     ) : (
-                      <div className="h-16 flex items-center justify-center text-gray-300 text-3xl mb-3">🏥</div>
+                      <div className="h-16 flex items-center justify-center text-gray-300 mb-3"><Stethoscope className="w-8 h-8" /></div>
                     )}
                     <h3 className="font-semibold text-gray-800">{p.name}</h3>
                   </div>

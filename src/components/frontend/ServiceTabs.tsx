@@ -1,12 +1,12 @@
 import Link from 'next/link'
 
 const TABS = [
-  { href: '/services', label: '全部服务', key: 'all' },
+  { href: '/services', label: '服务总览', key: 'all' },
   { href: '/services/teleconsultation', label: '远程问诊', key: 'teleconsultation' },
-  { href: '/services/pharmacy-delivery', label: '药品配送', key: 'pharmacy-delivery' },
-  { href: '/services/health-app', label: '健康 App', key: 'health-app' },
-  { href: '/services/drug-registration-hk', label: '香港药品注册', key: 'drug-registration-hk' },
-  { href: '/services/b2b', label: 'B2B 服务', key: 'b2b' },
+  { href: '/services/drug-registration-hk', label: '药品注册', key: 'drug-registration-hk' },
+  { href: '/services/health-app', label: '健康App', key: 'health-app' },
+  { href: '/services/pharmacy-delivery', label: '药房配送', key: 'pharmacy-delivery' },
+  { href: '/services/b2b', label: 'B2B合作', key: 'b2b' },
 ]
 
 export default function ServiceTabs({ current }: { current: string }) {

@@ -1,11 +1,10 @@
 import Link from 'next/link'
 
 const TABS = [
-  { href: '/health-info/news', label: '全部', key: '全部' },
-  { href: '/health-info/company', label: '公司新闻', key: '公司新闻' },
-  { href: '/health-info/knowledge', label: '健康资讯', key: '健康资讯' },
-  { href: '/health-info/industry', label: '行业动态', key: '行业动态' },
+  { href: '/health-info', label: '资讯总览', key: '全部' },
+  { href: '/health-info/news', label: '健康资讯', key: '健康资讯' },
   { href: '/health-info/policy', label: '政策法规', key: '政策法规' },
+  { href: '/health-info/knowledge', label: '健康知识', key: '健康知识' },
 ]
 
 export default function NewsCategoryTabs({ current }: { current: string }) {
