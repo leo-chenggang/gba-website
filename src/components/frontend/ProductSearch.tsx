@@ -145,8 +145,26 @@ export default function ProductSearch() {
           {open && (
             <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-200 max-h-96 overflow-y-auto z-50">
               {results.length === 0 ? (
-                <div className="px-4 py-8 text-center text-gray-400">
-                  {query.length >= 1 ? '找不到相關產品' : '請輸入搜尋關鍵字'}
+                <div className="px-4 py-8 text-center">
+                  {query.length >= 1 ? (
+                    <>
+                      <p className="text-gray-500 mb-3">找不到「<span className="font-semibold text-gray-700">{query}</span>」的相關產品</p>
+                      <p className="text-xs text-gray-400 mb-2">試試以下熱門搜索：</p>
+                      <div className="flex flex-wrap justify-center gap-2">
+                        {POPULAR_SEARCHES.map((term) => (
+                          <button
+                            key={term}
+                            onClick={() => { setQuery(term); inputRef.current?.focus() }}
+                            className="px-3 py-1 rounded-full text-xs text-[#0A2647] bg-white border border-gray-200 hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors"
+                          >
+                            {term}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    '請輸入搜尋關鍵字'
+                  )}
                 </div>
               ) : (
                 <div>
