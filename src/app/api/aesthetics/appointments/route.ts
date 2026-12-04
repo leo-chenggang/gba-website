@@ -21,7 +21,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { name, phone, service, interest, message, website } = body || {}
+    const { name, phone, service, interest, message, referralOrg, referralName, website } = body || {}
 
     // 蜜罐：隱藏欄位，機器人會自動填寫 → 靜默吞掉（回 200，不提示，避免被識破）
     if (website && String(website).trim().length > 0) {
@@ -36,6 +36,14 @@ export async function POST(req: NextRequest) {
     if (service && String(service).length > 50) return NextResponse.json({ error: '服務欄位過長' }, { status: 400 })
     if (interest && String(interest).length > 100) return NextResponse.json({ error: '意向欄位過長' }, { status: 400 })
     if (message && String(message).length > 500) return NextResponse.json({ error: '備註過長' }, { status: 400 })
+
+    // B2B2C 轉介溯源：推薦機構必填（下拉），非「無」時推薦人必填（分佣溯源）
+    const referralOrgS = String(referralOrg || '').trim()
+    const referralNameS = String(referralName || '').trim()
+    if (!referralOrgS) return NextResponse.json({ error: '請選擇推薦機構' }, { status: 400 })
+    if (referralOrgS.length > 100) return NextResponse.json({ error: '推薦機構過長' }, { status: 400 })
+    if (referralOrgS !== '無' && !referralNameS) return NextResponse.json({ error: '請填寫推薦人姓名' }, { status: 400 })
+    if (referralNameS.length > 50) return NextResponse.json({ error: '推薦人姓名過長' }, { status: 400 })
 
     // 限流：同 IP 哈希 1 小時內最多 N 次（匿名，不存明文 IP）
     const ipHash = hashIp(getClientIp(req))
@@ -54,6 +62,8 @@ export async function POST(req: NextRequest) {
         service: service || null,
         interest: interest || null,
         message: message || null,
+        referralOrg: referralOrgS,
+        referralName: referralOrgS === '無' ? null : referralNameS,
         ipHash,
       },
     })

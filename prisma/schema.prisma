@@ -346,16 +346,18 @@ model WellnessSupplement {
 
 // 醫美預約諮詢（閉環：前台提交 → 落庫 → 後台查看/跟進）
 model AestheticAppointment {
-  id        Int      @id @default(autoincrement())
-  name      String                 // 姓名
-  phone     String?                // 聯絡電話
-  service   String?                // 感興趣服務（醫美/美容/診症/疫苗/保健品）
-  interest  String?                // 諮詢意向（具體項目）
-  message   String?                // 備註
-  ipHash    String?                // 匿名 IP 哈希（sha256 前 16 位，限流用，不存明文 IP）
-  status    String   @default("pending") // pending / contacted / closed
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           Int      @id @default(autoincrement())
+  name         String                 // 姓名
+  phone        String?                // 聯絡電話
+  service      String?                // 感興趣服務（醫美/美容/診症/疫苗/保健品）
+  interest     String?                // 諮詢意向（具體項目）
+  message      String?                // 備註
+  referralOrg  String?                // 推薦機構（B2B2C 轉介溯源，下拉選項；「無」=自行到訪）
+  referralName String?                // 推薦人姓名（推薦機構非「無」時必填，分佣溯源）
+  ipHash       String?                // 匿名 IP 哈希（sha256 前 16 位，限流用，不存明文 IP）
+  status       String   @default("pending") // pending / contacted / closed
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 // 合作方採購詢價（B2B 閉環：內地合作方選購醫美產品/保健品/權益包 → 落庫 → 後台報價跟進）
@@ -370,8 +372,20 @@ model ProcurementInquiry {
   items       String                 // 採購明細（多選項，逗號分隔）
   quantity    String?                // 數量/規模說明
   message     String?                // 備註
+  referralOrg  String?               // 推薦機構（B2B2C 轉介溯源）
+  referralName String?               // 推薦人姓名
   ipHash      String?                // 匿名 IP 哈希（限流用）
   status      String   @default("pending") // pending / quoted / closed
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+// 推薦機構名單（B2B2C 轉介溯源：預約/採購表單的「推薦機構」下拉選項，後台可維護）
+model ReferralPartner {
+  id        Int      @id @default(autoincrement())
+  name      String                 // 推薦機構名稱（合作藥房/診所/健康管理公司/代理等）
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

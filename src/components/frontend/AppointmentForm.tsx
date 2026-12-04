@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Send, CheckCircle2 } from 'lucide-react'
+import ReferralFields, { REFERRAL_NONE } from './ReferralFields'
 
 // 醫美預約諮詢表單（閉環前端：提交 → POST → 落庫 → 後台可見）
 // 生產級防護：蜜罐防 bot + 前端 maxLength（服務端另有兜底校驗 + 限流）
@@ -10,7 +11,7 @@ import { Send, CheckCircle2 } from 'lucide-react'
 const SERVICE_OPTIONS = ['醫學美容', '專業美容', '線下診症', '疫苗注射', '保健產品', '其他']
 
 export default function AppointmentForm() {
-  const [form, setForm] = useState({ name: '', phone: '', service: '', interest: '', message: '', website: '' })
+  const [form, setForm] = useState({ name: '', phone: '', service: '', interest: '', message: '', referralOrg: '', referralName: '', website: '' })
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(false)
   const [error, setError] = useState('')
@@ -21,6 +22,8 @@ export default function AppointmentForm() {
     e.preventDefault()
     setError('')
     if (!form.name.trim()) { setError('請填寫您的稱呼'); return }
+    if (!form.referralOrg) { setError('請選擇推薦機構'); return }
+    if (form.referralOrg !== REFERRAL_NONE && !form.referralName.trim()) { setError('請填寫推薦人姓名'); return }
     setSubmitting(true)
     try {
       const res = await fetch('/api/aesthetics/appointments', {
@@ -69,6 +72,8 @@ export default function AppointmentForm() {
           <input className={inputCls} value={form.phone} onChange={(e) => set('phone', e.target.value)} maxLength={30} placeholder="+852 / +86" />
         </div>
       </div>
+
+      <ReferralFields org={form.referralOrg} name={form.referralName} onOrg={(v) => set('referralOrg', v)} onName={(v) => set('referralName', v)} labelCls={labelCls} inputCls={inputCls} />
 
       <div>
         <label className={labelCls}>感興趣服務</label>

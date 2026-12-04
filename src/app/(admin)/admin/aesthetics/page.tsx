@@ -1,18 +1,19 @@
 'use client'
 
 import { useEffect, useState, useCallback } from 'react'
-import { Plus, Pencil, Trash2, Sparkles, Gem, Pill, CalendarCheck, Handshake } from 'lucide-react'
+import { Plus, Pencil, Trash2, Sparkles, Gem, Pill, CalendarCheck, Handshake, Network } from 'lucide-react'
 
 // KEE 醫美中心後台管理 — 4 個頁籤：服務 / 醫美產品 / 保健品 / 預約
 // 閉環後端：預約落庫後在此查看與跟進（pending → contacted → closed）
 
-type Tab = 'services' | 'products' | 'supplements' | 'appointments' | 'procurement'
+type Tab = 'services' | 'products' | 'supplements' | 'appointments' | 'procurement' | 'referrals'
 
 interface AestheticService { id: number; key: string; title: string; titleEn: string | null; description: string | null; icon: string | null; sortOrder: number; isActive: boolean }
 interface AestheticProduct { id: number; name: string; nickname: string | null; category: string; tagline: string | null; description: string | null; madeIn: string | null; sortOrder: number; isActive: boolean }
 interface WellnessSupplement { id: number; name: string; nameEn: string | null; madeIn: string | null; description: string | null; sortOrder: number; isActive: boolean }
-interface AestheticAppointment { id: number; name: string; phone: string | null; service: string | null; interest: string | null; message: string | null; status: string; createdAt: string }
-interface ProcurementInquiry { id: number; companyName: string; contactName: string; phone: string | null; email: string | null; wechat: string | null; category: string; items: string; quantity: string | null; message: string | null; status: string; createdAt: string }
+interface AestheticAppointment { id: number; name: string; phone: string | null; service: string | null; interest: string | null; message: string | null; referralOrg: string | null; referralName: string | null; status: string; createdAt: string }
+interface ProcurementInquiry { id: number; companyName: string; contactName: string; phone: string | null; email: string | null; wechat: string | null; category: string; items: string; quantity: string | null; message: string | null; referralOrg: string | null; referralName: string | null; status: string; createdAt: string }
+interface ReferralPartner { id: number; name: string; sortOrder: number; isActive: boolean }
 
 const TABS: { key: Tab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { key: 'services', label: '核心服務', icon: Sparkles },
@@ -20,6 +21,7 @@ const TABS: { key: Tab; label: string; icon: React.ComponentType<{ className?: s
   { key: 'supplements', label: '保健品', icon: Pill },
   { key: 'appointments', label: '預約諮詢', icon: CalendarCheck },
   { key: 'procurement', label: '合作採購', icon: Handshake },
+  { key: 'referrals', label: '推薦機構', icon: Network },
 ]
 
 const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#A65A6A]'
@@ -32,19 +34,21 @@ export default function AestheticsAdminPage() {
   const [supplements, setSupplements] = useState<WellnessSupplement[]>([])
   const [appointments, setAppointments] = useState<AestheticAppointment[]>([])
   const [procurements, setProcurements] = useState<ProcurementInquiry[]>([])
+  const [referralPartners, setReferralPartners] = useState<ReferralPartner[]>([])
   const [loading, setLoading] = useState(true)
 
   const load = useCallback(async () => {
     setLoading(true)
     try {
-      const [s, p, sp, a, pc] = await Promise.all([
+      const [s, p, sp, a, pc, rp] = await Promise.all([
         fetch('/api/aesthetics/services').then((r) => r.json()),
         fetch('/api/aesthetics/products').then((r) => r.json()),
         fetch('/api/aesthetics/supplements').then((r) => r.json()),
         fetch('/api/aesthetics/appointments').then((r) => r.json()),
         fetch('/api/procurement').then((r) => r.json()),
+        fetch('/api/referral-partners?all=1').then((r) => r.json()),
       ])
-      setServices(s || []); setProducts(p || []); setSupplements(sp || []); setAppointments(a || []); setProcurements(pc || [])
+      setServices(s || []); setProducts(p || []); setSupplements(sp || []); setAppointments(a || []); setProcurements(pc || []); setReferralPartners(rp || [])
     } catch { /* 忽略加載錯誤 */ }
     setLoading(false)
   }, [])
@@ -104,6 +108,8 @@ export default function AestheticsAdminPage() {
         <SupplementTab rows={supplements} reload={load} onDel={(id) => del('/api/aesthetics/supplements', id)} onToggle={(id, cur) => toggle('/api/aesthetics/supplements', id, cur)} />
       ) : tab === 'procurement' ? (
         <ProcurementTab rows={procurements} onStatus={updateProcurementStatus} />
+      ) : tab === 'referrals' ? (
+        <ReferralPartnerTab rows={referralPartners} reload={load} onDel={(id) => del('/api/referral-partners', id)} onToggle={(id, cur) => toggle('/api/referral-partners', id, cur)} />
       ) : (
         <AppointmentTab rows={appointments} onStatus={updateStatus} />
       )}
@@ -327,7 +333,7 @@ function AppointmentTab({ rows, onStatus }: { rows: AestheticAppointment[]; onSt
         <table className="w-full text-sm">
           <thead className="bg-gray-50 border-b border-gray-100">
             <tr className="text-left text-gray-600">
-              <th className="px-5 py-3 font-semibold">姓名</th><th className="px-5 py-3 font-semibold">電話</th><th className="px-5 py-3 font-semibold">服務</th><th className="px-5 py-3 font-semibold">意向</th><th className="px-5 py-3 font-semibold">時間</th><th className="px-5 py-3 font-semibold">狀態</th>
+              <th className="px-5 py-3 font-semibold">姓名</th><th className="px-5 py-3 font-semibold">電話</th><th className="px-5 py-3 font-semibold">服務</th><th className="px-5 py-3 font-semibold">推薦來源</th><th className="px-5 py-3 font-semibold">意向</th><th className="px-5 py-3 font-semibold">時間</th><th className="px-5 py-3 font-semibold">狀態</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
@@ -336,6 +342,7 @@ function AppointmentTab({ rows, onStatus }: { rows: AestheticAppointment[]; onSt
                 <td className="px-5 py-3 font-medium text-gray-800">{r.name}</td>
                 <td className="px-5 py-3 text-gray-500">{r.phone || '-'}</td>
                 <td className="px-5 py-3 text-gray-500">{r.service || '-'}</td>
+                <td className="px-5 py-3 text-gray-500">{r.referralOrg || '-'}{r.referralName ? <span className="text-[#A65A6A]"> · {r.referralName}</span> : null}</td>
                 <td className="px-5 py-3 text-gray-500 line-clamp-1 max-w-xs">{r.interest || r.message || '-'}</td>
                 <td className="px-5 py-3 text-gray-400">{new Date(r.createdAt).toLocaleString('zh-HK')}</td>
                 <td className="px-5 py-3">
@@ -372,7 +379,7 @@ function ProcurementTab({ rows, onStatus }: { rows: ProcurementInquiry[]; onStat
         <table className="w-full text-sm">
           <thead className="bg-gray-50 border-b border-gray-100">
             <tr className="text-left text-gray-600">
-              <th className="px-5 py-3 font-semibold">公司</th><th className="px-5 py-3 font-semibold">聯絡人</th><th className="px-5 py-3 font-semibold">類別</th><th className="px-5 py-3 font-semibold">採購明細</th><th className="px-5 py-3 font-semibold">時間</th><th className="px-5 py-3 font-semibold">狀態</th>
+              <th className="px-5 py-3 font-semibold">公司</th><th className="px-5 py-3 font-semibold">聯絡人</th><th className="px-5 py-3 font-semibold">類別</th><th className="px-5 py-3 font-semibold">推薦來源</th><th className="px-5 py-3 font-semibold">採購明細</th><th className="px-5 py-3 font-semibold">時間</th><th className="px-5 py-3 font-semibold">狀態</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
@@ -381,6 +388,7 @@ function ProcurementTab({ rows, onStatus }: { rows: ProcurementInquiry[]; onStat
                 <td className="px-5 py-3 font-medium text-gray-800">{r.companyName}</td>
                 <td className="px-5 py-3 text-gray-500">{r.contactName}{r.phone ? <span className="block text-xs text-gray-400">{r.phone}</span> : ''}</td>
                 <td className="px-5 py-3"><span className="px-2 py-0.5 rounded-full text-xs bg-[#A65A6A]/10 text-[#A65A6A]">{CAT[r.category] || r.category}</span></td>
+                <td className="px-5 py-3 text-gray-500">{r.referralOrg || '-'}{r.referralName ? <span className="text-[#A65A6A]"> · {r.referralName}</span> : null}</td>
                 <td className="px-5 py-3 text-gray-500 line-clamp-2 max-w-sm">{r.items}{r.quantity ? <span className="text-xs text-gray-400">（{r.quantity}）</span> : ''}</td>
                 <td className="px-5 py-3 text-gray-400">{new Date(r.createdAt).toLocaleString('zh-HK')}</td>
                 <td className="px-5 py-3">
@@ -393,6 +401,59 @@ function ProcurementTab({ rows, onStatus }: { rows: ProcurementInquiry[]; onStat
           </tbody>
         </table>
       )}
+    </div>
+  )
+}
+
+/* ── 推薦機構 ── */
+function ReferralPartnerTab({ rows, reload, onDel, onToggle }: { rows: ReferralPartner[]; reload: () => void; onDel: (id: number) => void; onToggle: (id: number, current: boolean) => void }) {
+  const [form, setForm] = useState({ name: '', sortOrder: 0 })
+  const [editId, setEditId] = useState<number | null>(null)
+  const [edit, setEdit] = useState<Partial<ReferralPartner>>({})
+
+  const add = async () => {
+    if (!form.name.trim()) return alert('機構名為必填')
+    await fetch('/api/referral-partners', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+    setForm({ name: '', sortOrder: 0 }); reload()
+  }
+  const saveEdit = async () => {
+    await fetch('/api/referral-partners', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: editId, ...edit }) })
+    setEditId(null); reload()
+  }
+
+  return (
+    <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="p-5 border-b border-gray-100 flex gap-3 bg-gray-50">
+        <input className={`${inputCls} max-w-xs`} placeholder="推薦機構名稱 *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-[#A65A6A] text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59] shrink-0"><Plus className="w-4 h-4" />新增</button>
+      </div>
+      <table className="w-full text-sm">
+        <thead className="bg-gray-50 border-b border-gray-100">
+          <tr className="text-left text-gray-600">
+            <th className="px-5 py-3 font-semibold">機構名稱</th><th className="px-5 py-3 font-semibold text-right">操作</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-50">
+          {rows.map((r) => editId === r.id ? (
+            <tr key={r.id}><td colSpan={2} className="p-4 bg-rose-50/40">
+              <div className="flex items-center gap-3">
+                <input className={`${inputCls} max-w-xs`} value={edit.name || ''} onChange={(e) => setEdit({ ...edit, name: e.target.value })} />
+                <button onClick={saveEdit} className="px-4 py-2 bg-[#A65A6A] text-white text-sm rounded-lg">保存</button>
+                <button onClick={() => setEditId(null)} className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg">取消</button>
+              </div>
+            </td></tr>
+          ) : (
+            <tr key={r.id} className="hover:bg-gray-50">
+              <td className="px-5 py-3 font-medium text-gray-800">{r.name}</td>
+              <td className="px-5 py-3 text-right space-x-2">
+                <button onClick={() => onToggle(r.id, r.isActive)} className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${r.isActive ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-gray-200 text-gray-500 hover:bg-gray-300'}`}>{r.isActive ? '已啟用' : '已停用'}</button>
+                <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-[#A65A6A] hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>
+                <button onClick={() => onDel(r.id)} className="p-1.5 text-red-500 hover:bg-red-50 rounded"><Trash2 className="w-4 h-4" /></button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }

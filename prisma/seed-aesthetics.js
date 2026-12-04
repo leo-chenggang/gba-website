@@ -26,6 +26,12 @@ const supplements = [
   { name: 'iSDG 雪白粒', nameEn: 'iSDG Whitening Tablet', madeIn: '日本製造', description: '日本製造美肌配方，主打內在調理與透亮光澤感，配合日常防曬保養更佳。', sortOrder: 4 },
 ]
 
+// 推薦機構（B2B2C 轉介溯源下拉選項，示例種子，後台可編輯增刪）
+const referralPartners = [
+  { name: '華興藥行', sortOrder: 1 },
+  { name: '合作診所轉介', sortOrder: 2 },
+]
+
 async function main() {
   for (const s of services) {
     await prisma.aestheticService.upsert({
@@ -46,6 +52,12 @@ async function main() {
     if (exist) await prisma.wellnessSupplement.update({ where: { id: exist.id }, data: sp })
     else await prisma.wellnessSupplement.create({ data: sp })
     console.log('  ✅ 保健品：' + sp.name)
+  }
+  for (const rp of referralPartners) {
+    const exist = await prisma.referralPartner.findFirst({ where: { name: rp.name } })
+    if (exist) await prisma.referralPartner.update({ where: { id: exist.id }, data: rp })
+    else await prisma.referralPartner.create({ data: rp })
+    console.log('  ✅ 推薦機構：' + rp.name)
   }
   console.log('KEE 医美中心 seed 完成')
 }
