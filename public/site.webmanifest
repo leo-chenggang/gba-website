@@ -1,0 +1,20 @@
+{
+  "name": "港壹医 HK ONE HEALTH",
+  "short_name": "港壹医",
+  "description": "香港医疗，一站连接",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#003B8F",
+  "background_color": "#FFFFFF",
+  "display": "standalone"
+}

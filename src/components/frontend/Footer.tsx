@@ -55,11 +55,7 @@ export default async function Footer() {
           {/* 左側：Logo + 簡介 */}
           <div className="lg:w-72 shrink-0">
             <div className="flex items-center gap-3 mb-4">
-              {settings?.logoUrl ? (
-                <img src={settings.logoUrl} alt={siteName} className="h-8 w-auto brightness-0 invert" />
-              ) : (
-                <h3 className="text-xl font-bold tracking-wide">{siteName}</h3>
-              )}
+              <img src="/uploads/logo/gangyi-logo-white.svg" alt={siteName} className="h-8 w-auto" />
             </div>
             <p className="text-sm text-gray-300 leading-relaxed mb-5">
               连接粤港澳大湾区优质医疗资源，提供跨境远程问诊、药品配送、健康管理等一站式医疗服务。

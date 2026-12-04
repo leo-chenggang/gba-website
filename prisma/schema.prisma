@@ -294,3 +294,84 @@ model SocialLink {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+// ══════════════════════════════════════════════════════════════════
+// KEE 醫美中心（女性向醫美 + 全科守護 獨立模組）
+// 設計令牌（逆向世界頂級女性醫美競品所得，非 AI 藍）：
+//   底色 暖象牙 #F7F2EC / 墨色 暖咖啡 #201A18 / 主色 莓果玫瑰 #A65A6A
+//   輔色 香檳金 #C9A84C（對齊港壹醫品牌）/ 襯線標題字 + 無襯線正文
+// ══════════════════════════════════════════════════════════════════
+
+// 醫美核心服務（醫學美容 / 專業美容 / 線下診症 / 疫苗注射）
+model AestheticService {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique       // 服務唯一鍵（service 路由用）
+  title       String                  // 繁體中文標題
+  titleEn     String?                 // 英文標題
+  description String?                 // 服務描述
+  icon        String?                 // lucide 圖示名（如 Sparkles / Flower2 / Stethoscope / Syringe）
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 醫美產品（注射類：HarmonyCa 美神針 / Juvélook 素顏針 / Radiesse 再生針 / Xeomin 天使肉毒）
+model AestheticProduct {
+  id          Int      @id @default(autoincrement())
+  name        String                 // 產品英文名（HarmonyCa / Juvélook / Radiesse / Xeomin）
+  nickname    String?                // 中文別名（美神針 / 素顏針 / 再生針 / 天使肉毒）
+  category    String   @default("injectable") // 分類（injectable=醫美注射 / skincare=護膚）
+  tagline     String?                // 一句話定位
+  description String?                // 詳細描述
+  madeIn      String?                // 產地 / 廠商
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 保健品（Activitar 美白凝凍 / 嫣妍寶 / iSDG 膠原蛋白片 / 雪白粒）
+model WellnessSupplement {
+  id          Int      @id @default(autoincrement())
+  name        String                 // 產品名
+  nameEn      String?                // 英文名
+  madeIn      String?                // 產地（台灣 / 日本）
+  description String?                // 描述
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 醫美預約諮詢（閉環：前台提交 → 落庫 → 後台查看/跟進）
+model AestheticAppointment {
+  id        Int      @id @default(autoincrement())
+  name      String                 // 姓名
+  phone     String?                // 聯絡電話
+  service   String?                // 感興趣服務（醫美/美容/診症/疫苗/保健品）
+  interest  String?                // 諮詢意向（具體項目）
+  message   String?                // 備註
+  ipHash    String?                // 匿名 IP 哈希（sha256 前 16 位，限流用，不存明文 IP）
+  status    String   @default("pending") // pending / contacted / closed
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 合作方採購詢價（B2B 閉環：內地合作方選購醫美產品/保健品/權益包 → 落庫 → 後台報價跟進）
+model ProcurementInquiry {
+  id          Int      @id @default(autoincrement())
+  companyName String                 // 公司名稱
+  contactName String                 // 聯絡人
+  phone       String?                // 電話
+  email       String?                // 郵箱
+  wechat      String?                // 微信
+  category    String   @default("mixed") // product=醫美產品 / package=權益包 / mixed=混合
+  items       String                 // 採購明細（多選項，逗號分隔）
+  quantity    String?                // 數量/規模說明
+  message     String?                // 備註
+  ipHash      String?                // 匿名 IP 哈希（限流用）
+  status      String   @default("pending") // pending / quoted / closed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

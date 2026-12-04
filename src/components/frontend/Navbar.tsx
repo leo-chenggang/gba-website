@@ -46,6 +46,11 @@ export default async function Navbar() {
       ],
     },
     {
+      href: '/medical-aesthetics',
+      label: '医美中心',
+      labelEn: 'Aesthetics',
+    },
+    {
       href: '/pharmacy',
       label: '药品中心',
       labelEn: 'Pharmacy',
