@@ -41,12 +41,12 @@ export default function AestheticsAdminPage() {
     setLoading(true)
     try {
       const [s, p, sp, a, pc, rp] = await Promise.all([
-        fetch('/api/aesthetics/services').then((r) => r.json()),
-        fetch('/api/aesthetics/products').then((r) => r.json()),
-        fetch('/api/aesthetics/supplements').then((r) => r.json()),
-        fetch('/api/aesthetics/appointments').then((r) => r.json()),
-        fetch('/api/procurement').then((r) => r.json()),
-        fetch('/api/referral-partners?all=1').then((r) => r.json()),
+        fetch('/api/aesthetics/services', { cache: 'no-store' }).then((r) => r.json()),
+        fetch('/api/aesthetics/products', { cache: 'no-store' }).then((r) => r.json()),
+        fetch('/api/aesthetics/supplements', { cache: 'no-store' }).then((r) => r.json()),
+        fetch('/api/aesthetics/appointments', { cache: 'no-store' }).then((r) => r.json()),
+        fetch('/api/procurement', { cache: 'no-store' }).then((r) => r.json()),
+        fetch('/api/referral-partners?all=1', { cache: 'no-store' }).then((r) => r.json()),
       ])
       setServices(s || []); setProducts(p || []); setSupplements(sp || []); setAppointments(a || []); setProcurements(pc || []); setReferralPartners(rp || [])
     } catch { /* 忽略加載錯誤 */ }
@@ -55,15 +55,24 @@ export default function AestheticsAdminPage() {
 
   useEffect(() => { load() }, [load])
 
+  // 乐观更新（对齐 React Query optimistic update）：删除后立即从本地 state 移除，再 load() 兜底刷新
   const del = async (endpoint: string, id: number) => {
     if (!confirm('確定刪除？')) return
     await fetch(`${endpoint}?id=${id}`, { method: 'DELETE' })
+    if (endpoint.includes('referral')) setReferralPartners(prev => prev.filter(x => x.id !== id))
+    else if (endpoint.includes('services')) setServices(prev => prev.filter(x => x.id !== id))
+    else if (endpoint.includes('products')) setProducts(prev => prev.filter(x => x.id !== id))
+    else if (endpoint.includes('supplements')) setSupplements(prev => prev.filter(x => x.id !== id))
     load()
   }
 
-  // 上架/下架切換（軟刪：改 isActive，前端只顯示已上架項）
+  // 上架/下架切換（軟刪）：PUT 後立即乐观切换 isActive，再 load() 兜底
   const toggle = async (endpoint: string, id: number, current: boolean) => {
     await fetch(endpoint, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, isActive: !current }) })
+    if (endpoint.includes('referral')) setReferralPartners(prev => prev.map(x => x.id === id ? { ...x, isActive: !current } : x))
+    else if (endpoint.includes('services')) setServices(prev => prev.map(x => x.id === id ? { ...x, isActive: !current } : x))
+    else if (endpoint.includes('products')) setProducts(prev => prev.map(x => x.id === id ? { ...x, isActive: !current } : x))
+    else if (endpoint.includes('supplements')) setSupplements(prev => prev.map(x => x.id === id ? { ...x, isActive: !current } : x))
     load()
   }
 
@@ -109,7 +118,7 @@ export default function AestheticsAdminPage() {
       ) : tab === 'procurement' ? (
         <ProcurementTab rows={procurements} onStatus={updateProcurementStatus} />
       ) : tab === 'referrals' ? (
-        <ReferralPartnerTab rows={referralPartners} reload={load} onDel={(id) => del('/api/referral-partners', id)} onToggle={(id, cur) => toggle('/api/referral-partners', id, cur)} />
+        <ReferralPartnerTab rows={referralPartners} reload={load} onDel={(id) => del('/api/referral-partners', id)} onToggle={(id, cur) => toggle('/api/referral-partners', id, cur)} onAdded={(item) => setReferralPartners(prev => [...prev, item])} />
       ) : (
         <AppointmentTab rows={appointments} onStatus={updateStatus} />
       )}
@@ -406,15 +415,15 @@ function ProcurementTab({ rows, onStatus }: { rows: ProcurementInquiry[]; onStat
 }
 
 /* ── 推薦機構 ── */
-function ReferralPartnerTab({ rows, reload, onDel, onToggle }: { rows: ReferralPartner[]; reload: () => void; onDel: (id: number) => void; onToggle: (id: number, current: boolean) => void }) {
+function ReferralPartnerTab({ rows, reload, onDel, onToggle, onAdded }: { rows: ReferralPartner[]; reload: () => void; onDel: (id: number) => void; onToggle: (id: number, current: boolean) => void; onAdded: (item: ReferralPartner) => void }) {
   const [form, setForm] = useState({ name: '', sortOrder: 0 })
   const [editId, setEditId] = useState<number | null>(null)
   const [edit, setEdit] = useState<Partial<ReferralPartner>>({})
 
   const add = async () => {
     if (!form.name.trim()) return alert('機構名為必填')
-    await fetch('/api/referral-partners', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
-    setForm({ name: '', sortOrder: 0 }); reload()
+    const row = await fetch('/api/referral-partners', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) }).then((r) => r.json())
+    setForm({ name: '', sortOrder: 0 }); onAdded(row); reload()
   }
   const saveEdit = async () => {
     await fetch('/api/referral-partners', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: editId, ...edit }) })

@@ -77,3 +77,11 @@
   - `public/uploads/logo/gangyi-logo-white.svg`（透明底·反白，頁腳）
 - 同步替換 favicon.ico + apple-touch-icon + android-chrome 圖標。
 - 驗證：兩個 SVG 均 200、image/svg+xml，首頁 Navbar 引用淺色版 + Footer 引用反白版。
+
+### 8.4 B2B2C 轉介溯源（推薦機構/推薦人，2026-12-04 追加）
+- **逆向方法論**（世界頂級醫美診所轉介設計）：轉介來源用「下拉固定選項」非自由文本（自由文本無法統計溯源）；轉介時追問「誰推薦你」（推薦人姓名，分佣溯源 + 答謝最佳推廣者）；必填並記錄到客戶檔案。
+- **模型**：`AestheticAppointment` / `ProcurementInquiry` 加 `referralOrg`（推薦機構）+ `referralName`（推薦人）；新 `ReferralPartner` 模型（推薦機構名單，後台可維護）。
+- **API**：`/api/referral-partners` CRUD（前台讀取下拉選項 + 後台增刪改/停用）；預約/採購 POST 校驗 `referralOrg` 必填、`referralOrg≠「無」` 時 `referralName` 必填。
+- **前端**：共用 `ReferralFields` 組件（推薦機構下拉 = 名單 +「無（自行到訪）」+「其他」；選非「無」時顯示推薦人輸入）。接入預約表單 + 合作方採購表單。
+- **後台**：預約/採購列表加「推薦來源」列；新增第 6 頁籤「推薦機構」管理。
+- 驗證：缺推薦機構 400、缺推薦人 400、選「無」201、完整轉介 201 落庫（referralOrg+referralName 落庫）；生產環境同驗證。
