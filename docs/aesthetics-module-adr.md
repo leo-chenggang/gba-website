@@ -85,3 +85,12 @@
 - **前端**：共用 `ReferralFields` 組件（推薦機構下拉 = 名單 +「無（自行到訪）」+「其他」；選非「無」時顯示推薦人輸入）。接入預約表單 + 合作方採購表單。
 - **後台**：預約/採購列表加「推薦來源」列；新增第 6 頁籤「推薦機構」管理。
 - 驗證：缺推薦機構 400、缺推薦人 400、選「無」201、完整轉介 201 落庫（referralOrg+referralName 落庫）；生產環境同驗證。
+
+### 8.5 後台增刪不即時顯示（瀏覽器緩存根因，2026-12-04 追加）
+- **根因**：HTTPS 下無 `Cache-Control` 頭的 JSON 響應被瀏覽器啟發式緩存，`load()` 的 `fetch` 返回舊數據 → 後台增刪後列表不即時刷新（本地 HTTP 無此問題，生產 HTTPS 觸發）。
+- **實測證據**：瀏覽器內 `fetch` 默認返回 5 條舊數據、`cache:'no-store'` 返回 7 條新數據；curl 直連無緩存拿到新數據。
+- **修復（對齊 React Query/SWR 競品）**：
+  1. `next.config.js` 給 `/api/:path*` 全局加 `Cache-Control: no-store, no-cache, must-revalidate, max-age=0` + `Pragma: no-cache` + `Expires: 0`（根治）；
+  2. 前端 `load()` 6 個 `fetch` 加 `cache:'no-store'`（雙保險）；
+  3. 樂觀更新：del/toggle/add 後立即 `setState`，不等 fetch 往返（del 按 endpoint 精確移除、toggle 精確切換 isActive、add 通過 onAdded 推入）。
+- 驗證：生產新增 5→6 行、刪除 6→5 行均即時顯示，無需刷新。
