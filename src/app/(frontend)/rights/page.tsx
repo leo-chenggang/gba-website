@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
+import RightPackageInquiryForm from '@/components/frontend/RightPackageInquiryForm'
 
 export const revalidate = 60
 
@@ -187,6 +188,20 @@ export default async function RightsPage() {
                 </ul>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 意向登記 */}
+      <section className="py-20 bg-[#f7f9fb]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <p className="text-sm font-bold tracking-[2px] text-[#C9A84C] uppercase">登記體驗意向</p>
+            <h2 className="text-3xl font-bold text-[#0A2647] mt-2">權益包服務意向登記</h2>
+            <p className="text-gray-500 mt-3">本頁為服務介紹與信息登記，不提供診療、開方、售藥及支付功能；留下意向，服務專員將在 1 個工作日內與您聯繫。</p>
+          </div>
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+            <RightPackageInquiryForm />
           </div>
         </div>
       </section>

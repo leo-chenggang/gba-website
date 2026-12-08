@@ -140,6 +140,8 @@ model ContactMessage {
   name      String
   email     String
   message   String
+  referralOrg  String?   // 合作伙伴推荐（机构代码，选填）
+  referralName String?   // 推荐人姓名（选填）
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
 }
@@ -241,6 +243,28 @@ model RightPackage {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+// 权益包服务意向登记（C 端患者登记意向溯源，机构代码必填；非交易、非诊疗入口）
+model RightPackageInquiry {
+  id              Int      @id @default(autoincrement())
+  name            String                // 姓名（必填）
+  phone           String?               // 手机号
+  city            String?               // 所在城市
+  serviceInterest String?               // 感兴趣的服务方向
+  period          String?               // 倾向了解的服务周期
+  familyHelp      Boolean  @default(false) // 是否需家人代为咨询
+  healthConcern   String?               // 关注的健康问题（选填，明确标识非问诊）
+  hasRecords      Boolean?              // 是否已有既往病历/诊断资料
+  consentPrivacy  Boolean  @default(false) // 已阅读并同意隐私政策
+  consentContact  Boolean  @default(false) // 同意服务专员联系
+  consentAck      Boolean  @default(false) // 知悉登记仅为服务意向、非诊疗
+  referralOrg     String                // 机构代码（必填，溯源归因）
+  referralName    String?               // 推荐人姓名（选填）
+  ipHash          String?               // IP 哈希（限流）
+  status          String   @default("pending") // pending/contacted/referred/closed
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 // 处方药↔保健品配对目录（权益包底层产品数据）

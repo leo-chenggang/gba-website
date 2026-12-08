@@ -6,7 +6,7 @@ import {
   LayoutDashboard, Home, Building2, Stethoscope, Package, Users,
   Newspaper, Handshake, Pill, Table, Link2, Search, MessageSquare,
   Image as ImageIcon, ShieldCheck, Globe, Settings, LogOut, BarChart3, Share2,
-  Sparkles,
+  Sparkles, ClipboardList,
 } from 'lucide-react'
 
 const navGroups = [
@@ -18,6 +18,7 @@ const navGroups = [
       { label: '关于我们', href: '/admin/about',    icon: Building2 },
       { label: '服务内容', href: '/admin/services', icon: Stethoscope },
       { label: '权益包',   href: '/admin/rights',   icon: Package },
+      { label: '意向登记', href: '/admin/inquiries', icon: ClipboardList },
       { label: '团队管理', href: '/admin/team',     icon: Users },
       { label: '新闻管理', href: '/admin/news',     icon: Newspaper },
       { label: '合作伙伴', href: '/admin/partners', icon: Handshake },

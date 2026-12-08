@@ -18,6 +18,8 @@ export default function ContactForm({ email }: { email: string }) {
       name: (form.querySelector('#name') as HTMLInputElement)?.value,
       fromEmail: (form.querySelector('#fromEmail') as HTMLInputElement)?.value,
       message: (form.querySelector('#message') as HTMLTextAreaElement)?.value,
+      referralOrg: (form.querySelector('#referralOrg') as HTMLInputElement)?.value,
+      referralName: (form.querySelector('#referralName') as HTMLInputElement)?.value,
     }
 
     try {
@@ -85,6 +87,24 @@ export default function ContactForm({ email }: { email: string }) {
               rows={4}
               placeholder="请输入您想咨询的内容..."
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y"
+            />
+          </div>
+          <div>
+            <label htmlFor="referralOrg" className="block text-xs text-gray-500 mb-1">合作伙伴推荐（机构代码）</label>
+            <input
+              id="referralOrg"
+              type="text"
+              placeholder="选填，请填写为您转介的机构代码"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+            />
+          </div>
+          <div>
+            <label htmlFor="referralName" className="block text-xs text-gray-500 mb-1">推荐人姓名</label>
+            <input
+              id="referralName"
+              type="text"
+              placeholder="选填"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
             />
           </div>
           <button
