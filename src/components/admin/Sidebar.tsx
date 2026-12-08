@@ -2,11 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { useState, useEffect } from 'react'
 import {
   LayoutDashboard, Home, Building2, Stethoscope, Package, Users,
-  Newspaper, Handshake, Pill, Table, Link2, Search, MessageSquare,
+  Newspaper, Handshake, Pill, Table, Link2, Search,
   Image as ImageIcon, ShieldCheck, Globe, Settings, LogOut, BarChart3, Share2,
-  Sparkles, ClipboardList, Network, Inbox,
+  Sparkles, ClipboardList, Network, Inbox, ChevronDown,
 } from 'lucide-react'
 
 const navGroups = [
@@ -34,7 +35,6 @@ const navGroups = [
     group: '系统',
     items: [
       { label: '联络信息中心', href: '/admin/leads', icon: Inbox },
-      { label: '客户留言', href: '/admin/messages', icon: MessageSquare },
       { label: '社交媒体', href: '/admin/social-links', icon: Share2 },
       { label: '访客分析', href: '/admin/analytics', icon: BarChart3 },
       { label: '媒体库',   href: '/admin/media',    icon: ImageIcon },
@@ -45,17 +45,42 @@ const navGroups = [
   },
 ]
 
+const isItemActive = (pathname: string, href: string) =>
+  href === '/admin' ? pathname === '/admin' : pathname.startsWith(href)
+
 export default function Sidebar() {
   const pathname = usePathname()
   const router = useRouter()
+
+  // 分组折叠：默认只展开当前活跃分组，其他折叠；可点击标题切换
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
+    const init: Record<string, boolean> = {}
+    navGroups.forEach((g) => {
+      const active = g.items.some((item) => isItemActive(pathname, item.href))
+      init[g.group] = !active
+    })
+    return init
+  })
+
+  // 路由变化时，自动展开当前分组（不覆盖用户手动折叠的其他分组）
+  useEffect(() => {
+    setCollapsed((prev) => {
+      const next = { ...prev }
+      navGroups.forEach((g) => {
+        const active = g.items.some((item) => isItemActive(pathname, item.href))
+        if (active) next[g.group] = false
+      })
+      return next
+    })
+  }, [pathname])
+
+  const toggleGroup = (group: string) =>
+    setCollapsed((prev) => ({ ...prev, [group]: !prev[group] }))
 
   const handleLogout = async () => {
     await fetch('/api/auth', { method: 'DELETE' })
     router.push('/admin/login')
   }
-
-  const isActive = (href: string) =>
-    href === '/admin' ? pathname === '/admin' : pathname.startsWith(href)
 
   return (
     <aside className="w-64 min-h-screen bg-[#0A2647] text-white flex flex-col">
@@ -73,34 +98,49 @@ export default function Sidebar() {
 
       {/* ── Nav ── */}
       <nav className="flex-1 px-3 py-4 overflow-y-auto">
-        {navGroups.map(({ group, items }) => (
-          <div key={group} className="mb-6">
-            <p className="ml-3 mb-1.5 text-[10px] font-semibold tracking-widest uppercase text-white/35">
-              {group}
-            </p>
-            <ul className="space-y-0.5">
-              {items.map((item) => {
-                const active = isActive(item.href)
-                const Icon = item.icon
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-all duration-150 ${
-                        active
-                          ? 'bg-[#C9A84C] text-[#0A2647] font-semibold'
-                          : 'text-white/70 hover:bg-white/10 hover:text-white'
-                      }`}
-                    >
-                      <Icon className="w-4 h-4 shrink-0" />
-                      {item.label}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        ))}
+        {navGroups.map(({ group, items }) => {
+          const isCollapsed = collapsed[group]
+          const activeCount = items.filter((item) => isItemActive(pathname, item.href)).length
+          return (
+            <div key={group} className="mb-3">
+              <button
+                onClick={() => toggleGroup(group)}
+                className="w-full flex items-center justify-between px-3 py-1.5 rounded-md hover:bg-white/5 transition-colors"
+              >
+                <span className="text-[10px] font-semibold tracking-widest uppercase text-white/35">
+                  {group}
+                  {activeCount > 0 && (
+                    <span className="ml-2 text-[#C9A84C] normal-case tracking-normal">{`(${activeCount})`}</span>
+                  )}
+                </span>
+                <ChevronDown className={`w-3.5 h-3.5 text-white/35 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : ''}`} />
+              </button>
+              {!isCollapsed && (
+                <ul className="mt-1 space-y-0.5">
+                  {items.map((item) => {
+                    const active = isItemActive(pathname, item.href)
+                    const Icon = item.icon
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-all duration-150 ${
+                            active
+                              ? 'bg-[#C9A84C] text-[#0A2647] font-semibold'
+                              : 'text-white/70 hover:bg-white/10 hover:text-white'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4 shrink-0" />
+                          {item.label}
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+            </div>
+          )
+        })}
       </nav>
 
       {/* ── Logout ── */}

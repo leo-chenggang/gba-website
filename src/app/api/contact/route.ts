@@ -36,3 +36,20 @@ export async function GET() {
   })
   return NextResponse.json(messages)
 }
+
+// 標記已讀
+export async function PATCH(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const { id, read } = body
+    if (!id) return NextResponse.json({ error: '缺少 ID' }, { status: 400 })
+    await prisma.contactMessage.update({
+      where: { id: Number(id) },
+      data: { read: read === undefined ? true : !!read },
+    })
+    return NextResponse.json({ success: true })
+  } catch (err) {
+    console.error('[PATCH /api/contact] Error:', err)
+    return NextResponse.json({ error: '更新失败' }, { status: 500 })
+  }
+}

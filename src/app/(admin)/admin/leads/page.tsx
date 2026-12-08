@@ -60,6 +60,10 @@ export default function LeadsAdminPage() {
     await fetch('/api/rights/inquiries', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status }) })
     load()
   }
+  const markRead = async (id: number) => {
+    await fetch('/api/contact', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, read: true }) })
+    load()
+  }
 
   const total = contacts.length + appointments.length + procurements.length + inquiries.length
 
@@ -103,17 +107,21 @@ export default function LeadsAdminPage() {
           {contacts.length === 0 ? <div className="p-12 text-center text-gray-400 text-sm">暂无联系我们提交</div> : (
             <table className="w-full text-sm">
               <thead className="bg-gray-50 border-b border-gray-100 text-gray-600"><tr>
-                <th className={th}>姓名</th><th className={th}>邮箱</th><th className={th}>留言</th><th className={th}>机构代码</th><th className={th}>推荐人</th><th className={th}>时间</th>
+                <th className={th}>姓名</th><th className={th}>邮箱</th><th className={th}>留言</th><th className={th}>机构代码</th><th className={th}>推荐人</th><th className={th}>时间</th><th className={th}>操作</th>
               </tr></thead>
               <tbody className="divide-y divide-gray-50">
                 {contacts.map((r) => (
-                  <tr key={r.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 font-medium text-gray-800">{r.name}</td>
+                  <tr key={r.id} className={`hover:bg-gray-50 ${!r.read ? 'bg-blue-50/40' : ''}`}>
+                    <td className="px-4 py-3 font-medium text-gray-800">
+                      {r.name}
+                      {!r.read && <span className="ml-2 px-1.5 py-0.5 bg-[#1E6FBF] text-white text-[10px] rounded-full">新</span>}
+                    </td>
                     <td className={td}>{r.email}</td>
                     <td className={`${td} line-clamp-2 max-w-sm`}>{r.message}</td>
                     <td className="px-4 py-3"><span className="font-mono text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">{r.referralOrg || '-'}</span></td>
                     <td className={td}>{r.referralName || '-'}</td>
                     <td className="px-4 py-3 text-gray-400">{new Date(r.createdAt).toLocaleString('zh-HK')}</td>
+                    <td className="px-4 py-3">{!r.read && <button onClick={() => markRead(r.id)} className="px-2 py-1 text-xs text-[#1E6FBF] hover:bg-blue-50 rounded">标记已读</button>}</td>
                   </tr>
                 ))}
               </tbody>
