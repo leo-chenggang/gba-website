@@ -15,7 +15,7 @@ interface Settings {
 }
 
 const defaultSettings: Settings = {
-  siteName: 'GBA Life Science',
+  siteName: '广州南沙信兴互联网医院',
   logoUrl:  '',
   email:    '',
   phone:    '',
@@ -86,7 +86,7 @@ export default function SettingsPage() {
               value={form.siteName}
               onChange={(e) => set('siteName', e.target.value)}
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
-              placeholder="GBA Life Science"
+              placeholder="广州南沙信兴互联网医院"
             />
           </div>
 

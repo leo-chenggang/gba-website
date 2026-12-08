@@ -20,7 +20,7 @@ interface Props {
   navLinks: NavLink[]
 }
 
-export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
+export default function NavbarClient({ siteName, navLinks }: Props) {
   const [open, setOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<string | null>(null)
 
@@ -28,12 +28,9 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2 shrink-0" onClick={() => { setOpen(false); setOpenMenu(null) }}>
-            {logoUrl ? (
-              <img src={logoUrl} alt={siteName} className="h-8 w-auto" />
-            ) : (
-              <span className="text-xl font-bold text-[#0A2647]">{siteName}</span>
-            )}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0" onClick={() => { setOpen(false); setOpenMenu(null) }}>
+            <img src="/uploads/logo/gangyi-mark.svg" alt={siteName} className="h-8 w-8 shrink-0" />
+            <span className="text-base sm:text-lg font-bold text-[#0A2647] leading-tight whitespace-nowrap">{siteName}</span>
           </Link>
 
           {/* Desktop nav（hover 下拉） */}

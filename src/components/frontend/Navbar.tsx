@@ -16,7 +16,7 @@ export interface NavItem {
 
 export default async function Navbar() {
   const settings = await prisma.siteSettings.findFirst()
-  const siteName = settings?.siteName || 'GBA Life Science'
+  const siteName = settings?.siteName || '广州南沙信兴互联网医院'
   const lang = (await cookies()).get('lang')?.value || 'cn'
   const isEn = lang === 'en'
 

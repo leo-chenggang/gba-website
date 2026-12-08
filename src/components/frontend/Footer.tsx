@@ -5,7 +5,7 @@ import SocialLinks from './SocialLinks'
 
 export default async function Footer() {
   const settings = await prisma.siteSettings.findFirst()
-  const siteName = settings?.siteName || 'GBA Life Science'
+  const siteName = settings?.siteName || '广州南沙信兴互联网医院'
   const sites = await prisma.relatedSite.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } })
   const socials = await prisma.socialLink.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } })
 
@@ -54,8 +54,9 @@ export default async function Footer() {
         <div className="flex flex-col lg:flex-row gap-10">
           {/* 左側：Logo + 簡介 */}
           <div className="lg:w-72 shrink-0">
-            <div className="flex items-center gap-3 mb-4">
-              <img src="/uploads/logo/gangyi-logo-white.svg" alt={siteName} className="h-8 w-auto" />
+            <div className="flex items-center gap-2.5 mb-4">
+              <img src="/uploads/logo/gangyi-mark.svg" alt={siteName} className="h-8 w-8 shrink-0" />
+              <span className="text-lg font-bold text-white leading-tight whitespace-nowrap">{siteName}</span>
             </div>
             <p className="text-sm text-gray-300 leading-relaxed mb-5">
               连接粤港澳大湾区优质医疗资源，提供跨境远程问诊、药品配送、健康管理等一站式医疗服务。
