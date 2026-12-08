@@ -9,7 +9,7 @@ datasource db {
 
 model SiteSettings {
   id        Int  @id @default(autoincrement())
-  siteName  String   @default("港壹醫")
+  siteName  String   @default("广州南沙信兴互联网医院")
   logoUrl   String?
   email     String?
   phone     String?

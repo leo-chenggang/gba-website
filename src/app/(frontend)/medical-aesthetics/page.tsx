@@ -18,7 +18,7 @@ import {
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'KEE 醫美中心 · 臻萃醫美 全科守護 | 港壹醫',
+  title: 'KEE 醫美中心 · 臻萃醫美 全科守護',
   description: '香港上環信德中心西座 28 樓，約 3,000 呎雙區獨立規劃，集醫學美容、專業美容、線下診症與疫苗注射於一體的女性健康美學據點。',
 }
 
