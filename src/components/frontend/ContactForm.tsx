@@ -5,43 +5,46 @@ import { useState } from 'react'
 export default function ContactForm({ email }: { email: string }) {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
+  const [referralError, setReferralError] = useState('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setError('')
+    setReferralError('')
     if (!email) {
-      alert('暂不支持在线发送，请通过邮箱联系我们')
+      setError('暂不支持在线发送，请通过邮箱联系我们')
       return
     }
     const form = e.currentTarget
+    const nameVal = (form.querySelector('#name') as HTMLInputElement)?.value?.trim()
+    const emailVal = (form.querySelector('#fromEmail') as HTMLInputElement)?.value?.trim()
+    const messageVal = (form.querySelector('#message') as HTMLTextAreaElement)?.value?.trim()
     const referralOrgVal = (form.querySelector('#referralOrg') as HTMLInputElement)?.value?.trim()
-    if (!referralOrgVal) {
-      alert('请填写合作伙伴推荐（机构代码）')
-      return
-    }
-    setSending(true)
-    const data = {
-      name: (form.querySelector('#name') as HTMLInputElement)?.value,
-      fromEmail: (form.querySelector('#fromEmail') as HTMLInputElement)?.value,
-      message: (form.querySelector('#message') as HTMLTextAreaElement)?.value,
-      referralOrg: (form.querySelector('#referralOrg') as HTMLInputElement)?.value,
-      referralName: (form.querySelector('#referralName') as HTMLInputElement)?.value,
-    }
+    const referralNameVal = (form.querySelector('#referralName') as HTMLInputElement)?.value?.trim()
 
+    if (!nameVal) { setError('请填写您的姓名'); return }
+    if (!emailVal) { setError('请填写您的邮箱'); return }
+    if (!messageVal) { setError('请填写留言内容'); return }
+    if (!referralOrgVal) { setReferralError('请填写机构代码'); return }
+
+    setSending(true)
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ name: nameVal, fromEmail: emailVal, message: messageVal, referralOrg: referralOrgVal, referralName: referralNameVal }),
       })
       if (res.ok) {
         setSent(true)
         form.reset()
       } else {
         const err = await res.json()
-        alert(err.error || '发送失败，请直接发送邮件至 ' + email)
+        if (err.error && err.error.includes('机构代码')) setReferralError(err.error)
+        else setError(err.error || '发送失败，请直接发送邮件至 ' + email)
       }
     } catch {
-      alert('发送失败，请直接发送邮件至 ' + email)
+      setError('发送失败，请直接发送邮件至 ' + email)
     }
     setSending(false)
   }
@@ -63,13 +66,12 @@ export default function ContactForm({ email }: { email: string }) {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
             <label htmlFor="name" className="block text-xs text-gray-500 mb-1">您的姓名 *</label>
             <input
               id="name"
               type="text"
-              required
               placeholder="请输入您的姓名"
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
             />
@@ -79,7 +81,6 @@ export default function ContactForm({ email }: { email: string }) {
             <input
               id="fromEmail"
               type="email"
-              required
               placeholder="请输入您的邮箱地址"
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
             />
@@ -88,7 +89,6 @@ export default function ContactForm({ email }: { email: string }) {
             <label htmlFor="message" className="block text-xs text-gray-500 mb-1">留言内容 *</label>
             <textarea
               id="message"
-              required
               rows={4}
               placeholder="请输入您想咨询的内容..."
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y"
@@ -99,10 +99,10 @@ export default function ContactForm({ email }: { email: string }) {
             <input
               id="referralOrg"
               type="text"
-              required
               placeholder="必填，请填写为您转介的机构代码"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className={`w-full px-3 py-2 border rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0A2647] ${referralError ? 'border-red-500 ring-2 ring-red-500/20' : 'border-gray-200'}`}
             />
+            {referralError && <p className="text-xs text-red-600 mt-1.5">{referralError}</p>}
           </div>
           <div>
             <label htmlFor="referralName" className="block text-xs text-gray-500 mb-1">推荐人姓名</label>
@@ -113,6 +113,9 @@ export default function ContactForm({ email }: { email: string }) {
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
             />
           </div>
+
+          {error && <p className="text-sm text-red-600">{error}</p>}
+
           <button
             type="submit"
             disabled={sending || !email}

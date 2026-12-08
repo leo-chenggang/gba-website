@@ -15,14 +15,16 @@ export default function AppointmentForm() {
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(false)
   const [error, setError] = useState('')
+  const [referralError, setReferralError] = useState('')
 
   const set = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+    setReferralError('')
     if (!form.name.trim()) { setError('請填寫您的稱呼'); return }
-    if (!form.referralOrg.trim()) { setError('請填寫機構代碼'); return }
+    if (!form.referralOrg.trim()) { setReferralError('請填寫機構代碼'); return }
     setSubmitting(true)
     try {
       const res = await fetch('/api/aesthetics/appointments', {
@@ -32,7 +34,8 @@ export default function AppointmentForm() {
       })
       if (!res.ok) {
         const d = await res.json().catch(() => ({}))
-        setError(d.error || '提交失敗，請稍後再試')
+        if (d.error && d.error.includes('機構代碼')) setReferralError(d.error)
+        else setError(d.error || '提交失敗，請稍後再試')
       } else {
         setDone(true)
       }
@@ -72,7 +75,7 @@ export default function AppointmentForm() {
         </div>
       </div>
 
-      <ReferralFields code={form.referralOrg} name={form.referralName} onCode={(v) => set('referralOrg', v)} onName={(v) => set('referralName', v)} labelCls={labelCls} inputCls={inputCls} />
+      <ReferralFields code={form.referralOrg} name={form.referralName} onCode={(v) => { set('referralOrg', v); setReferralError('') }} onName={(v) => set('referralName', v)} labelCls={labelCls} inputCls={inputCls} error={referralError} />
 
       <div>
         <label className={labelCls}>感興趣服務</label>

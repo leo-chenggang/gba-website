@@ -25,14 +25,16 @@ export default function RightPackageInquiryForm() {
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(false)
   const [error, setError] = useState('')
+  const [referralError, setReferralError] = useState('')
 
   const set = (k: string, v: string | boolean) => setForm((f) => ({ ...f, [k]: v }))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+    setReferralError('')
     if (!form.name.trim()) { setError('請填寫您的姓名'); return }
-    if (!form.referralOrg.trim()) { setError('請填寫機構代碼'); return }
+    if (!form.referralOrg.trim()) { setReferralError('請填寫機構代碼'); return }
     if (!form.consentPrivacy || !form.consentContact || !form.consentAck) { setError('請勾選全部授權確認項'); return }
     setSubmitting(true)
     try {
@@ -43,7 +45,8 @@ export default function RightPackageInquiryForm() {
       })
       if (!res.ok) {
         const d = await res.json().catch(() => ({}))
-        setError(d.error || '提交失敗，請稍後再試')
+        if (d.error && d.error.includes('機構代碼')) setReferralError(d.error)
+        else setError(d.error || '提交失敗，請稍後再試')
       } else {
         setDone(true)
       }
@@ -112,7 +115,7 @@ export default function RightPackageInquiryForm() {
       </div>
 
       {/* 機構代碼（轉介溯源，必填） */}
-      <ReferralFields code={form.referralOrg} name={form.referralName} onCode={(v) => set('referralOrg', v)} onName={(v) => set('referralName', v)} labelCls={labelCls} inputCls={inputCls} />
+      <ReferralFields code={form.referralOrg} name={form.referralName} onCode={(v) => { set('referralOrg', v); setReferralError('') }} onName={(v) => set('referralName', v)} labelCls={labelCls} inputCls={inputCls} error={referralError} />
 
       {/* C. 健康狀況（選填，非問診） */}
       <div className="space-y-4 bg-gray-50 rounded-xl p-5">
