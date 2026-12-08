@@ -3,6 +3,7 @@ import Navbar from '@/components/frontend/Navbar'
 import Footer from '@/components/frontend/Footer'
 import AutoRefresh from '@/components/frontend/AutoRefresh'
 import ScrollToTop from '@/components/frontend/ScrollToTop'
+import FloatingInquiryButton from '@/components/frontend/FloatingInquiryButton'
 
 export default function FrontendLayout({
   children,
@@ -17,6 +18,7 @@ export default function FrontendLayout({
       <CookieBanner />
       <AutoRefresh interval={60} />
       <ScrollToTop />
+      <FloatingInquiryButton />
     </>
   )
 }

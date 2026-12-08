@@ -20,7 +20,7 @@ export default function ScrollToTop() {
       onClick={scrollToTop}
       aria-label="回到顶部"
       className={`
-        fixed bottom-6 right-6 z-50
+        fixed bottom-24 right-6 z-50
         w-10 h-10 rounded-full
         bg-[#0A2647] text-white
         shadow-lg hover:bg-[#0d3060]
