@@ -12,8 +12,13 @@ export default function ContactForm({ email }: { email: string }) {
       alert('暂不支持在线发送，请通过邮箱联系我们')
       return
     }
-    setSending(true)
     const form = e.currentTarget
+    const referralOrgVal = (form.querySelector('#referralOrg') as HTMLInputElement)?.value?.trim()
+    if (!referralOrgVal) {
+      alert('请填写合作伙伴推荐（机构代码）')
+      return
+    }
+    setSending(true)
     const data = {
       name: (form.querySelector('#name') as HTMLInputElement)?.value,
       fromEmail: (form.querySelector('#fromEmail') as HTMLInputElement)?.value,
@@ -90,11 +95,12 @@ export default function ContactForm({ email }: { email: string }) {
             />
           </div>
           <div>
-            <label htmlFor="referralOrg" className="block text-xs text-gray-500 mb-1">合作伙伴推荐（机构代码）</label>
+            <label htmlFor="referralOrg" className="block text-xs text-gray-500 mb-1">合作伙伴推荐（机构代码）<span className="text-red-500">*</span></label>
             <input
               id="referralOrg"
               type="text"
-              placeholder="选填，请填写为您转介的机构代码"
+              required
+              placeholder="必填，请填写为您转介的机构代码"
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
             />
           </div>

@@ -6,7 +6,7 @@ import {
   LayoutDashboard, Home, Building2, Stethoscope, Package, Users,
   Newspaper, Handshake, Pill, Table, Link2, Search, MessageSquare,
   Image as ImageIcon, ShieldCheck, Globe, Settings, LogOut, BarChart3, Share2,
-  Sparkles, ClipboardList,
+  Sparkles, ClipboardList, Network,
 } from 'lucide-react'
 
 const navGroups = [
@@ -27,6 +27,7 @@ const navGroups = [
       { label: '处方药配对', href: '/admin/pairings', icon: Link2 },
       { label: '搜索药品', href: '/admin/products', icon: Search },
       { label: '医美中心', href: '/admin/aesthetics', icon: Sparkles },
+      { label: '机构代码', href: '/admin/referral-codes', icon: Network },
     ],
   },
   {

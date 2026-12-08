@@ -10,14 +10,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: '请填写完整信息' }, { status: 400 })
     }
 
-    // 合作伙伴推荐（机构代码）选填：填了须校验有效（匹配后台 isActive 机构）
+    // 合作伙伴推荐（机构代码）必填 + 有效性校验（匹配后台 isActive 机构）
     const referralOrgS = String(referralOrg || '').trim()
     const referralNameS = String(referralName || '').trim()
-    if (referralOrgS) {
-      if (referralOrgS.length > 30) return NextResponse.json({ error: '机构代码过长' }, { status: 400 })
-      const partner = await prisma.referralPartner.findUnique({ where: { code: referralOrgS } })
-      if (!partner || !partner.isActive) return NextResponse.json({ error: '机构代码无效，请核对后重新填写' }, { status: 400 })
-    }
+    if (!referralOrgS) return NextResponse.json({ error: '请填写机构代码' }, { status: 400 })
+    if (referralOrgS.length > 30) return NextResponse.json({ error: '机构代码过长' }, { status: 400 })
+    const partner = await prisma.referralPartner.findUnique({ where: { code: referralOrgS } })
+    if (!partner || !partner.isActive) return NextResponse.json({ error: '机构代码无效，请核对后重新填写' }, { status: 400 })
 
     await prisma.contactMessage.create({
       data: { name, email: fromEmail, message, referralOrg: referralOrgS || null, referralName: referralNameS || null },
