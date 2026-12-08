@@ -41,13 +41,14 @@ export async function POST(req: NextRequest) {
     if (message && String(message).length > 500) return NextResponse.json({ error: '備註過長' }, { status: 400 })
     if (!items || !String(items).trim()) return NextResponse.json({ error: '請選擇採購項目' }, { status: 400 })
 
-    // B2B2C 轉介溯源：推薦機構必填，非「無」時推薦人必填
-    const referralOrgS = String(referralOrg || '').trim()
-    const referralNameS = String(referralName || '').trim()
-    if (!referralOrgS) return NextResponse.json({ error: '請選擇推薦機構' }, { status: 400 })
-    if (referralOrgS.length > 100) return NextResponse.json({ error: '推薦機構過長' }, { status: 400 })
-    if (referralOrgS !== '無' && !referralNameS) return NextResponse.json({ error: '請填寫推薦人姓名' }, { status: 400 })
+    // B2B2C 轉介溯源：機構代碼必填 + 有效性校驗（匹配後台 isActive 且有 code 的機構）
+    const referralOrgS = String(referralOrg || '').trim()   // 機構代碼
+    const referralNameS = String(referralName || '').trim()  // 推薦人姓名（選填）
+    if (!referralOrgS) return NextResponse.json({ error: '請填寫機構代碼' }, { status: 400 })
+    if (referralOrgS.length > 30) return NextResponse.json({ error: '機構代碼過長' }, { status: 400 })
     if (referralNameS.length > 50) return NextResponse.json({ error: '推薦人姓名過長' }, { status: 400 })
+    const partner = await prisma.referralPartner.findUnique({ where: { code: referralOrgS } })
+    if (!partner || !partner.isActive) return NextResponse.json({ error: '機構代碼無效，請核對後重新填寫' }, { status: 400 })
 
     // 限流：同 IP 哈希 1 小時內最多 N 次
     const ipHash = hashIp(getClientIp(req))
@@ -71,7 +72,7 @@ export async function POST(req: NextRequest) {
         quantity: quantity || null,
         message: message || null,
         referralOrg: referralOrgS,
-        referralName: referralOrgS === '無' ? null : referralNameS,
+        referralName: referralNameS || null,
         ipHash,
       },
     })

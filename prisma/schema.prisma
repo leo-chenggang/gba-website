@@ -384,6 +384,7 @@ model ProcurementInquiry {
 model ReferralPartner {
   id        Int      @id @default(autoincrement())
   name      String                 // 推薦機構名稱（合作藥房/診所/健康管理公司/代理等）
+  code      String?  @unique       // 機構代碼（唯一，前台用戶手動填寫溯源，後台管理；前台不顯示下拉）
   sortOrder Int      @default(0)
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Send, CheckCircle2 } from 'lucide-react'
-import ReferralFields, { REFERRAL_NONE } from './ReferralFields'
+import ReferralFields from './ReferralFields'
 
 // 醫美預約諮詢表單（閉環前端：提交 → POST → 落庫 → 後台可見）
 // 生產級防護：蜜罐防 bot + 前端 maxLength（服務端另有兜底校驗 + 限流）
@@ -22,8 +22,7 @@ export default function AppointmentForm() {
     e.preventDefault()
     setError('')
     if (!form.name.trim()) { setError('請填寫您的稱呼'); return }
-    if (!form.referralOrg) { setError('請選擇推薦機構'); return }
-    if (form.referralOrg !== REFERRAL_NONE && !form.referralName.trim()) { setError('請填寫推薦人姓名'); return }
+    if (!form.referralOrg.trim()) { setError('請填寫機構代碼'); return }
     setSubmitting(true)
     try {
       const res = await fetch('/api/aesthetics/appointments', {
@@ -73,7 +72,7 @@ export default function AppointmentForm() {
         </div>
       </div>
 
-      <ReferralFields org={form.referralOrg} name={form.referralName} onOrg={(v) => set('referralOrg', v)} onName={(v) => set('referralName', v)} labelCls={labelCls} inputCls={inputCls} />
+      <ReferralFields code={form.referralOrg} name={form.referralName} onCode={(v) => set('referralOrg', v)} onName={(v) => set('referralName', v)} labelCls={labelCls} inputCls={inputCls} />
 
       <div>
         <label className={labelCls}>感興趣服務</label>

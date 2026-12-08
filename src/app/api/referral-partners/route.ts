@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 
-// 推薦機構名單（B2B2C 轉介溯源）—— 後台 CRUD
-// 前台表單的「推薦機構」下拉選項由此讀取（GET 僅返回 isActive 的，供表單下拉）
+// 推薦機構名單（B2B2C 轉介溯源）—— 後台 CRUD（機構名 + 機構代碼）
+// 前台表單不再讀取下拉，改為用戶手動填寫機構代碼；此 GET 供後台管理（all=1 查全部）使用
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
@@ -17,9 +17,15 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { name, sortOrder } = body || {}
+    const { name, sortOrder, code } = body || {}
     if (!name || !String(name).trim()) return NextResponse.json({ error: '機構名為必填' }, { status: 400 })
-    const row = await prisma.referralPartner.create({ data: { name: String(name).trim(), sortOrder: sortOrder ?? 0 } })
+    const codeS = code ? String(code).trim() : null
+    // 機構代碼唯一性（選填，填了須唯一）
+    if (codeS) {
+      const dup = await prisma.referralPartner.findUnique({ where: { code: codeS } })
+      if (dup) return NextResponse.json({ error: '機構代碼已存在' }, { status: 400 })
+    }
+    const row = await prisma.referralPartner.create({ data: { name: String(name).trim(), code: codeS, sortOrder: sortOrder ?? 0 } })
     return NextResponse.json(row, { status: 201 })
   } catch (err) {
     console.error('[POST /api/referral-partners] Error:', err)
@@ -30,12 +36,19 @@ export async function POST(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   try {
     const body = await req.json()
-    const { id, name, sortOrder, isActive } = body || {}
+    const { id, name, sortOrder, isActive, code } = body || {}
     if (!id) return NextResponse.json({ error: '缺少 id' }, { status: 400 })
+    // 機構代碼唯一性（改 code 時校驗，排除自身）
+    const codeS = code === undefined ? undefined : (code ? String(code).trim() : null)
+    if (codeS) {
+      const dup = await prisma.referralPartner.findUnique({ where: { code: codeS } })
+      if (dup && dup.id !== Number(id)) return NextResponse.json({ error: '機構代碼已存在' }, { status: 400 })
+    }
     const row = await prisma.referralPartner.update({
       where: { id: Number(id) },
       data: {
         ...(name !== undefined && { name }),
+        ...(codeS !== undefined && { code: codeS }),
         ...(sortOrder !== undefined && { sortOrder: Number(sortOrder) }),
         ...(isActive !== undefined && { isActive }),
       },

@@ -13,7 +13,7 @@ interface AestheticProduct { id: number; name: string; nickname: string | null; 
 interface WellnessSupplement { id: number; name: string; nameEn: string | null; madeIn: string | null; description: string | null; sortOrder: number; isActive: boolean }
 interface AestheticAppointment { id: number; name: string; phone: string | null; service: string | null; interest: string | null; message: string | null; referralOrg: string | null; referralName: string | null; status: string; createdAt: string }
 interface ProcurementInquiry { id: number; companyName: string; contactName: string; phone: string | null; email: string | null; wechat: string | null; category: string; items: string; quantity: string | null; message: string | null; referralOrg: string | null; referralName: string | null; status: string; createdAt: string }
-interface ReferralPartner { id: number; name: string; sortOrder: number; isActive: boolean }
+interface ReferralPartner { id: number; name: string; code: string | null; sortOrder: number; isActive: boolean }
 
 const TABS: { key: Tab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { key: 'services', label: '核心服務', icon: Sparkles },
@@ -342,7 +342,7 @@ function AppointmentTab({ rows, onStatus }: { rows: AestheticAppointment[]; onSt
         <table className="w-full text-sm">
           <thead className="bg-gray-50 border-b border-gray-100">
             <tr className="text-left text-gray-600">
-              <th className="px-5 py-3 font-semibold">姓名</th><th className="px-5 py-3 font-semibold">電話</th><th className="px-5 py-3 font-semibold">服務</th><th className="px-5 py-3 font-semibold">推薦來源</th><th className="px-5 py-3 font-semibold">意向</th><th className="px-5 py-3 font-semibold">時間</th><th className="px-5 py-3 font-semibold">狀態</th>
+              <th className="px-5 py-3 font-semibold">姓名</th><th className="px-5 py-3 font-semibold">電話</th><th className="px-5 py-3 font-semibold">服務</th><th className="px-5 py-3 font-semibold">機構代碼</th><th className="px-5 py-3 font-semibold">意向</th><th className="px-5 py-3 font-semibold">時間</th><th className="px-5 py-3 font-semibold">狀態</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
@@ -388,7 +388,7 @@ function ProcurementTab({ rows, onStatus }: { rows: ProcurementInquiry[]; onStat
         <table className="w-full text-sm">
           <thead className="bg-gray-50 border-b border-gray-100">
             <tr className="text-left text-gray-600">
-              <th className="px-5 py-3 font-semibold">公司</th><th className="px-5 py-3 font-semibold">聯絡人</th><th className="px-5 py-3 font-semibold">類別</th><th className="px-5 py-3 font-semibold">推薦來源</th><th className="px-5 py-3 font-semibold">採購明細</th><th className="px-5 py-3 font-semibold">時間</th><th className="px-5 py-3 font-semibold">狀態</th>
+              <th className="px-5 py-3 font-semibold">公司</th><th className="px-5 py-3 font-semibold">聯絡人</th><th className="px-5 py-3 font-semibold">類別</th><th className="px-5 py-3 font-semibold">機構代碼</th><th className="px-5 py-3 font-semibold">採購明細</th><th className="px-5 py-3 font-semibold">時間</th><th className="px-5 py-3 font-semibold">狀態</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
@@ -416,14 +416,15 @@ function ProcurementTab({ rows, onStatus }: { rows: ProcurementInquiry[]; onStat
 
 /* ── 推薦機構 ── */
 function ReferralPartnerTab({ rows, reload, onDel, onToggle, onAdded }: { rows: ReferralPartner[]; reload: () => void; onDel: (id: number) => void; onToggle: (id: number, current: boolean) => void; onAdded: (item: ReferralPartner) => void }) {
-  const [form, setForm] = useState({ name: '', sortOrder: 0 })
+  const [form, setForm] = useState({ name: '', code: '', sortOrder: 0 })
   const [editId, setEditId] = useState<number | null>(null)
   const [edit, setEdit] = useState<Partial<ReferralPartner>>({})
 
   const add = async () => {
     if (!form.name.trim()) return alert('機構名為必填')
     const row = await fetch('/api/referral-partners', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) }).then((r) => r.json())
-    setForm({ name: '', sortOrder: 0 }); onAdded(row); reload()
+    if (row.error) return alert(row.error)
+    setForm({ name: '', code: '', sortOrder: 0 }); onAdded(row); reload()
   }
   const saveEdit = async () => {
     await fetch('/api/referral-partners', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: editId, ...edit }) })
@@ -432,21 +433,23 @@ function ReferralPartnerTab({ rows, reload, onDel, onToggle, onAdded }: { rows: 
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-      <div className="p-5 border-b border-gray-100 flex gap-3 bg-gray-50">
+      <div className="p-5 border-b border-gray-100 flex flex-wrap gap-3 bg-gray-50">
         <input className={`${inputCls} max-w-xs`} placeholder="推薦機構名稱 *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <input className={`${inputCls} max-w-[180px] font-mono`} placeholder="機構代碼（選填）" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
         <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-[#A65A6A] text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59] shrink-0"><Plus className="w-4 h-4" />新增</button>
       </div>
       <table className="w-full text-sm">
         <thead className="bg-gray-50 border-b border-gray-100">
           <tr className="text-left text-gray-600">
-            <th className="px-5 py-3 font-semibold">機構名稱</th><th className="px-5 py-3 font-semibold text-right">操作</th>
+            <th className="px-5 py-3 font-semibold">機構名稱</th><th className="px-5 py-3 font-semibold">機構代碼</th><th className="px-5 py-3 font-semibold text-right">操作</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-50">
           {rows.map((r) => editId === r.id ? (
-            <tr key={r.id}><td colSpan={2} className="p-4 bg-rose-50/40">
-              <div className="flex items-center gap-3">
+            <tr key={r.id}><td colSpan={3} className="p-4 bg-rose-50/40">
+              <div className="flex flex-wrap items-center gap-3">
                 <input className={`${inputCls} max-w-xs`} value={edit.name || ''} onChange={(e) => setEdit({ ...edit, name: e.target.value })} />
+                <input className={`${inputCls} max-w-[180px] font-mono`} value={edit.code || ''} onChange={(e) => setEdit({ ...edit, code: e.target.value })} />
                 <button onClick={saveEdit} className="px-4 py-2 bg-[#A65A6A] text-white text-sm rounded-lg">保存</button>
                 <button onClick={() => setEditId(null)} className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg">取消</button>
               </div>
@@ -454,6 +457,7 @@ function ReferralPartnerTab({ rows, reload, onDel, onToggle, onAdded }: { rows: 
           ) : (
             <tr key={r.id} className="hover:bg-gray-50">
               <td className="px-5 py-3 font-medium text-gray-800">{r.name}</td>
+              <td className="px-5 py-3">{r.code ? <span className="font-mono text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">{r.code}</span> : '-'}</td>
               <td className="px-5 py-3 text-right space-x-2">
                 <button onClick={() => onToggle(r.id, r.isActive)} className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${r.isActive ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-gray-200 text-gray-500 hover:bg-gray-300'}`}>{r.isActive ? '已啟用' : '已停用'}</button>
                 <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-[#A65A6A] hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>

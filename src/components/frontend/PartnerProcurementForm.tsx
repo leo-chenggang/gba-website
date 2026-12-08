@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Send, CheckCircle2 } from 'lucide-react'
-import ReferralFields, { REFERRAL_NONE } from './ReferralFields'
+import ReferralFields from './ReferralFields'
 
 // 合作方採購詢價表單（B2B 閉環前端：內地合作方選購醫美產品/保健品/權益包 → POST → 落庫 → 後台報價）
 // 生產級防護：蜜罐防 bot + 前端 maxLength（服務端另有兜底校驗 + 限流）
@@ -45,8 +45,7 @@ export default function PartnerProcurementForm({ products, supplements, packages
     setError('')
     if (!form.companyName.trim()) { setError('請填寫公司名稱'); return }
     if (!form.contactName.trim()) { setError('請填寫聯絡人'); return }
-    if (!form.referralOrg) { setError('請選擇推薦機構'); return }
-    if (form.referralOrg !== REFERRAL_NONE && !form.referralName.trim()) { setError('請填寫推薦人姓名'); return }
+    if (!form.referralOrg.trim()) { setError('請填寫機構代碼'); return }
     const items = Object.values(selected)
     if (items.length === 0) { setError('請至少選擇一項採購項目'); return }
     setSubmitting(true)
@@ -99,7 +98,7 @@ export default function PartnerProcurementForm({ products, supplements, packages
         </div>
       </div>
 
-      <ReferralFields org={form.referralOrg} name={form.referralName} onOrg={(v) => set('referralOrg', v)} onName={(v) => set('referralName', v)} labelCls={labelCls} inputCls={inputCls} />
+      <ReferralFields code={form.referralOrg} name={form.referralName} onCode={(v) => set('referralOrg', v)} onName={(v) => set('referralName', v)} labelCls={labelCls} inputCls={inputCls} />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div>
