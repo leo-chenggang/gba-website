@@ -6,7 +6,7 @@ import {
   LayoutDashboard, Home, Building2, Stethoscope, Package, Users,
   Newspaper, Handshake, Pill, Table, Link2, Search, MessageSquare,
   Image as ImageIcon, ShieldCheck, Globe, Settings, LogOut, BarChart3, Share2,
-  Sparkles, ClipboardList, Network,
+  Sparkles, ClipboardList, Network, Inbox,
 } from 'lucide-react'
 
 const navGroups = [
@@ -33,6 +33,7 @@ const navGroups = [
   {
     group: '系统',
     items: [
+      { label: '联络信息中心', href: '/admin/leads', icon: Inbox },
       { label: '客户留言', href: '/admin/messages', icon: MessageSquare },
       { label: '社交媒体', href: '/admin/social-links', icon: Share2 },
       { label: '访客分析', href: '/admin/analytics', icon: BarChart3 },
