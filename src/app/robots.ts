@@ -18,6 +18,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/", "/login/"],
       },
     ],
-    sitemap: "https://www.gbalifescience.cn/sitemap.xml",
+    sitemap: "https://www.gbals.hk/sitemap.xml",
   }
 }

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.gbalifescience.cn"
+  const baseUrl = "https://www.gbals.hk"
 
   const staticRoutes = [
     "",

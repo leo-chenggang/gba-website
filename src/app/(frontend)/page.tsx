@@ -6,6 +6,7 @@ import PartnerLogo from '@/components/frontend/PartnerLogo'
 import DrugComparisonTable from '@/components/frontend/DrugComparisonTable'
 import ProductSearch from '@/components/frontend/ProductSearch'
 import RelatedSites from '@/components/frontend/RelatedSites'
+import Reveal from '@/components/frontend/Reveal'
 
 export const revalidate = 30
 
@@ -89,15 +90,16 @@ export default async function HomePage() {
             <p className="text-gray-500">覆盖跨境医疗全流程</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s) => (
-              <ServiceCard
-                key={s.key}
-                title={s.title}
-                titleEn={s.titleEn}
-                description={s.description}
-                imageUrl={s.imageUrl}
-                href={`/services/${s.key}`}
-              />
+            {services.map((s, i) => (
+              <Reveal key={s.key} delay={i * 80} className="h-full">
+                <ServiceCard
+                  title={s.title}
+                  titleEn={s.titleEn}
+                  description={s.description}
+                  imageUrl={s.imageUrl}
+                  href={`/services/${s.key}`}
+                />
+              </Reveal>
             ))}
           </div>
         </div>

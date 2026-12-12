@@ -1,4 +1,4 @@
-# GBA官网 (gbalifescience.cn) · 栈项目
+# GBA官网 (gbals.hk) · 栈项目
 
 > 港医网官方网站 · Next.js 14+ · Prisma 5 · Ant Design 5
 > 版本: v2.0 | 更新: 2026-07-22 | 总架构师: 程刚

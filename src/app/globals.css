@@ -38,6 +38,27 @@ body {
   }
 }
 
+/* ══════════════════════════════════════════
+   滚动渐入（Reveal 组件）
+   ══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* 无障碍：减少动效直接显示（双保险，配合 Reveal 组件 JS 判断） */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* 适老化：正文可读字号 + 行高（长者友好） */
 @media (min-width: 640px) {
   html { font-size: 16.5px; }

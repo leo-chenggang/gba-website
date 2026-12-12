@@ -4,16 +4,16 @@
 
 ## 核心頁面
 
-- [首頁](https://www.gbalifescience.cn/)：跨境醫療一站式入口。
-- [慢病共治權益包](https://www.gbalifescience.cn/rights)：糖代謝／心腦血管／痛風尿酸三大專治包 + 銀髮／男士／女士／青少年四人群關愛包，3／6／12 個月檔位。
-- [數智家醫](https://www.gbalifescience.cn/smart-health)：心口貼 ER1 動態心電、藍牙血糖計、24 小時健康監測、異常預警→覆查。
-- [平台介紹](https://www.gbalifescience.cn/platform)：跨境視診合規三層、創辦人劉信通醫生、BIOHK 2026、B2B2C 生態。
-- [處方藥配對](https://www.gbalifescience.cn/pairings)：香港註冊處方藥與保健品配搭，按主題分組。
-- [服務](https://www.gbalifescience.cn/services)：遠程問診／藥品配送／健康 App／內地藥品香港註冊上市輔導／B2B。
-- [藥品中心](https://www.gbalifescience.cn/pharmacy)：香港註冊處方藥與保健品。
-- [健康資訊](https://www.gbalifescience.cn/health-info)：公司新聞／政策法規／健康知識。
-- [合作夥伴](https://www.gbalifescience.cn/partners)：醫療機構與行業夥伴。
-- [關於我們](https://www.gbalifescience.cn/about)：公司簡介／發展歷程／專業團隊／資質證書／社會責任。
+- [首頁](https://www.gbals.hk/)：跨境醫療一站式入口。
+- [慢病共治權益包](https://www.gbals.hk/rights)：糖代謝／心腦血管／痛風尿酸三大專治包 + 銀髮／男士／女士／青少年四人群關愛包，3／6／12 個月檔位。
+- [數智家醫](https://www.gbals.hk/smart-health)：心口貼 ER1 動態心電、藍牙血糖計、24 小時健康監測、異常預警→覆查。
+- [平台介紹](https://www.gbals.hk/platform)：跨境視診合規三層、創辦人劉信通醫生、BIOHK 2026、B2B2C 生態。
+- [處方藥配對](https://www.gbals.hk/pairings)：香港註冊處方藥與保健品配搭，按主題分組。
+- [服務](https://www.gbals.hk/services)：遠程問診／藥品配送／健康 App／內地藥品香港註冊上市輔導／B2B。
+- [藥品中心](https://www.gbals.hk/pharmacy)：香港註冊處方藥與保健品。
+- [健康資訊](https://www.gbals.hk/health-info)：公司新聞／政策法規／健康知識。
+- [合作夥伴](https://www.gbals.hk/partners)：醫療機構與行業夥伴。
+- [關於我們](https://www.gbals.hk/about)：公司簡介／發展歷程／專業團隊／資質證書／社會責任。
 
 ## 可對接數據 API（供 AI Agent 檢索）
 

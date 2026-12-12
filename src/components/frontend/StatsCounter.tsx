@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import Reveal from '@/components/frontend/Reveal'
 
 // 品牌/厂商杂质正则（公司后缀 + 品牌名）
 const BRAND_PATTERN = /(Inc|Ltd|LTD|LLC|AG|GmbH|Co\.|Corp|有限公司|公司|Pharma|Laborator|製藥|制药|廠|厂|藥廠|Menarini|Teva|Sanofi|Alcon|Fresenius|Medicom|Mustela|Stella|Systane|Ezerra|Ceradan|Dicoflor|Bioxtra)/i
@@ -58,11 +59,11 @@ export default async function StatsCounter() {
     <section className="py-16 bg-[#F4F7FB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-          {stats.map((s) => (
-            <div key={s.label} className="text-center">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 80} className="text-center">
               <p className="text-4xl font-bold text-[#0A2647] mb-2">{s.value}</p>
-              <p className="text-sm text-gray-500">{s.label}</p>
-            </div>
+              <p className="text-sm text-gray-600">{s.label}</p>
+            </Reveal>
           ))}
         </div>
       </div>

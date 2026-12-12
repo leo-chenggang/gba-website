@@ -9,7 +9,7 @@ export default async function HeroBanner() {
 
   if (banners.length === 0) {
     return (
-      <section className="relative bg-gradient-to-br from-[#0A2647] via-[#0d3060] to-[#1E6FBF] text-white">
+      <section className="relative bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="max-w-3xl">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
@@ -17,7 +17,7 @@ export default async function HeroBanner() {
               <span className="text-[#C9A84C]">优质医疗资源</span>
             </h1>
             <p className="text-lg sm:text-xl text-gray-200 mb-8 leading-relaxed">
-              为大湾区居民提供跨境远程问诊、药品配送、健康管理等一站式医疗服务
+              为大湾区居民提供香港医生线上问诊、香港原厂药品合规直送，不出境即享香港优质医疗
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/services" className="px-6 py-3 bg-[#C9A84C] text-[#0A2647] font-semibold rounded-lg hover:bg-[#d4b55a]">了解服务</Link>
@@ -33,7 +33,7 @@ export default async function HeroBanner() {
   // 選第一張有圖的 Banner，都沒圖則選第一張
   const b = banners.find((b) => b.imageUrl) || banners[0]
   return (
-    <section className="relative bg-gradient-to-br from-[#0A2647] via-[#0d3060] to-[#1E6FBF] text-white overflow-hidden">
+    <section className="relative bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white overflow-hidden">
       {/* 背景图片 */}
       {b.imageUrl && (
         <div className="absolute inset-0 opacity-30">

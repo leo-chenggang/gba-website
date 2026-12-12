@@ -1,6 +1,6 @@
 # ADR — KEE 醫美中心模組（/medical-aesthetics）
 
-> 日期：2026-12-04 ｜ 总架构师：程刚 ｜ 项目：gbalifescience.cn（港壹醫）
+> 日期：2026-12-04 ｜ 总架构师：程刚 ｜ 项目：gbals.hk（港壹醫）
 
 ## 一、決策
 

@@ -46,7 +46,7 @@ const clinicSchema = {
     addressRegion: '上環',
     addressCountry: 'HK',
   },
-  url: 'https://gbalifescience.cn/medical-aesthetics',
+  url: 'https://gbals.hk/medical-aesthetics',
   telephone: '+852',
   makesOffer: [],
 }
