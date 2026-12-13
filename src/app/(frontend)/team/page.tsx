@@ -4,6 +4,7 @@ import prisma from '@/lib/prisma'
 import TeamCard from '@/components/frontend/TeamCard'
 import TeamTabs from '@/components/frontend/TeamTabs'
 import PageBanner from '@/components/frontend/PageBanner'
+import AboutTabs from '@/components/frontend/AboutTabs'
 import Link from 'next/link'
 
 export default async function TeamPage() {
@@ -21,6 +22,8 @@ export default async function TeamPage() {
   return (
     <div>
       <PageBanner title="专业团队" subtitle="Greater Bay Area Medical Experts" />
+
+      <AboutTabs current="team" />
 
       <TeamTabs current="all" />
 

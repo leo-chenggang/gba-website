@@ -3,6 +3,7 @@ export const revalidate = 600
 import prisma from '@/lib/prisma'
 import TeamCard from '@/components/frontend/TeamCard'
 import TeamTabs from '@/components/frontend/TeamTabs'
+import AboutTabs from '@/components/frontend/AboutTabs'
 
 export default async function MedicalTeamPage() {
   const members = await prisma.teamMember.findMany({
@@ -18,6 +19,7 @@ export default async function MedicalTeamPage() {
           <p className="text-gray-300">专业医疗专家</p>
         </div>
       </section>
+      <AboutTabs current="team" />
       <TeamTabs current="medical" />
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

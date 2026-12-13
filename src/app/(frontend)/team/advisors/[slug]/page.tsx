@@ -3,6 +3,7 @@ export const revalidate = 600
 import prisma from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import TeamTabs from '@/components/frontend/TeamTabs'
+import AboutTabs from '@/components/frontend/AboutTabs'
 
 export default async function TeamDetailPage({
   params,
@@ -24,6 +25,7 @@ export default async function TeamDetailPage({
         </div>
       </section>
 
+      <AboutTabs current="team" />
       <TeamTabs current={catMap[member.category] || 'all'} />
 
       <section className="py-16">

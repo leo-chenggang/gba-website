@@ -20,6 +20,19 @@ model SiteSettings {
   aboutMilestones  String?
   aboutCredentials String?
   aboutCSR         String?
+  // 港壹医平台介绍（PDF2）：核心价值/创办人/购药流程/跨国合作/政策背景
+  aboutCoreValues   String?   // JSON [{title, desc}] 企业核心价值
+  aboutFounderName  String?   // 创办人姓名
+  aboutFounderTitles String?  // 创办人头衔（换行分隔）
+  aboutFounderIntro String?   // 创办人简介
+  aboutComplianceLayers String? // JSON [{layer, title, points[]}] 合规三层
+  aboutFlow         String?   // JSON [{step, title, desc}] 购药流程
+  aboutCoop         String?   // JSON [{title, desc}] 跨国药厂合作
+  aboutPolicyPoints String?   // JSON [{title, desc}] 政策背景
+  // 联盟（PDF1）：联盟介绍/工作组/会员准则
+  aboutAllianceIntro String?  // 联盟介绍（长文本）
+  aboutWorkingGroups String?  // JSON [{name, desc}] 6 工作组
+  aboutMemberCriteria String? // JSON [{title, desc}] 会员准则
   icpNumber        String?
   updatedAt DateTime @updatedAt
 }

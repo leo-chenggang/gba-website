@@ -79,8 +79,8 @@ export default async function Navbar() {
       children: [
         { href: '/about', label: '公司简介', labelEn: 'Company' },
         { href: '/platform', label: '平台介绍', labelEn: 'Platform' },
-        { href: '/team', label: '专业团队', labelEn: 'Team' },
         { href: '/about/milestones', label: '发展历程', labelEn: 'Milestones' },
+        { href: '/team', label: '专业团队', labelEn: 'Team' },
         { href: '/about/compliance-credentials', label: '资质证书', labelEn: 'Credentials' },
         { href: '/about/csr', label: '社会责任', labelEn: 'CSR' },
       ],
