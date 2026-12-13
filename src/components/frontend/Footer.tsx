@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
 import { Mail, Phone, MapPin } from 'lucide-react'
+import { normalizeUrl } from '@/lib/url'
 import SocialLinks from './SocialLinks'
 
 export default async function Footer() {
   const settings = await prisma.siteSettings.findFirst()
-  const siteName = settings?.siteName || '广州南沙信兴互联网医院'
+  const siteName = settings?.siteName || '港壹医 · 大湾区生命科技有限公司'
   const sites = await prisma.relatedSite.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } })
   const socials = await prisma.socialLink.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } })
 
@@ -124,7 +125,7 @@ export default async function Footer() {
               {sites.map((s) => (
                 <a
                   key={s.id}
-                  href={s.url}
+                  href={normalizeUrl(s.url)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-gray-400 hover:text-white transition-colors"

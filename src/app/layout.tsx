@@ -5,23 +5,23 @@ import VisitorTracker from "@/components/frontend/VisitorTracker"
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.gbals.hk"),
   title: {
-    default: "广州南沙信兴互联网医院 - 港壹医",
-    template: "%s | 广州南沙信兴互联网医院",
+    default: "港壹医 · 大湾区生命科技有限公司",
+    template: "%s | 港壹医 · 大湾区生命科技有限公司",
   },
   description: "连接粤港澳大湾区优质医疗资源，提供香港医生跨境远程问诊、香港原产地药品配送、健康管理、内地药品香港注册上市辅导等一站式医疗服务。",
-  keywords: "大湾区, 粤港澳, 跨境医疗, 远程问诊, 药品配送, 香港医生, 互联网医院, 健康管理, 广州南沙信兴互联网医院",
-  authors: [{ name: "广州南沙信兴互联网医院" }],
+  keywords: "大湾区, 粤港澳, 跨境医疗, 远程问诊, 药品配送, 香港医生, 互联网医院, 健康管理, 大湾区生命科技, 港壹医",
+  authors: [{ name: "大湾区生命科技有限公司" }],
   openGraph: {
     type: "website",
     locale: "zh_HK",
-    siteName: "广州南沙信兴互联网医院",
-    title: "广州南沙信兴互联网医院 - 港壹医",
+    siteName: "港壹医 · 大湾区生命科技有限公司",
+    title: "港壹医 · 大湾区生命科技有限公司",
     description: "跨境远程问诊、药品配送、健康管理一站式医疗服务",
     images: "/images/og-image.jpg",
   },
   twitter: {
     card: "summary_large_image",
-    title: "广州南沙信兴互联网医院 - 港壹医",
+    title: "港壹医 · 大湾区生命科技有限公司",
     description: "跨境远程问诊、药品配送、健康管理一站式医疗服务",
   },
   robots: {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "MedicalOrganization",
-  "name": "广州南沙信兴互联网医院",
+  "name": "大湾区生命科技有限公司",
   "alternateName": "港壹医 · 大湾区生命科技",
   "url": "https://www.gbals.hk",
   "logo": "https://www.gbals.hk/uploads/logo/de20d785-8f82-49b8-8874-4e9a785d4bee.png",
@@ -54,7 +54,7 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "广州南沙信兴互联网医院",
+  "name": "港壹医 · 大湾区生命科技有限公司",
   "url": "https://www.gbals.hk",
   "inLanguage": "zh-HK",
 }
@@ -69,6 +69,8 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/svg+xml" href="/uploads/logo/gangyi-mark.svg" />
+        <link rel="apple-touch-icon" href="/uploads/logo/gangyi-mark.svg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

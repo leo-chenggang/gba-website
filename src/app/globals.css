@@ -127,3 +127,14 @@ p, li, a, span {
   height: 0;
   pointer-events: none;
 }
+
+/* ══════════════════════════════════════════
+   Banner 横向滚动墙：隐藏滚动条（保留滚动能力）
+   ══════════════════════════════════════════ */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;             /* Chrome/Safari */
+}
