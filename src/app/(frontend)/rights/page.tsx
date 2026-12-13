@@ -75,6 +75,31 @@ export default async function RightsPage() {
                         {p.supplement && <p className="text-sm text-gray-600 mt-1.5">{p.supplement}</p>}
                       </div>
                     )}
+                    {p.device && (
+                      <div className="mt-4 bg-blue-50 rounded-xl p-4">
+                        <p className="text-xs font-bold text-[#0A2647] mb-1.5">器械與監測</p>
+                        <p className="text-sm text-gray-600">{p.device}</p>
+                      </div>
+                    )}
+                    {p.notes && (
+                      <div className="mt-4">
+                        <p className="text-xs font-bold text-[#0A2647] mb-1.5">用藥提示</p>
+                        <ul className="space-y-1">
+                          {p.notes.split('\n').filter(Boolean).map((n, i) => (
+                            <li key={i} className="text-xs text-gray-500 flex gap-1.5">
+                              <span className="text-[#C9A84C]">·</span>{n}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {p.price && (
+                      <div className="mt-5 pt-5 border-t border-gray-100 flex items-baseline gap-3 flex-wrap">
+                        <span className="text-3xl font-extrabold text-[#0A2647]">RMB {p.price}</span>
+                        {p.totalValue && <span className="text-sm text-gray-400 line-through">{p.totalValue}</span>}
+                        {p.discount && <span className="text-xs font-bold text-[#0A2647] bg-[#E8D9A8] px-2 py-0.5 rounded">{p.discount}</span>}
+                      </div>
+                    )}
                     <Link href={`/rights/${p.key}`} className="mt-6 text-sm font-semibold text-[#C9A84C] hover:text-[#0A2647] transition-colors">
                       了解詳情 →
                     </Link>

@@ -13,6 +13,11 @@ interface RightPackage {
   drugRx: string | null
   supplement: string | null
   tagline: string | null
+  totalValue: string | null
+  price: string | null
+  discount: string | null
+  device: string | null
+  notes: string | null
   ageRange: string | null
   icon: string | null
   sortOrder: number
@@ -21,7 +26,9 @@ interface RightPackage {
 
 const EMPTY_FORM = {
   key: '', type: 'disease', title: '', titleEn: '', fit: '', ageRange: '', icon: '',
-  tagline: '', services: '', drugRx: '', supplement: '', sortOrder: 0,
+  tagline: '', services: '', drugRx: '', supplement: '',
+  totalValue: '', price: '', discount: '', device: '', notes: '',
+  sortOrder: 0,
 }
 
 const FIELD = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]'
@@ -39,8 +46,8 @@ export default function RightsPage() {
   const load = () => fetch('/api/rights').then((r) => r.json()).then((d) => { setList(d); setLoading(false) })
   useEffect(() => { load() }, [])
 
-  const setF = (k: string, v: string | number) => setForm((f) => ({ ...f, [k]: v }))
-  const setE = (k: string, v: string | number) => setEditForm((f) => f ? { ...f, [k]: v } : f)
+  const setF = (k: string, v: string | number | boolean) => setForm((f) => ({ ...f, [k]: v }))
+  const setE = (k: string, v: string | number | boolean) => setEditForm((f) => f ? { ...f, [k]: v } : f)
 
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault(); setSaving(true)
@@ -107,6 +114,16 @@ export default function RightsPage() {
             <input value={form.supplement} onChange={(e) => setF('supplement', e.target.value)} className={FIELD} placeholder="血糖安 Sugar Blocker" /></div>
           <div><label className={LABEL}>配搭要点</label>
             <input value={form.tagline} onChange={(e) => setF('tagline', e.target.value)} className={FIELD} placeholder="控糖基礎用藥，兼顧抗糖與體重" /></div>
+          <div><label className={LABEL}>总值（原价，如 1,200）</label>
+            <input value={form.totalValue} onChange={(e) => setF('totalValue', e.target.value)} className={FIELD} placeholder="1,200" /></div>
+          <div><label className={LABEL}>包价（权益包价，如 799）</label>
+            <input value={form.price} onChange={(e) => setF('price', e.target.value)} className={FIELD} placeholder="799" /></div>
+          <div><label className={LABEL}>优惠（如 省 33%）</label>
+            <input value={form.discount} onChange={(e) => setF('discount', e.target.value)} className={FIELD} placeholder="省 33%" /></div>
+          <div className="sm:col-span-3"><label className={LABEL}>器械与监测（如 ER1 心电贴 + 首月动态心电）</label>
+            <input value={form.device} onChange={(e) => setF('device', e.target.value)} className={FIELD} placeholder="樂普心安寶 ER1 心口貼 ×1 · 首月 24 小時動態心電監測" /></div>
+          <div className="sm:col-span-3"><label className={LABEL}>用药提示（每行一条）</label>
+            <textarea value={form.notes} onChange={(e) => setF('notes', e.target.value)} rows={3} className={FIELD} placeholder={'漏服勿自行補雙倍劑量\n拔牙、胃鏡等有創操作前告知醫生'} /></div>
           <div><label className={LABEL}>排序权重</label>
             <input type="number" min={0} value={form.sortOrder} onChange={(e) => setF('sortOrder', parseInt(e.target.value) || 0)} className={FIELD} /></div>
         </div>
@@ -137,6 +154,11 @@ export default function RightsPage() {
                     <div><label className={LABEL}>处方药配对</label><input value={editForm.drugRx || ''} onChange={(e) => setE('drugRx', e.target.value)} className={FIELD} /></div>
                     <div><label className={LABEL}>保健品配对</label><input value={editForm.supplement || ''} onChange={(e) => setE('supplement', e.target.value)} className={FIELD} /></div>
                     <div><label className={LABEL}>配搭要点</label><input value={editForm.tagline || ''} onChange={(e) => setE('tagline', e.target.value)} className={FIELD} /></div>
+                    <div><label className={LABEL}>总值</label><input value={editForm.totalValue || ''} onChange={(e) => setE('totalValue', e.target.value)} className={FIELD} placeholder="1,200" /></div>
+                    <div><label className={LABEL}>包价</label><input value={editForm.price || ''} onChange={(e) => setE('price', e.target.value)} className={FIELD} placeholder="799" /></div>
+                    <div><label className={LABEL}>优惠</label><input value={editForm.discount || ''} onChange={(e) => setE('discount', e.target.value)} className={FIELD} placeholder="省 33%" /></div>
+                    <div className="sm:col-span-3"><label className={LABEL}>器械与监测</label><input value={editForm.device || ''} onChange={(e) => setE('device', e.target.value)} className={FIELD} placeholder="樂普心安寶 ER1 心口貼" /></div>
+                    <div className="sm:col-span-3"><label className={LABEL}>用药提示（每行一条）</label><textarea value={editForm.notes || ''} onChange={(e) => setE('notes', e.target.value)} rows={3} className={FIELD} /></div>
                     <div><label className={LABEL}>排序</label><input type="number" min={0} value={editForm.sortOrder} onChange={(e) => setE('sortOrder', parseInt(e.target.value) || 0)} className={FIELD} /></div>
                     <div className="flex items-end"><label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={editForm.isActive} onChange={(e) => setE('isActive', e.target.checked)} />前台显示</label></div>
                   </div>

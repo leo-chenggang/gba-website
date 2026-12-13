@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import ImageUploader from '@/components/ui/ImageUploader'
+import { ChevronUp, ChevronDown } from 'lucide-react'
 
 interface RelatedSite {
   id: number
@@ -8,12 +10,13 @@ interface RelatedSite {
   nameEn: string | null
   domain: string
   url: string
+  logoUrl: string | null
   description: string | null
   sortOrder: number
   isActive: boolean
 }
 
-const EMPTY_FORM = { name: '', nameEn: '', domain: '', url: '', description: '', sortOrder: 0 }
+const EMPTY_FORM = { name: '', nameEn: '', domain: '', url: '', logoUrl: '', description: '', sortOrder: 0 }
 
 export default function RelatedSitesPage() {
   const [sites, setSites] = useState<RelatedSite[]>([])
@@ -97,6 +100,27 @@ export default function RelatedSitesPage() {
     }
   }
 
+  // 上移/下移：交换相邻 site 的 sortOrder
+  const move = async (index: number, dir: -1 | 1) => {
+    const target = index + dir
+    if (target < 0 || target >= sites.length) return
+    const a = sites[index]
+    const b = sites[target]
+    try {
+      await fetch(`/api/related-sites/${a.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...a, sortOrder: b.sortOrder }),
+      })
+      await fetch(`/api/related-sites/${b.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...b, sortOrder: a.sortOrder }),
+      })
+      load()
+    } catch { alert('排序失败，请重试') }
+  }
+
   return (
     <div>
       <div className="mb-6">
@@ -132,6 +156,15 @@ export default function RelatedSitesPage() {
               placeholder="https://www.lcone.hk" />
           </div>
           <div className="sm:col-span-2">
+            <ImageUploader
+              value={form.logoUrl}
+              onChange={(url) => setF('logoUrl', url)}
+              folder="sites"
+              label="站点 Logo（可选，缺省显示名称首字母）"
+              aspectRatio="1:1"
+            />
+          </div>
+          <div className="sm:col-span-2">
             <label className="block text-xs font-medium text-gray-600 mb-1">一句话定位</label>
             <input value={form.description} onChange={(e) => setF('description', e.target.value)}
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
@@ -160,7 +193,7 @@ export default function RelatedSitesPage() {
           </div>
         ) : (
           <div className="divide-y divide-gray-50">
-            {sites.map((s) =>
+            {sites.map((s, index) =>
               editId === s.id && editForm ? (
                 <div key={s.id} className="p-5 bg-blue-50/40">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
@@ -183,6 +216,15 @@ export default function RelatedSitesPage() {
                       <label className="block text-xs font-medium text-gray-600 mb-1">链接地址 *</label>
                       <input required value={editForm.url} onChange={(e) => setE('url', e.target.value)}
                         className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <ImageUploader
+                        value={editForm.logoUrl || ''}
+                        onChange={(url) => setE('logoUrl', url)}
+                        folder="sites"
+                        label="站点 Logo（可选，缺省显示名称首字母）"
+                        aspectRatio="1:1"
+                      />
                     </div>
                     <div className="sm:col-span-2">
                       <label className="block text-xs font-medium text-gray-600 mb-1">一句话定位</label>
@@ -215,6 +257,13 @@ export default function RelatedSitesPage() {
                 </div>
               ) : (
                 <div key={s.id} className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50 transition-colors">
+                  <div className="w-10 h-10 shrink-0 rounded-lg overflow-hidden bg-[#0A2647] flex items-center justify-center">
+                    {s.logoUrl ? (
+                      <img src={s.logoUrl} alt={s.name} className="w-full h-full object-contain" />
+                    ) : (
+                      <span className="text-white font-bold text-lg">{s.name.charAt(0)}</span>
+                    )}
+                  </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-gray-800 truncate">{s.name}</p>
                     <div className="flex items-center gap-2 mt-0.5">
@@ -225,9 +274,16 @@ export default function RelatedSitesPage() {
                     </div>
                     {s.description && <p className="text-xs text-gray-500 truncate mt-0.5">{s.description}</p>}
                   </div>
-                  <div className="text-xs text-gray-400 w-10 text-center flex-shrink-0">
-                    <span className="block text-gray-500 font-medium">{s.sortOrder}</span>
-                    <span className="text-gray-400">排序</span>
+                  <div className="flex flex-col items-center gap-0.5 shrink-0">
+                    <button onClick={() => move(index, -1)} disabled={index === 0}
+                      aria-label="上移" className="p-0.5 text-gray-400 hover:text-[#0A2647] disabled:opacity-30 disabled:cursor-not-allowed">
+                      <ChevronUp className="w-4 h-4" />
+                    </button>
+                    <span className="text-xs text-gray-500 font-medium w-6 text-center">{index + 1}</span>
+                    <button onClick={() => move(index, 1)} disabled={index === sites.length - 1}
+                      aria-label="下移" className="p-0.5 text-gray-400 hover:text-[#0A2647] disabled:opacity-30 disabled:cursor-not-allowed">
+                      <ChevronDown className="w-4 h-4" />
+                    </button>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <button onClick={() => startEdit(s)}

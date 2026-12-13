@@ -9,13 +9,14 @@ export async function PUT(
   const id = parseInt(idStr)
   if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
   try {
-    const { key, type, title, titleEn, fit, services, drugRx, supplement, tagline, ageRange, icon, sortOrder, isActive } = await req.json()
+    const { key, type, title, titleEn, fit, services, drugRx, supplement, tagline, totalValue, price, discount, device, notes, ageRange, icon, sortOrder, isActive } = await req.json()
     if (!title) return NextResponse.json({ error: '名称为必填项' }, { status: 400 })
     const pkg = await prisma.rightPackage.update({
       where: { id },
       data: {
         key, type, title, titleEn, fit, services, drugRx, supplement,
-        tagline, ageRange, icon, sortOrder: sortOrder ?? 0, isActive,
+        tagline, totalValue, price, discount, device, notes,
+        ageRange, icon, sortOrder: sortOrder ?? 0, isActive,
       },
     })
     return NextResponse.json(pkg)

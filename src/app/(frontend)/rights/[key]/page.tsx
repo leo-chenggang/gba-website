@@ -37,6 +37,13 @@ export default async function RightPackageDetailPage({ params }: { params: Promi
           <h1 className="text-4xl font-extrabold mt-2">{pkg.title}</h1>
           {pkg.titleEn && <p className="text-lg text-[#cfe0f2] mt-2 tracking-wider">{pkg.titleEn}</p>}
           {pkg.fit && <p className="text-base text-[#cfe0f2] mt-4 max-w-2xl">{pkg.fit}</p>}
+          {pkg.price && (
+            <div className="mt-6 flex items-baseline gap-3 flex-wrap">
+              <span className="text-3xl font-extrabold text-[#C9A84C]">RMB {pkg.price}</span>
+              {pkg.totalValue && <span className="text-lg text-[#a9c0d8] line-through">{pkg.totalValue}</span>}
+              {pkg.discount && <span className="text-sm font-bold text-[#0A2647] bg-[#C9A84C] px-3 py-1 rounded-full">{pkg.discount}</span>}
+            </div>
+          )}
         </div>
       </section>
 
@@ -72,6 +79,24 @@ export default async function RightPackageDetailPage({ params }: { params: Promi
               <div className="bg-[#E8D9A8]/40 rounded-2xl p-6 border border-[#C9A84C]/30">
                 <h3 className="text-sm font-bold text-[#0A2647] mb-2">配搭要點</h3>
                 <p className="text-sm text-gray-700 font-medium">{pkg.tagline}</p>
+              </div>
+            )}
+            {pkg.device && (
+              <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
+                <h3 className="text-sm font-bold text-[#0A2647] mb-2">器械與監測</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{pkg.device}</p>
+              </div>
+            )}
+            {pkg.notes && (
+              <div className="bg-white rounded-2xl p-6 border border-gray-100">
+                <h3 className="text-sm font-bold text-[#0A2647] mb-2">用藥提示</h3>
+                <ul className="space-y-1.5">
+                  {pkg.notes.split('\n').filter(Boolean).map((n, i) => (
+                    <li key={i} className="text-xs text-gray-500 flex gap-1.5">
+                      <span className="text-[#C9A84C]">·</span>{n}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
           </div>

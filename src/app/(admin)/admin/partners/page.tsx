@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import ImageUploader from '@/components/ui/ImageUploader'
+import { normalizeUrl } from '@/lib/url'
 
 interface Partner {
   id: string
@@ -260,7 +261,7 @@ export default function PartnersPage() {
                         {categoryLabel(p.category)}
                       </span>
                       {p.websiteUrl && (
-                        <a href={p.websiteUrl} target="_blank" rel="noreferrer"
+                        <a href={normalizeUrl(p.websiteUrl)} target="_blank" rel="noreferrer"
                           className="text-xs text-[#1E6FBF] hover:underline truncate max-w-xs"
                         >
                           {p.websiteUrl}

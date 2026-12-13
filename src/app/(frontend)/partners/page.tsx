@@ -4,6 +4,7 @@ import prisma from '@/lib/prisma'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Handshake } from 'lucide-react'
+import { normalizeUrl } from '@/lib/url'
 import PageBanner from '@/components/frontend/PageBanner'
 
 export default async function PartnersPage() {
@@ -51,7 +52,7 @@ export default async function PartnersPage() {
                   </div>
                 )
                 return p.websiteUrl ? (
-                  <a key={p.id} href={p.websiteUrl} target="_blank" rel="noopener noreferrer">{card}</a>
+                  <a key={p.id} href={normalizeUrl(p.websiteUrl)} target="_blank" rel="noopener noreferrer">{card}</a>
                 ) : card
               })}
             </div>

@@ -1,6 +1,7 @@
 import prisma from '@/lib/prisma'
 import Image from 'next/image'
 import { Handshake } from 'lucide-react'
+import { normalizeUrl } from '@/lib/url'
 
 export default async function PartnerLogo() {
   const partners = await prisma.partner.findMany({
@@ -30,7 +31,7 @@ export default async function PartnerLogo() {
               </div>
             )
             return p.websiteUrl ? (
-              <a key={p.id} href={p.websiteUrl} target="_blank" rel="noopener noreferrer">
+              <a key={p.id} href={normalizeUrl(p.websiteUrl)} target="_blank" rel="noopener noreferrer">
                 {content}
               </a>
             ) : content

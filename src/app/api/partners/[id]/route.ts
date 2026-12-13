@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { normalizeUrl } from '@/lib/url'
 
 export async function GET(
   _req: NextRequest,
@@ -24,7 +25,7 @@ export async function PUT(
     const { name, logoUrl, websiteUrl, category, sortOrder, isActive } = await req.json()
     const partner = await prisma.partner.update({
       where: { id },
-      data: { name, logoUrl, websiteUrl, category, sortOrder: sortOrder ?? 0, ...(isActive !== undefined ? { isActive } : {}) },
+      data: { name, logoUrl, websiteUrl: websiteUrl ? normalizeUrl(websiteUrl) : null, category, sortOrder: sortOrder ?? 0, ...(isActive !== undefined ? { isActive } : {}) },
     })
     return NextResponse.json(partner)
   } catch (err) {

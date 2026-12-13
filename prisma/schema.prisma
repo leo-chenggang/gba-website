@@ -218,6 +218,7 @@ model RelatedSite {
   nameEn      String?
   domain      String
   url         String
+  logoUrl     String?  // 站點 logo 圖片（/uploads/sites/xxx.webp 或外鏈 URL，缺省前端首字母佔位）
   description String?
   sortOrder   Int      @default(0)
   isActive    Boolean  @default(true)
@@ -237,6 +238,11 @@ model RightPackage {
   drugRx      String?           // 处方药配对
   supplement  String?           // 保健品配对
   tagline     String?           // 配搭要点
+  totalValue  String?           // 总值（原价，如 "1,200"）
+  price       String?           // 包价（权益包价格，如 "799"）
+  discount    String?           // 优惠（如 "省 33%"）
+  device      String?           // 器械与监测（如 ER1 心电贴 + 首月动态心电）
+  notes       String?           // 用药提示（换行分隔）
   ageRange    String?           // 人群包年龄范围
   icon        String?           // emoji 图标
   sortOrder   Int      @default(0)

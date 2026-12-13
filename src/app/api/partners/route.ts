@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { normalizeUrl } from '@/lib/url'
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest) {
     const { name, logoUrl, websiteUrl, category, sortOrder } = body
     if (!name) return NextResponse.json({ error: '名称为必填项' }, { status: 400 })
     const partner = await prisma.partner.create({
-      data: { name, logoUrl, websiteUrl, category, sortOrder: sortOrder ?? 0 },
+      data: { name, logoUrl, websiteUrl: websiteUrl ? normalizeUrl(websiteUrl) : null, category, sortOrder: sortOrder ?? 0 },
     })
     return NextResponse.json(partner, { status: 201 })
   } catch (err) {
