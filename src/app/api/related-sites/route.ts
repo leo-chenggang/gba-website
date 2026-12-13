@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { normalizeUrl } from '@/lib/url'
 
-// 前台只返回启用的相关网站（软删过滤 isActive）
-export async function GET() {
+// 前台只返回启用的相关网站（软删过滤 isActive）；?all=1 供后台查全部（含停用）
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url)
+  const all = searchParams.get('all') === '1'
   const sites = await prisma.relatedSite.findMany({
-    where: { isActive: true },
+    where: all ? undefined : { isActive: true },
     orderBy: { sortOrder: 'asc' },
   })
   return NextResponse.json(sites)

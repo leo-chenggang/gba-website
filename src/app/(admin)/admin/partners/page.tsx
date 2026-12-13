@@ -28,7 +28,7 @@ export default function PartnersPage() {
   const [editSaving, setEditSaving] = useState(false)
 
   const load = () =>
-    fetch('/api/partners')
+    fetch('/api/partners?all=1')
       .then((r) => r.json())
       .then((d) => { setPartners(d); setLoading(false) })
 

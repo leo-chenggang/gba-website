@@ -29,7 +29,7 @@ export default function RelatedSitesPage() {
   const [editSaving, setEditSaving] = useState(false)
 
   const load = () =>
-    fetch('/api/related-sites')
+    fetch('/api/related-sites?all=1')
       .then((r) => r.json())
       .then((d) => { setSites(d); setLoading(false) })
 
