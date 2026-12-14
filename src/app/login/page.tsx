@@ -16,16 +16,28 @@ export default function LoginPage() {
     setLoading(true)
     setError('')
 
-    const res = await fetch('/api/auth', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
-    })
+    try {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      })
 
-    if (res.ok) {
-      router.push('/admin')
-    } else {
-      setError('密码错误，请重试')
+      if (res.ok) {
+        router.push('/admin')
+      } else {
+        // 依後端狀態碼區分錯誤（限流 429 / 密碼錯誤 401 / 其他），並讀取後端返回的具體訊息
+        let msg = '登录失败，请检查密码'
+        try {
+          const data = await res.json()
+          if (data?.error) msg = data.error
+        } catch {}
+        setError(msg)
+        setLoading(false)
+      }
+    } catch (err) {
+      // 網路異常：避免 loading 卡死（按鈕永遠「登录中...」無響應 = 閃退貢獻因素）
+      setError('网络错误，请重试')
       setLoading(false)
     }
   }
