@@ -1,0 +1,39 @@
+import { NextRequest, NextResponse } from 'next/server'
+import prisma from '@/lib/prisma'
+
+export async function GET() {
+  const list = await prisma.drugFamily.findMany({
+    orderBy: { sortOrder: 'asc' },
+    include: { _count: { select: { skus: true } } },
+  })
+  return NextResponse.json(list)
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const b = await req.json()
+    if (!b.slug) return NextResponse.json({ error: 'slug 为必填项' }, { status: 400 })
+    if (!b.genericName) return NextResponse.json({ error: '内地通用名为必填项' }, { status: 400 })
+    if (!b.hkBrandName) return NextResponse.json({ error: '港版药名为必填项' }, { status: 400 })
+    const row = await prisma.drugFamily.create({
+      data: {
+        slug: b.slug, diseaseCategory: b.diseaseCategory || '', genericName: b.genericName,
+        genericNameEn: b.genericNameEn, hkBrandName: b.hkBrandName, hkProductName: b.hkProductName,
+        mainlandBrand: b.mainlandBrand, isOriginator: b.isOriginator ?? true,
+        manufacturer: b.manufacturer, certHolder: b.certHolder, regNos: b.regNos,
+        legalClass: b.legalClass || 'POM', dosageForm: b.dosageForm, techIcon: b.techIcon,
+        dosageOptions: b.dosageOptions, techSelling: b.techSelling,
+        identity: b.identity, formulation: b.formulation, indication: b.indication,
+        usage: b.usage, adverse: b.adverse, interaction: b.interaction,
+        blackBox: b.blackBox, specWarning: b.specWarning, storageTemp: b.storageTemp,
+        imageUrl: b.imageUrl, processImageUrl: b.processImageUrl,
+        specDetail: b.specDetail, coaNote: b.coaNote, slaNote: b.slaNote,
+        sortOrder: b.sortOrder ?? 0,
+      },
+    })
+    return NextResponse.json(row, { status: 201 })
+  } catch (err) {
+    console.error('[POST /api/drug-families]', err)
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}

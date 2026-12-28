@@ -433,3 +433,70 @@ model ReferralPartner {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+// ══════════════════════════════════════════════════════════════════
+// 慢病权益包 V2（对齐设计方案 V1.0：57 SKU · 11 药家族 · 三阶配置器 · B/C 双视角）
+//   视觉：深海医蓝 #0F2D52 + 临床青绿 #0E7C7B（权益包频道专属，区别于全站 brand 色）
+//   数据：单品主数据表（DrugFamily）+ SKU 组装表（RightsSku）双层解耦
+// ══════════════════════════════════════════════════════════════════
+
+// 核心药品家族（单品主数据表 · 11 款港版慢病药 · 6 大医学信息模块）
+model DrugFamily {
+  id              Int      @id @default(autoincrement())
+  slug            String   @unique          // 家族标识（norvasc/olmetec/exforge/adalat/lipitor/crestor/plavix/rivacryst/aspirin/glucophage/febuxostat）
+  diseaseCategory String                     // 5 大病症：高尿酸/痛风、高血压、高血脂、冠心病/抗栓、糖尿病
+  genericName     String                     // 内地通用名（氨氯地平）
+  genericNameEn   String?                    // 英文通用名（amlodipine）
+  hkBrandName     String                     // 港版药名（健压乐）
+  hkProductName   String?                    // 港版注册产品名（NORVASC TAB）
+  mainlandBrand   String?                    // 内地商品名（络活喜）
+  isOriginator    Boolean  @default(true)    // 原研药 true / 国际品牌仿制药 false
+  manufacturer    String?                    // 药厂（辉瑞/晖致 Viatris）
+  certHolder      String?                    // 香港持证商
+  regNos          String?                    // 香港注册号（多规格逗号分隔）
+  legalClass      String   @default("POM")   // POM 处方药 / NP 非处方药
+  dosageForm      String?                    // 剂型工艺（GITS 渗透泵 / GelShield 缓释 / SPC 单片复方）
+  techIcon        String?                    // 剂型技术微图标短词
+  dosageOptions   String?                    // 剂量规格选项（逗号分隔，如 "5mg,10mg"）
+  techSelling     String?                    // 剂型工艺核心卖点
+  identity        String?                    // ① 身份与注册资质
+  formulation     String?                    // ② 剂型工艺与临床优势
+  indication      String?                    // ③ 权威适应症与循证
+  usage           String?                    // ④ 规范用法与必读科普
+  adverse         String?                    // ⑤ 不良反应与复查建议
+  interaction     String?                    // ⑥ 联用提示与储存管理
+  blackBox        String?                    // FDA 黑框警示
+  specWarning     String?                    // 规格/人群差异警示（琥珀色）
+  storageTemp     String?                    // 储存温控
+  imageUrl        String?                    // 白底高清实盒图
+  processImageUrl String?                    // 工艺原理简图（GITS 渗透泵 / GelShield 缓释 / 单导联心电贴）
+  specDetail      String?                    // 每粒毫克数 / 全成分标签
+  coaNote         String?                    // 批次 COA 资质说明
+  slaNote         String?                    // 服务时效 SLA（如乐普 ER1 专家解读响应时效）
+  sortOrder       Int      @default(0)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  skus            RightsSku[]
+}
+
+// 权益包 SKU 组装表（57 款）
+model RightsSku {
+  id           Int        @id @default(autoincrement())
+  code         String     @unique          // SKU 编码
+  drugFamilyId Int
+  drugFamily   DrugFamily @relation(fields: [drugFamilyId], references: [id])
+  dosage       String?                      // 剂量规格（5mg/10mg/20mg）
+  period       String                       // 周期（2月/3月/12月）
+  tier         String                       // 层级（基础/基础+/科技/科技+/升级/升级+/升级科技+）
+  drugCount    String?                      // 核心药品数量（如 80mg×28片×3盒）
+  supplement   String?                      // 膳食补充剂
+  otc          String?                      // 港版 OTC（幸福伤风素）
+  hasEr1       Boolean  @default(false)     // 含乐普 ER1 心口贴
+  price        Int                          // 套装售价 RMB
+  b2bTag       String?                      // B 端客群标签（高频获客/中高端/高净值）
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

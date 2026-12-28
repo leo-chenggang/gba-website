@@ -1,0 +1,32 @@
+import { NextRequest, NextResponse } from 'next/server'
+import prisma from '@/lib/prisma'
+
+export async function GET() {
+  const list = await prisma.rightsSku.findMany({
+    orderBy: [{ drugFamilyId: 'asc' }, { price: 'asc' }],
+    include: { drugFamily: { select: { id: true, hkBrandName: true, genericName: true, diseaseCategory: true } } },
+  })
+  return NextResponse.json(list)
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const b = await req.json()
+    if (!b.code) return NextResponse.json({ error: 'SKU 编码为必填项' }, { status: 400 })
+    if (!b.drugFamilyId) return NextResponse.json({ error: '药品家族为必填项' }, { status: 400 })
+    if (!b.period) return NextResponse.json({ error: '周期为必填项' }, { status: 400 })
+    if (!b.tier) return NextResponse.json({ error: '层级为必填项' }, { status: 400 })
+    const row = await prisma.rightsSku.create({
+      data: {
+        code: b.code, drugFamilyId: Number(b.drugFamilyId), dosage: b.dosage,
+        period: b.period, tier: b.tier, drugCount: b.drugCount, supplement: b.supplement,
+        otc: b.otc, hasEr1: b.hasEr1 ?? false, price: Number(b.price) || 0,
+        b2bTag: b.b2bTag, sortOrder: b.sortOrder ?? 0,
+      },
+    })
+    return NextResponse.json(row, { status: 201 })
+  } catch (err) {
+    console.error('[POST /api/rights-skus]', err)
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}

@@ -1,0 +1,183 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+
+interface Family { id: number; hkBrandName: string; genericName: string }
+interface Sku {
+  id: number
+  code: string
+  drugFamilyId: number
+  dosage: string | null
+  period: string
+  tier: string
+  drugCount: string | null
+  supplement: string | null
+  otc: string | null
+  hasEr1: boolean
+  price: number
+  b2bTag: string | null
+  sortOrder: number
+  isActive: boolean
+  drugFamily?: { hkBrandName: string; genericName: string }
+}
+
+const PERIODS = ['2月', '3月', '12月']
+const TIERS = ['基础', '基础+', '科技', '科技+', '升级', '升级+', '升级科技+']
+const B2B_TAGS = ['', '高频获客', '中高端', '高净值']
+
+const EMPTY = { code: '', drugFamilyId: 0, dosage: '', period: '3月', tier: '基础', drugCount: '', supplement: '', otc: '', hasEr1: false, price: 0, b2bTag: '', sortOrder: 0 }
+
+const FIELD = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]'
+const LABEL = 'block text-xs font-medium text-gray-600 mb-1'
+
+export default function RightsSkusPage() {
+  const [list, setList] = useState<Sku[]>([])
+  const [families, setFamilies] = useState<Family[]>([])
+  const [loading, setLoading] = useState(true)
+  const [form, setForm] = useState({ ...EMPTY })
+  const [saving, setSaving] = useState(false)
+  const [editId, setEditId] = useState<number | null>(null)
+  const [editForm, setEditForm] = useState<Sku | null>(null)
+  const [editSaving, setEditSaving] = useState(false)
+  const [filterFamily, setFilterFamily] = useState<number>(0)
+
+  const load = async () => {
+    const [skus, fams] = await Promise.all([
+      fetch('/api/rights-skus').then((r) => r.json()),
+      fetch('/api/drug-families').then((r) => r.json()),
+    ])
+    setList(skus); setFamilies(fams); setLoading(false)
+  }
+  useEffect(() => { load() }, [])
+
+  const setF = (k: string, v: string | number | boolean) => setForm((f) => ({ ...f, [k]: v }))
+  const setE = (k: string, v: string | number | boolean) => setEditForm((f) => f ? { ...f, [k]: v } : f)
+
+  const handleAdd = async (e: React.FormEvent) => {
+    e.preventDefault(); setSaving(true)
+    try {
+      const res = await fetch('/api/rights-skus', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+      if (!res.ok) { const d = await res.json().catch(() => ({})); alert(d.error || '添加失败') }
+      else { setForm({ ...EMPTY }); load() }
+    } catch { alert('网络错误') } finally { setSaving(false) }
+  }
+
+  const handleEditSave = async () => {
+    if (!editForm) return; setEditSaving(true)
+    try {
+      const res = await fetch(`/api/rights-skus/${editForm.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(editForm) })
+      if (!res.ok) { const d = await res.json().catch(() => ({})); alert(d.error || '保存失败') }
+      else { setEditId(null); setEditForm(null); load() }
+    } catch { alert('网络错误') } finally { setEditSaving(false) }
+  }
+
+  const handleDelete = async (id: number) => {
+    if (!confirm('确定删除该 SKU？')) return
+    try {
+      const res = await fetch(`/api/rights-skus/${id}`, { method: 'DELETE' })
+      if (!res.ok) { const d = await res.json(); alert('删除失败：' + (d.error || res.status)) }
+      else load()
+    } catch { alert('删除失败') }
+  }
+
+  const displayList = filterFamily ? list.filter((s) => s.drugFamilyId === filterFamily) : list
+
+  return (
+    <div>
+      <div className="mb-6 flex items-end justify-between flex-wrap gap-3">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-800">权益包 SKU 管理（组装表）</h2>
+          <p className="text-sm text-gray-500 mt-1">共 {list.length} 款 SKU · 按药品家族组装</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <label className="text-xs text-gray-500">筛选家族：</label>
+          <select value={filterFamily} onChange={(e) => setFilterFamily(Number(e.target.value))} className={FIELD + ' !w-44'}>
+            <option value={0}>全部家族</option>
+            {families.map((f) => <option key={f.id} value={f.id}>{f.hkBrandName}</option>)}
+          </select>
+        </div>
+      </div>
+
+      {/* 添加表单 */}
+      <form onSubmit={handleAdd} className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 mb-6">
+        <h3 className="text-sm font-semibold text-gray-700 mb-4">添加 SKU</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div><label className={LABEL}>SKU 编码 *</label><input required value={form.code} onChange={(e) => setF('code', e.target.value)} className={FIELD} placeholder="RIV-10-3M-BASIC" /></div>
+          <div><label className={LABEL}>药品家族 *</label>
+            <select required value={form.drugFamilyId} onChange={(e) => setF('drugFamilyId', Number(e.target.value))} className={FIELD}>
+              <option value={0}>选择家族</option>
+              {families.map((f) => <option key={f.id} value={f.id}>{f.hkBrandName}（{f.genericName}）</option>)}
+            </select></div>
+          <div><label className={LABEL}>剂量规格</label><input value={form.dosage} onChange={(e) => setF('dosage', e.target.value)} className={FIELD} placeholder="10mg" /></div>
+          <div><label className={LABEL}>周期 *</label>
+            <select value={form.period} onChange={(e) => setF('period', e.target.value)} className={FIELD}>{PERIODS.map((p) => <option key={p} value={p}>{p}</option>)}</select></div>
+          <div><label className={LABEL}>层级 *</label>
+            <select value={form.tier} onChange={(e) => setF('tier', e.target.value)} className={FIELD}>{TIERS.map((t) => <option key={t} value={t}>{t}包</option>)}</select></div>
+          <div><label className={LABEL}>核心药品数量</label><input value={form.drugCount} onChange={(e) => setF('drugCount', e.target.value)} className={FIELD} placeholder="10mg×28片×3盒" /></div>
+          <div><label className={LABEL}>膳食补充剂</label><input value={form.supplement} onChange={(e) => setF('supplement', e.target.value)} className={FIELD} placeholder="Activitae山楂果×12瓶" /></div>
+          <div><label className={LABEL}>港版 OTC</label><input value={form.otc} onChange={(e) => setF('otc', e.target.value)} className={FIELD} placeholder="幸福伤风素12片×1盒" /></div>
+          <div><label className={LABEL}>套装售价（RMB）*</label><input required type="number" min={0} value={form.price} onChange={(e) => setF('price', parseInt(e.target.value) || 0)} className={FIELD} /></div>
+          <div><label className={LABEL}>B 端客群标签</label>
+            <select value={form.b2bTag} onChange={(e) => setF('b2bTag', e.target.value)} className={FIELD}>{B2B_TAGS.map((t) => <option key={t} value={t}>{t || '—'}</option>)}</select></div>
+          <div><label className={LABEL}>排序权重</label><input type="number" min={0} value={form.sortOrder} onChange={(e) => setF('sortOrder', parseInt(e.target.value) || 0)} className={FIELD} /></div>
+          <div className="flex items-end"><label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={form.hasEr1} onChange={(e) => setF('hasEr1', e.target.checked)} />含乐普 ER1 心口贴</label></div>
+        </div>
+        <button type="submit" disabled={saving} className="mt-4 px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">{saving ? '添加中...' : '+ 添加'}</button>
+      </form>
+
+      {/* 列表 */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        {loading ? <div className="text-center py-12 text-gray-400 text-sm">加载中...</div> : displayList.length === 0 ? (
+          <div className="text-center py-16 text-gray-400"><p className="text-4xl mb-3">📦</p><p className="text-sm">暂无 SKU</p></div>
+        ) : (
+          <div className="divide-y divide-gray-50">
+            {displayList.map((s) => editId === s.id && editForm ? (
+              <div key={s.id} className="p-5 bg-blue-50/40">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+                  <div><label className={LABEL}>SKU 编码</label><input value={editForm.code} onChange={(e) => setE('code', e.target.value)} className={FIELD} /></div>
+                  <div><label className={LABEL}>药品家族</label><select value={editForm.drugFamilyId} onChange={(e) => setE('drugFamilyId', Number(e.target.value))} className={FIELD}>{families.map((f) => <option key={f.id} value={f.id}>{f.hkBrandName}</option>)}</select></div>
+                  <div><label className={LABEL}>剂量规格</label><input value={editForm.dosage || ''} onChange={(e) => setE('dosage', e.target.value)} className={FIELD} /></div>
+                  <div><label className={LABEL}>周期</label><select value={editForm.period} onChange={(e) => setE('period', e.target.value)} className={FIELD}>{PERIODS.map((p) => <option key={p} value={p}>{p}</option>)}</select></div>
+                  <div><label className={LABEL}>层级</label><select value={editForm.tier} onChange={(e) => setE('tier', e.target.value)} className={FIELD}>{TIERS.map((t) => <option key={t} value={t}>{t}包</option>)}</select></div>
+                  <div><label className={LABEL}>核心药品数量</label><input value={editForm.drugCount || ''} onChange={(e) => setE('drugCount', e.target.value)} className={FIELD} /></div>
+                  <div><label className={LABEL}>膳食补充剂</label><input value={editForm.supplement || ''} onChange={(e) => setE('supplement', e.target.value)} className={FIELD} /></div>
+                  <div><label className={LABEL}>港版 OTC</label><input value={editForm.otc || ''} onChange={(e) => setE('otc', e.target.value)} className={FIELD} /></div>
+                  <div><label className={LABEL}>套装售价</label><input type="number" min={0} value={editForm.price} onChange={(e) => setE('price', parseInt(e.target.value) || 0)} className={FIELD} /></div>
+                  <div><label className={LABEL}>B 端标签</label><select value={editForm.b2bTag || ''} onChange={(e) => setE('b2bTag', e.target.value)} className={FIELD}>{B2B_TAGS.map((t) => <option key={t} value={t}>{t || '—'}</option>)}</select></div>
+                  <div><label className={LABEL}>排序</label><input type="number" min={0} value={editForm.sortOrder} onChange={(e) => setE('sortOrder', parseInt(e.target.value) || 0)} className={FIELD} /></div>
+                  <div className="flex items-end gap-4">
+                    <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={editForm.hasEr1} onChange={(e) => setE('hasEr1', e.target.checked)} />含 ER1</label>
+                    <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={editForm.isActive} onChange={(e) => setE('isActive', e.target.checked)} />显示</label>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <button onClick={handleEditSave} disabled={editSaving} className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">{editSaving ? '保存中...' : '保存'}</button>
+                  <button onClick={() => { setEditId(null); setEditForm(null) }} className="px-5 py-2 bg-gray-100 text-gray-600 text-sm font-semibold rounded-lg hover:bg-gray-200 transition-colors">取消</button>
+                </div>
+              </div>
+            ) : (
+              <div key={s.id} className="flex items-center gap-3 px-5 py-3 hover:bg-gray-50 transition-colors">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-medium text-gray-800">{s.drugFamily?.hkBrandName || `#${s.drugFamilyId}`}</span>
+                    {s.dosage && <span className="text-xs text-gray-500">{s.dosage}</span>}
+                    <span className="text-xs text-gray-500">{s.period}</span>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#0F2D52]/10 text-[#0F2D52]">{s.tier}包</span>
+                    {s.hasEr1 && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#0E7C7B]/10 text-[#0E7C7B]">ER1</span>}
+                    {s.b2bTag && <span className="text-xs text-gray-400">· {s.b2bTag}</span>}
+                  </div>
+                  <p className="text-xs text-gray-400 mt-0.5 truncate">{[s.drugCount, s.supplement, s.otc].filter(Boolean).join(' · ') || '—'}</p>
+                </div>
+                <div className="text-sm font-bold text-[#0E7C7B] w-20 text-right flex-shrink-0">¥{s.price.toLocaleString()}</div>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <button onClick={() => { setEditId(s.id); setEditForm({ ...s }) }} className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5 transition-colors">编辑</button>
+                  <button onClick={() => handleDelete(s.id)} className="px-3 py-1.5 text-xs font-medium text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-colors">删除</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
