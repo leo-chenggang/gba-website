@@ -20,6 +20,20 @@ function stripTags(html: string): string {
   return decodeEntities(html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim())
 }
 
+// 标题识别：过滤纯数字/纯符号/作者署名/含分隔符的误判
+function isHeading(text: string): boolean {
+  const plain = stripTags(text)
+  if (plain.length < 2 || plain.length > 32) return false
+  if (/[。，！？；：]/.test(plain)) return false
+  if (/^\d+$/.test(plain)) return false // 纯数字（序号"1"）
+  if (/^https?:\/\//.test(plain)) return false // URL
+  if (/^\[\d+\]/.test(plain)) return false // 参考文献 [1]
+  if (/^[\s（(【\[「『"'）)】\]」』·\-—|:：/]+$/.test(plain)) return false // 纯符号/分隔符
+  if (plain.includes('|')) return false // 含 | 分隔（作者署名）
+  if (/撰文|图片来源|图源|来源：|整理|编辑：/.test(plain)) return false // 署名/图注
+  return true
+}
+
 // 保留内联标签（加粗/斜体/高亮/链接），去其余标签
 function stripTagsKeepInline(html: string): string {
   return html
@@ -125,10 +139,9 @@ function parseBodyToBlocks(html: string): { blocks: ContentBlock[]; imgUrls: str
       )
       const paras = text.split('\n').map((s) => s.trim()).filter((s) => s.length > 0)
       for (const p of paras) {
-        // 短文本且无标点 → 标题（启发式兜底）
-        const plain = stripTags(p)
-        if (plain.length < 32 && !/[。，！？；：]/.test(plain)) {
-          blocks.push({ type: 'h3', text: plain })
+        // 短文本且无标点 → 标题（启发式，过滤纯数字/符号/署名）
+        if (isHeading(p)) {
+          blocks.push({ type: 'h3', text: stripTags(p) })
         } else {
           blocks.push({ type: 'paragraph', html: p })
         }

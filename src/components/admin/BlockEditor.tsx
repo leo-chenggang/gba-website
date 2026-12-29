@@ -80,6 +80,15 @@ export default function BlockEditor({ value, onChange }: { value: ContentBlock[]
             </div>
           </div>
           <BlockFields block={b} onChange={(patch) => update(i, patch)} />
+          {/* 块级审校批注 */}
+          <div className="mt-2 border-t border-orange-100 pt-2">
+            <input
+              value={b.reviewComment || ''}
+              onChange={(e) => update(i, { reviewComment: e.target.value } as Partial<ContentBlock>)}
+              placeholder="🩺 审校批注（如：核对剂量、适应症表述，发布前需医学确认）"
+              className="w-full px-2 py-1 text-xs border border-orange-200 rounded bg-orange-50/50 focus:outline-none focus:ring-1 focus:ring-orange-300"
+            />
+          </div>
         </div>
       ))}
 

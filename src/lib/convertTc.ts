@@ -10,11 +10,37 @@ async function getConverter(): Promise<(text: string) => string> {
   return converter
 }
 
+// 港澳医疗习惯术语词表（opencc 转 tw 后，再替换为港澳习惯用词）
+// 台湾 vs 港澳差异：維生素→維他命、阿司匹靈→阿士匹靈 等
+const HK_MEDICAL_TERMS: [RegExp, string][] = [
+  [/維生素/g, '維他命'],
+  [/维他命/g, '維他命'],
+  [/阿司匹靈/g, '阿士匹靈'],
+  [/阿司匹林/g, '阿士匹靈'],
+  [/對乙酰氨基酚/g, '醋氨酚'],
+  [/对乙酰氨基酚/g, '醋氨酚'],
+  [/撲熱息痛/g, '撲熱息痛'],
+  [/心口貼/g, '心口貼'],
+  [/膳食補充劑/g, '膳食補充劑'],
+  [/互聯網醫院/g, '互聯網醫院'],
+  [/非處方藥/g, '非處方藥'],
+  [/隨訪/g, '隨訪'],
+  [/複診/g, '複診'],
+]
+
+function applyHkTerms(text: string): string {
+  let out = text
+  for (const [re, replacement] of HK_MEDICAL_TERMS) {
+    out = out.replace(re, replacement)
+  }
+  return out
+}
+
 export async function convertTc(text: string): Promise<string> {
   if (!text) return text
   const c = await getConverter()
   try {
-    return c(text)
+    return applyHkTerms(c(text))
   } catch {
     return text
   }

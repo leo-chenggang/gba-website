@@ -3,7 +3,7 @@
 
 export type CalloutTone = 'info' | 'warning' | 'danger'
 
-export type ContentBlock =
+export type ContentBlock = (
   | { type: 'h2'; text: string; id?: string }
   | { type: 'h3'; text: string }
   | { type: 'paragraph'; html: string }
@@ -18,6 +18,7 @@ export type ContentBlock =
   | { type: 'package'; targetType: 'PACKAGE' | 'PRODUCT'; targetId: number; caption?: string }
   | { type: 'references'; items: { label: string; url?: string }[] }
   | { type: 'divider' }
+) & { reviewComment?: string }
 
 export function parseBlocks(json?: string | null): ContentBlock[] {
   if (!json) return []
