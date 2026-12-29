@@ -1,10 +1,12 @@
 export const revalidate = 600
 
 import prisma from '@/lib/prisma'
+import { publishScheduledArticles } from '@/lib/publishScheduled'
 import NewsFeed, { type FeedArticle } from '@/components/frontend/NewsFeed'
 import NewsCategoryTabs from '@/components/frontend/NewsCategoryTabs'
 
 export default async function KnowledgePage() {
+  await publishScheduledArticles()
   const articles = await prisma.newsArticle.findMany({
     where: { published: true, isActive: true, category: '健康资讯' },
     orderBy: { publishedAt: 'desc' },

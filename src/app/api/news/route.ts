@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
 // POST 新增新闻
 export async function POST(req: NextRequest) {
   const body = await req.json()
-  const { title, slug, subtitle, summary, summaryEn, content, contentEn, contentJson, coverImageUrl, category, cardLayoutType, diseaseTags, authorName, medicalReviewer, readingMinutes, status, seoTitle, seoDesc, ogImageUrl, published } = body
+  const { title, slug, subtitle, summary, summaryEn, content, contentEn, contentJson, contentJsonTc, titleTc, subtitleTc, summaryTc, coverImageUrl, category, cardLayoutType, diseaseTags, authorName, medicalReviewer, readingMinutes, status, seoTitle, seoDesc, ogImageUrl, published } = body
 
   if (!title || !slug) {
     return NextResponse.json({ error: '标题和 slug 为必填项' }, { status: 400 })
@@ -31,7 +31,8 @@ export async function POST(req: NextRequest) {
 
   const article = await prisma.newsArticle.create({
     data: {
-      title, slug, subtitle, summary, summaryEn, content: content ?? '', contentEn, contentJson,
+      title, slug, subtitle, summary, summaryEn, content: content ?? '', contentEn, contentJson, contentJsonTc,
+      titleTc, subtitleTc, summaryTc,
       coverImageUrl, category, cardLayoutType: cardLayoutType ?? 'standard',
       diseaseTags, authorName, medicalReviewer, readingMinutes,
       status: status ?? 'PUBLISHED', seoTitle, seoDesc, ogImageUrl,

@@ -113,6 +113,13 @@ export default function RichArticleReader({
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className="px-3 py-1 bg-[#0F2D52] text-white text-xs rounded-full">{category}</span>
               {readingMinutes && <span className="text-xs text-gray-400">预计阅读 {readingMinutes} 分钟</span>}
+              {/* 简繁切换 */}
+              <button
+                onClick={() => { document.cookie = 'lang=' + (document.cookie.includes('lang=tc') ? 'cn' : 'tc') + ';path=/;max-age=31536000'; window.location.reload() }}
+                className="ml-auto text-xs text-[#0E7C7B] font-semibold hover:underline"
+              >
+                {typeof document !== 'undefined' && document.cookie.includes('lang=tc') ? '切简体' : '切繁體'}
+              </button>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-[#0F2D52] leading-snug">{title}</h1>
             {subtitle && <p className="text-lg text-gray-500 mt-2 leading-relaxed">{subtitle}</p>}

@@ -2,17 +2,27 @@ export const revalidate = 300
 
 import prisma from '@/lib/prisma'
 import { notFound } from 'next/navigation'
+import { cookies } from 'next/headers'
+import { publishScheduledArticles } from '@/lib/publishScheduled'
 import RichArticleReader from '@/components/frontend/RichArticleReader'
 import { parseBlocks, estimateReadingMinutes, type ContentBlock } from '@/lib/contentBlocks'
 import type { PackageRef } from '@/components/frontend/RichBlockRenderer'
 
 export default async function NewsDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  await publishScheduledArticles()
   const article = await prisma.newsArticle.findUnique({ where: { slug } })
   if (!article || !article.published || !article.isActive) notFound()
 
+  // 简繁双轨：读 cookie lang 判断（cn=简体 / tc=繁体），繁体读 Tc 字段（无则回退简体）
+  const lang = (await cookies()).get('lang')?.value || 'cn'
+  const isTc = lang === 'tc'
+  const title = isTc ? (article.titleTc || article.title) : article.title
+  const subtitle = isTc ? (article.subtitleTc || article.subtitle) : article.subtitle
+  const summary = isTc ? (article.summaryTc || article.summary) : article.summary
+
   // 解析块级内容（兼容存量纯文本：无 contentJson 时把 content HTML 降级为 paragraph 块）
-  const parsed = parseBlocks(article.contentJson)
+  const parsed = parseBlocks(isTc ? (article.contentJsonTc || article.contentJson) : article.contentJson)
   const blocks: ContentBlock[] = parsed.length > 0
     ? parsed
     : (article.content ? [{ type: 'paragraph', html: article.content } as ContentBlock] : [])
@@ -58,8 +68,8 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
   return (
     <div className="py-10">
       <RichArticleReader
-        title={article.title}
-        subtitle={article.subtitle}
+        title={title}
+        subtitle={subtitle}
         category={article.category}
         authorName={article.authorName}
         medicalReviewer={article.medicalReviewer}

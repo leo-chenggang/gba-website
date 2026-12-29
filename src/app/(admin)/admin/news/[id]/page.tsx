@@ -8,12 +8,24 @@ import type { ContentBlock } from '@/lib/contentBlocks'
 
 const DISEASE_TAGS = ['高血压', '高血脂', '冠心病/抗栓', '高尿酸/痛风', '糖尿病', '居家心电监测']
 
+const STATUS_OPTIONS = [
+  { value: 'DRAFT', label: '草稿' },
+  { value: 'REVIEW', label: '待审校' },
+  { value: 'SCHEDULED', label: '定时发布' },
+  { value: 'PUBLISHED', label: '已发布' },
+  { value: 'ARCHIVED', label: '已下线' },
+]
+
 interface Article {
   id: number
   title: string
   subtitle: string | null
   slug: string
   summary: string | null
+  titleTc: string | null
+  subtitleTc: string | null
+  summaryTc: string | null
+  contentJsonTc: string | null
   coverImageUrl: string | null
   category: string
   cardLayoutType: string
@@ -24,6 +36,8 @@ interface Article {
   seoTitle: string | null
   seoDesc: string | null
   contentJson: string | null
+  status: string | null
+  publishAt: string | null
   published: boolean
 }
 
@@ -36,6 +50,8 @@ export default function EditNewsPage() {
   const [form, setForm] = useState<Article | null>(null)
   const [blocks, setBlocks] = useState<ContentBlock[]>([])
   const [tags, setTags] = useState<string[]>([])
+  const [revisions, setRevisions] = useState<{ id: number; createdAt: string; reviewComment?: string; snapshot: any }[]>([])
+  const [showRevisions, setShowRevisions] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -50,12 +66,33 @@ export default function EditNewsPage() {
         try { setBlocks(data.contentJson ? JSON.parse(data.contentJson) : []) } catch { setBlocks([]) }
         try { setTags(data.diseaseTags ? JSON.parse(data.diseaseTags) : []) } catch { setTags([]) }
         setLoading(false)
+        loadRevisions()
       })
       .catch((err) => { setError(String(err)); setLoading(false) })
   }, [id])
 
   const set = (k: string, v: string | number | boolean) => setForm((f) => (f ? { ...f, [k]: v } : f))
   const toggleTag = (t: string) => setTags((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]))
+
+  const handleConvertTc = async () => {
+    if (!form) return
+    setSaving(true)
+    try {
+      const res = await fetch('/api/news/convert-tc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: form.title, subtitle: form.subtitle, summary: form.summary, contentJson: JSON.stringify(blocks) }),
+      })
+      const data = await res.json()
+      if (!res.ok) { alert('转换失败：' + (data.error || res.status)); return }
+      setForm((f) => f ? { ...f, titleTc: data.titleTc, subtitleTc: data.subtitleTc, summaryTc: data.summaryTc, contentJsonTc: data.contentJsonTc } : f)
+      alert('✅ 简繁转换完成，已生成繁体版本')
+    } catch (e) {
+      alert('转换失败：' + String(e))
+    } finally {
+      setSaving(false)
+    }
+  }
 
   const handleSave = async () => {
     if (!form) return
@@ -68,6 +105,7 @@ export default function EditNewsPage() {
           ...form,
           contentJson: JSON.stringify(blocks),
           diseaseTags: JSON.stringify(tags),
+          published: form.status === 'PUBLISHED',
         }),
       })
       if (res.ok) {
@@ -81,6 +119,24 @@ export default function EditNewsPage() {
       alert('保存失败：' + String(err))
       setSaving(false)
     }
+  }
+
+  const loadRevisions = () => {
+    fetch(`/api/news/${id}/revisions`)
+      .then((r) => r.json())
+      .then((data) => setRevisions(Array.isArray(data) ? data : []))
+      .catch(() => {})
+  }
+
+  const rollback = async (revId: number) => {
+    if (!confirm('确定回滚到此版本吗？当前内容将被覆盖')) return
+    const res = await fetch(`/api/news/${id}/revisions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ revisionId: revId }),
+    })
+    if (res.ok) { alert('✅ 回滚成功，正在刷新'); window.location.reload() }
+    else alert('回滚失败')
   }
 
   const handleDelete = async () => {
@@ -153,7 +209,12 @@ export default function EditNewsPage() {
 
       {/* 医疗元数据 */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4 mb-4">
-        <p className="text-sm font-bold text-gray-800">医疗元数据</p>
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-bold text-gray-800">医疗元数据</p>
+          <button onClick={handleConvertTc} disabled={saving} className="px-3 py-1.5 text-xs font-semibold text-[#0E7C7B] border border-[#0E7C7B] rounded-lg hover:bg-[#F0F9F8] disabled:opacity-60">
+            {form.contentJsonTc ? '✓ 已转换繁体' : '简体 → 繁体一键转换'}
+          </button>
+        </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">慢病标签</label>
           <div className="flex flex-wrap gap-2">
@@ -184,9 +245,44 @@ export default function EditNewsPage() {
         <BlockEditor value={blocks} onChange={setBlocks} />
       </div>
 
-      <div className="flex items-center gap-3 mb-6">
-        <input type="checkbox" id="published" checked={form.published} onChange={(e) => set('published', e.target.checked)} className="w-4 h-4 accent-[#0A2647]" />
-        <label htmlFor="published" className="text-sm font-medium text-gray-700">已发布（取消勾选则改为草稿）</label>
+      {/* 发布状态机 + 版本历史 */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-4">
+        <div className="flex items-center justify-between mb-3">
+          <p className="text-sm font-bold text-gray-800">发布状态机</p>
+          <button onClick={() => { setShowRevisions(!showRevisions); if (!showRevisions) loadRevisions() }} className="text-xs text-[#0E7C7B] font-semibold hover:underline">
+            版本历史（{revisions.length}）
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-2 mb-3">
+          {STATUS_OPTIONS.map((s) => (
+            <button key={s.value} onClick={() => set('status', s.value)} className={`px-3 py-1.5 text-sm rounded-full border ${(form.status || 'PUBLISHED') === s.value ? 'bg-[#0F2D52] text-white border-[#0F2D52]' : 'bg-white text-gray-600 border-gray-200'}`}>
+              {s.label}
+            </button>
+          ))}
+        </div>
+        {(form.status === 'SCHEDULED') && (
+          <div className="mb-3">
+            <label className="block text-sm font-medium text-gray-700 mb-1">定时发布时间</label>
+            <input type="datetime-local" value={form.publishAt ? new Date(form.publishAt).toISOString().slice(0, 16) : ''} onChange={(e) => set('publishAt', e.target.value ? new Date(e.target.value).toISOString() : '')} className="px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+          </div>
+        )}
+        {showRevisions && (
+          <div className="border-t border-gray-100 pt-3 space-y-2 max-h-64 overflow-y-auto">
+            {revisions.length === 0 ? (
+              <p className="text-xs text-gray-400">暂无版本历史（保存后自动记录快照）</p>
+            ) : (
+              revisions.map((r) => (
+                <div key={r.id} className="flex items-center justify-between text-xs border-b border-gray-50 pb-2">
+                  <div className="min-w-0">
+                    <span className="text-gray-500">{new Date(r.createdAt).toLocaleString('zh-CN')}</span>
+                    {r.reviewComment && <span className="text-gray-400 ml-2">· {r.reviewComment}</span>}
+                  </div>
+                  <button onClick={() => rollback(r.id)} className="text-[#0E7C7B] font-semibold hover:underline shrink-0 ml-3">回滚</button>
+                </div>
+              ))
+            )}
+          </div>
+        )}
       </div>
 
       <div className="flex gap-3">

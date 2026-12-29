@@ -20,7 +20,27 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
 
   try {
     const body = await req.json()
-    const { title, titleEn, slug, subtitle, summary, summaryEn, content, contentEn, contentJson, coverImageUrl, category, cardLayoutType, diseaseTags, authorName, medicalReviewer, readingMinutes, status, seoTitle, seoDesc, ogImageUrl, published, isActive } = body
+    const { title, titleEn, slug, subtitle, summary, summaryEn, content, contentEn, contentJson, contentJsonTc, titleTc, subtitleTc, summaryTc, coverImageUrl, category, cardLayoutType, diseaseTags, authorName, medicalReviewer, readingMinutes, status, publishAt, seoTitle, seoDesc, ogImageUrl, published, isActive, reviewComment } = body
+
+    // 存版本快照（更新前查旧数据）
+    const oldArticle = await prisma.newsArticle.findUnique({ where: { id } })
+    if (oldArticle) {
+      await prisma.newsArticleRevision.create({
+        data: {
+          articleId: id,
+          reviewComment: reviewComment ?? null,
+          snapshotJson: JSON.stringify({
+            title: oldArticle.title, subtitle: oldArticle.subtitle, summary: oldArticle.summary,
+            contentJson: oldArticle.contentJson, contentJsonTc: oldArticle.contentJsonTc,
+            titleTc: oldArticle.titleTc, subtitleTc: oldArticle.subtitleTc, summaryTc: oldArticle.summaryTc,
+            coverImageUrl: oldArticle.coverImageUrl, category: oldArticle.category,
+            cardLayoutType: oldArticle.cardLayoutType, diseaseTags: oldArticle.diseaseTags,
+            authorName: oldArticle.authorName, medicalReviewer: oldArticle.medicalReviewer,
+            readingMinutes: oldArticle.readingMinutes, status: oldArticle.status,
+          }),
+        },
+      })
+    }
 
     const article = await prisma.newsArticle.update({
       where: { id },
@@ -34,6 +54,10 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
         content:      content      ?? '',
         contentEn:    contentEn    ?? null,
         contentJson:  contentJson  ?? null,
+        contentJsonTc: contentJsonTc ?? null,
+        titleTc:      titleTc      ?? null,
+        subtitleTc:   subtitleTc   ?? null,
+        summaryTc:    summaryTc    ?? null,
         coverImageUrl: coverImageUrl ?? null,
         category:     category     ?? 'news',
         cardLayoutType: cardLayoutType ?? 'standard',
@@ -42,6 +66,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
         medicalReviewer: medicalReviewer ?? null,
         readingMinutes: readingMinutes ?? null,
         status:       status       ?? 'PUBLISHED',
+        publishAt:    publishAt ? new Date(publishAt) : null,
         seoTitle:     seoTitle     ?? null,
         seoDesc:      seoDesc      ?? null,
         ogImageUrl:   ogImageUrl   ?? null,

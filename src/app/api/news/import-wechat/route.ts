@@ -20,6 +20,26 @@ function stripTags(html: string): string {
   return decodeEntities(html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim())
 }
 
+// 保留内联标签（加粗/斜体/高亮/链接），去其余标签
+function stripTagsKeepInline(html: string): string {
+  return html
+    .replace(/<(strong|b)[^>]*>/g, '<b>')
+    .replace(/<\/(strong|b)>/g, '</b>')
+    .replace(/<(em|i)[^>]*>/g, '<i>')
+    .replace(/<\/(em|i)>/g, '</i>')
+    .replace(/<(mark|span[^>]*background[^>]*)>[^>]*>/g, '<mark>')
+    .replace(/<\/(mark|span)>/g, '</mark>')
+    .replace(/<a[^>]*href="([^"]+)"[^>]*>/g, '<a href="$1">')
+    .replace(/<\/a>/g, '</a>')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
 // 微信图片防盗链转存到本地
 async function downloadWechatImage(url: string): Promise<string | null> {
   try {
@@ -41,6 +61,88 @@ async function downloadWechatImage(url: string): Promise<string | null> {
   }
 }
 
+// 解析正文 HTML → 块（表格/引用/标题/图片/段落）
+function parseBodyToBlocks(html: string): { blocks: ContentBlock[]; imgUrls: string[] } {
+  const placeholder: ContentBlock[] = []
+  const imgUrls: string[] = []
+
+  let working = html
+
+  // 1. 表格 → table 块
+  working = working.replace(/<table[^>]*>[\s\S]*?<\/table>/g, (full) => {
+    const headers: string[] = []
+    const rows: string[][] = []
+    const ths = full.match(/<th[^>]*>([\s\S]*?)<\/th>/g)
+    if (ths) ths.forEach((t) => headers.push(stripTags(t)))
+    const trs = full.match(/<tr[^>]*>[\s\S]*?<\/tr>/g)
+    if (trs) trs.forEach((tr) => {
+      const tds = tr.match(/<td[^>]*>([\s\S]*?)<\/td>/g)
+      if (tds) rows.push(tds.map((t) => stripTags(t)))
+    })
+    const idx = placeholder.length
+    placeholder.push({ type: 'table', headers, rows })
+    return `[[BLOCK${idx}]]`
+  })
+
+  // 2. 引用块 → quote
+  working = working.replace(/<blockquote[^>]*>[\s\S]*?<\/blockquote>/g, (full) => {
+    const idx = placeholder.length
+    placeholder.push({ type: 'quote', html: stripTagsKeepInline(full.replace(/^<blockquote[^>]*>|<\/blockquote>$/g, '')) })
+    return `[[BLOCK${idx}]]`
+  })
+
+  // 3. 图片 → image 块（URL 稍后转存）
+  working = working.replace(/<img[^>]*?(?:data-src|src)="([^"]+)"/g, (_f, src: string) => {
+    const u = src.replace(/&amp;/g, '&')
+    const idx = placeholder.length
+    if (u.includes('mmbiz') || u.startsWith('http')) {
+      placeholder.push({ type: 'image', url: u, caption: '', layout: 'full' })
+      imgUrls.push(u)
+    } else {
+      placeholder.push({ type: 'divider' }) // 非 http 图（如 data:）忽略
+    }
+    return `[[BLOCK${idx}]]`
+  })
+
+  // 4. 剩余文本：标题标签 + 段落（保留内联）
+  const blocks: ContentBlock[] = []
+  const parts = working.split(/\[\[BLOCK(\d+)\]\]/)
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i]
+    if (i % 2 === 0) {
+      // 文本段
+      if (!part.trim()) continue
+      // 提取标题标签（h1-h6）
+      const withH = part.replace(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/g, (_f, t: string) => {
+        const text = stripTags(t)
+        if (text) blocks.push({ type: 'h2', text })
+        return '\n'
+      })
+      // 剩余文本按块级标签分割成段落（保留内联加粗/高亮）
+      const text = stripTagsKeepInline(
+        withH
+          .replace(/<(p|section|div|br|li|ul|ol|figure)[^>]*>/g, '\n')
+      )
+      const paras = text.split('\n').map((s) => s.trim()).filter((s) => s.length > 0)
+      for (const p of paras) {
+        // 短文本且无标点 → 标题（启发式兜底）
+        const plain = stripTags(p)
+        if (plain.length < 32 && !/[。，！？；：]/.test(plain)) {
+          blocks.push({ type: 'h3', text: plain })
+        } else {
+          blocks.push({ type: 'paragraph', html: p })
+        }
+      }
+    } else {
+      // 结构化块占位符
+      const idx = Number(part)
+      blocks.push(placeholder[idx])
+    }
+  }
+
+  return { blocks, imgUrls }
+}
+
 export async function POST(req: NextRequest) {
   const { url } = await req.json().catch(() => ({ url: '' }))
   if (!url || !url.includes('mp.weixin.qq.com')) {
@@ -58,66 +160,31 @@ export async function POST(req: NextRequest) {
     }
     const html = await res.text()
 
-    // 提取标题
     const titleMatch = html.match(/<h1[^>]*class="[^"]*rich_media_title[^"]*"[^>]*>([\s\S]*?)<\/h1>/) || html.match(/<meta[^>]*property="og:title"[^>]*content="([^"]+)"/)
     const title = titleMatch ? stripTags(titleMatch[1] || '') : ''
 
-    // 提取封面
     const coverMatch = html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/) || html.match(/msg_cdn_url\s*=\s*['"]([^'"]+)['"]/)
     const coverRaw = coverMatch ? coverMatch[1] : ''
 
-    // 提取摘要
     const summaryMatch = html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/)
     const summary = summaryMatch ? decodeEntities(summaryMatch[1]) : ''
 
-    // 提取正文
     const bodyMatch = html.match(/<div[^>]*id="js_content"[^>]*>([\s\S]*?)<\/div>\s*<\/div>\s*<script/)
       || html.match(/<div[^>]*class="rich_media_content[^"]*"[^>]*>([\s\S]*?)<\/div>/)
     const bodyHtml = bodyMatch ? bodyMatch[1] : html
 
-    // 清洗：去 script/style
     const cleaned = bodyHtml.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
 
-    // 解析为块：图片占位 + 段落分割 + 标题识别
-    const blocks: ContentBlock[] = []
-    const imgUrls: string[] = []
-    const withPlaceholder = cleaned.replace(/<img[^>]*?(?:data-src|src)="([^"]+)"/g, (_full, src: string) => {
-      const u = src.replace(/&amp;/g, '&')
-      if (u.includes('mmbiz') || u.startsWith('http')) imgUrls.push(u)
-      return '\n[[IMG]]\n'
-    })
+    // 解析为块（表格/引用/标题/图片/段落）
+    const { blocks, imgUrls } = parseBodyToBlocks(cleaned)
 
-    // 图片转存
-    const localImages: string[] = []
+    // 图片转存（替换 image 块的 url）
+    const localMap: Record<string, string> = {}
     for (const u of imgUrls.slice(0, 30)) {
       const local = await downloadWechatImage(u)
-      localImages.push(local || u)
+      localMap[u] = local || u
     }
-
-    // 按 [[IMG]] 分割文本片段，图片插入到正确位置
-    const textSegments = withPlaceholder.split('[[IMG]]')
-    let imgIdx = 0
-    for (const seg of textSegments) {
-      const text = seg
-        .replace(/<(p|section|div|br|li|h[1-6]|ul|ol|blockquote|figure)[^>]*>/g, '\n')
-        .replace(/<[^>]*>/g, '')
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&amp;/g, '&')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-      const paras = text.split('\n').map((s) => s.trim()).filter((s) => s.length > 0)
-      for (const p of paras) {
-        if (p.length < 32 && !/[。，！？；：]/.test(p)) {
-          blocks.push({ type: 'h2', text: p })
-        } else {
-          blocks.push({ type: 'paragraph', html: p })
-        }
-      }
-      if (imgIdx < localImages.length) {
-        blocks.push({ type: 'image', url: localImages[imgIdx], caption: '', layout: 'full' })
-        imgIdx++
-      }
-    }
+    const finalBlocks = blocks.map((b) => (b.type === 'image' ? { ...b, url: localMap[b.url] || b.url } : b))
 
     // 封面转存
     let coverImageUrl = ''
@@ -129,9 +196,9 @@ export async function POST(req: NextRequest) {
       title,
       coverImageUrl,
       summary,
-      blocks,
-      imageCount: localImages.length,
-      note: localImages.length > 0 && localImages.some((u) => !u.startsWith('/uploads/')) ? '部分图片转存失败，请检查' : undefined,
+      blocks: finalBlocks,
+      imageCount: imgUrls.length,
+      note: imgUrls.length > 0 && Object.values(localMap).some((u) => !u.startsWith('/uploads/')) ? '部分图片转存失败，请检查' : undefined,
     })
   } catch (err) {
     return NextResponse.json({ error: '抓取失败：' + String(err) }, { status: 500 })

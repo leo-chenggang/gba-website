@@ -25,6 +25,10 @@ export default function NewNewsPage() {
     title: '',
     subtitle: '',
     summary: '',
+    titleTc: '',
+    subtitleTc: '',
+    summaryTc: '',
+    contentJsonTc: '',
     coverImageUrl: '',
     category: '健康资讯',
     authorName: '',
@@ -60,6 +64,27 @@ export default function NewNewsPage() {
       alert('导入成功，图片已自动转存。请检查内容块并补充封面图。')
     } catch (e) {
       alert('导入失败：' + String(e))
+    } finally {
+      setImporting(false)
+    }
+  }
+
+  // 简繁一键转换
+  const handleConvertTc = async () => {
+    if (!form.title && blocks.length === 0) { alert('请先填写标题和内容'); return }
+    setImporting(true)
+    try {
+      const res = await fetch('/api/news/convert-tc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: form.title, subtitle: form.subtitle, summary: form.summary, contentJson: JSON.stringify(blocks) }),
+      })
+      const data = await res.json()
+      if (!res.ok) { alert('转换失败：' + (data.error || res.status)); return }
+      setForm((f) => ({ ...f, titleTc: data.titleTc, subtitleTc: data.subtitleTc, summaryTc: data.summaryTc, contentJsonTc: data.contentJsonTc }))
+      alert('✅ 简繁转换完成，已生成繁体版本（港澳医疗术语可后续微调）')
+    } catch (e) {
+      alert('转换失败：' + String(e))
     } finally {
       setImporting(false)
     }
@@ -156,7 +181,12 @@ export default function NewNewsPage() {
 
       {/* 医疗元数据 */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4 mb-4">
-        <p className="text-sm font-bold text-gray-800">医疗元数据与传播配置</p>
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-bold text-gray-800">医疗元数据与传播配置</p>
+          <button onClick={handleConvertTc} disabled={importing} className="px-3 py-1.5 text-xs font-semibold text-[#0E7C7B] border border-[#0E7C7B] rounded-lg hover:bg-[#F0F9F8] disabled:opacity-60">
+            {form.contentJsonTc ? '✓ 已转换繁体' : '简体 → 繁体一键转换'}
+          </button>
+        </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1.5">慢病标签（可多选）</label>
           <div className="flex flex-wrap gap-2">
