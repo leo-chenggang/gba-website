@@ -1,15 +1,12 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import prisma from '@/lib/prisma'
-import TierConfigurator from '@/components/frontend/TierConfigurator'
 import ClinicalInfoTabs from '@/components/frontend/ClinicalInfoTabs'
 import LangSwitcher from '@/components/frontend/LangSwitcher'
+import RightsHero from '@/components/frontend/RightsHero'
+import VisualPackingList, { type PackItem } from '@/components/frontend/VisualPackingList'
 import {
   OriginatorBadge,
-  HkRegBadge,
-  LegalClassBadge,
-  MainlandBadge,
-  TechIconBadge,
   SpecWarningBar,
   BlackBoxBar,
 } from '@/components/frontend/DrugTrustBadges'
@@ -54,6 +51,14 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
   const supps = Array.from(new Set(family.skus.map((s) => s.supplement).filter(Boolean))) as string[]
   const otcs = Array.from(new Set(family.skus.map((s) => s.otc).filter(Boolean))) as string[]
 
+  // 可视化实物配对清单
+  const packItems: PackItem[] = [
+    { name: family.hkBrandName, imageUrl: family.imageUrl, hkRegNo: family.regNos?.split(',')[0] || undefined, category: 'rx', count: '处方核心' },
+    ...(hasEr1 ? [{ name: er1.name, hkRegNo: er1.regNo, category: 'device', count: '选配' } as PackItem] : []),
+    ...supps.map((s) => ({ name: s, category: 'supplement', count: '膳食补充' } as PackItem)),
+    ...otcs.map((o) => ({ name: o, category: 'otc', hkRegNo: otcInfo[o.split('×')[0]]?.regNo, count: 'OTC' } as PackItem)),
+  ]
+
   // 关联的其他家族（同病症，用于交叉推荐）
   const related = await prisma.drugFamily.findMany({
     where: { isActive: true, diseaseCategory: family.diseaseCategory, slug: { not: slug } },
@@ -71,62 +76,33 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
             <LangSwitcher />
           </div>
 
-          <div className="mt-6 grid md:grid-cols-2 gap-10">
-            {/* 左侧：药品身份 */}
-            <div>
-              {family.imageUrl && (
-                <div className="mb-4 w-32 h-32 bg-white rounded-2xl overflow-hidden border border-white/20 shadow-lg">
-                  <img src={family.imageUrl} alt={family.hkBrandName} className="w-full h-full object-contain" />
-                </div>
-              )}
-              <div className="flex flex-wrap items-center gap-2 mb-4">
-                <OriginatorBadge isOriginator={family.isOriginator} />
-                <LegalClassBadge legalClass={family.legalClass} />
-              </div>
-              <h1 className="text-4xl font-extrabold">{family.hkBrandName}</h1>
-              {family.hkProductName && <p className="text-lg text-[#cfe0f2] mt-1 tracking-wide">{family.hkProductName}</p>}
-              <p className="text-base text-[#cfe0f2] mt-2">{family.genericName}</p>
-              <div className="flex flex-wrap items-center gap-3 mt-4">
-                <MainlandBadge mainlandBrand={family.mainlandBrand} />
-                <HkRegBadge regNos={family.regNos} />
-              </div>
-              <div className="flex flex-wrap gap-3 mt-4">
-                <TechIconBadge techIcon={family.techIcon} />
-                <span className="text-xs text-[#a9c0d8] inline-flex items-center">{family.diseaseCategory}</span>
-              </div>
-              {family.manufacturer && (
-                <p className="text-sm text-[#a9c0d8] mt-4">
-                  生产药厂：{family.manufacturer}
-                  {family.certHolder ? ` · 香港持证商：${family.certHolder}` : ''}
-                </p>
-              )}
-              <div className="mt-6 flex items-baseline gap-3">
-                <span className="text-2xl font-extrabold text-[#7fd1cf]">RMB {minPrice.toLocaleString()}</span>
-                {maxPrice > minPrice && <span className="text-lg text-[#a9c0d8]">– {maxPrice.toLocaleString()}</span>}
-                <span className="text-sm text-[#a9c0d8]">· {family.skus.length} 款权益包</span>
-              </div>
-            </div>
+          <RightsHero
+            family={family}
+            skus={family.skus.map((s) => ({
+              id: s.id,
+              code: s.code,
+              dosage: s.dosage,
+              period: s.period,
+              tier: s.tier,
+              drugCount: s.drugCount,
+              supplement: s.supplement,
+              otc: s.otc,
+              hasEr1: s.hasEr1,
+              price: s.price,
+            }))}
+            er1={er1}
+            supps={supps}
+            otcs={otcs}
+            minPrice={minPrice}
+            maxPrice={maxPrice}
+          />
+        </div>
+      </section>
 
-            {/* 右侧：三阶配置器 */}
-            <div className="bg-white rounded-2xl p-6 text-gray-800 shadow-xl">
-              <h2 className="text-lg font-extrabold text-[#0F2D52] mb-5">三阶配置器 · 3 步锁定你的权益包</h2>
-              <TierConfigurator
-                slug={family.slug}
-                skus={family.skus.map((s) => ({
-                  id: s.id,
-                  code: s.code,
-                  dosage: s.dosage,
-                  period: s.period,
-                  tier: s.tier,
-                  drugCount: s.drugCount,
-                  supplement: s.supplement,
-                  otc: s.otc,
-                  hasEr1: s.hasEr1,
-                  price: s.price,
-                }))}
-              />
-            </div>
-          </div>
+      {/* 可视化实物配对清单 */}
+      <section className="bg-white py-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <VisualPackingList items={packItems} total={packItems.length} />
         </div>
       </section>
 

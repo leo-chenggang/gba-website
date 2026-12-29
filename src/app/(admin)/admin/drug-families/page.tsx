@@ -31,6 +31,9 @@ interface DrugFamily {
   specWarning: string | null
   storageTemp: string | null
   imageUrl: string | null
+  hkRegZoomUrl: string | null
+  labelBackUrl: string | null
+  variantImages: string | null
   processImageUrl: string | null
   specDetail: string | null
   coaNote: string | null
@@ -67,6 +70,22 @@ export default function DrugFamiliesPage() {
 
   const setF = (k: string, v: string | number | boolean) => setForm((f) => ({ ...f, [k]: v }))
   const setE = (k: string, v: string | number | boolean) => setEditForm((f) => f ? { ...f, [k]: v } : f)
+
+  // 剂量规格级实盒图映射（Variant Image Binding）
+  const variantList = (f: DrugFamily) => {
+    const dosages = (f.dosageOptions || '').split(/[,，]/).map((s) => s.trim()).filter(Boolean)
+    const map: Record<string, string> = {}
+    try { JSON.parse(f.variantImages || '[]').forEach((v: { dosage: string; imageUrl?: string }) => { if (v.dosage) map[v.dosage] = v.imageUrl || '' }) } catch {}
+    return dosages.map((d) => ({ dosage: d, imageUrl: map[d] || '' }))
+  }
+  const setVariantImage = (dosage: string, url: string) => {
+    if (!editForm) return
+    const dosages = (editForm.dosageOptions || '').split(/[,，]/).map((s) => s.trim()).filter(Boolean)
+    const map: Record<string, string> = {}
+    try { JSON.parse(editForm.variantImages || '[]').forEach((v: { dosage: string; imageUrl?: string }) => { if (v.dosage) map[v.dosage] = v.imageUrl || '' }) } catch {}
+    map[dosage] = url
+    setE('variantImages', JSON.stringify(dosages.map((d) => ({ dosage: d, imageUrl: map[d] || '' }))))
+  }
 
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault(); setSaving(true)
@@ -186,6 +205,22 @@ export default function DrugFamiliesPage() {
                   <div className="sm:col-span-3">
                     <ImageUploader value={editForm.processImageUrl || ''} onChange={(url) => setE('processImageUrl', url)} folder="drug-families" label="工艺原理简图" aspectRatio="16:9" />
                   </div>
+                  <div className="sm:col-span-3">
+                    <ImageUploader value={editForm.hkRegZoomUrl || ''} onChange={(url) => setE('hkRegZoomUrl', url)} folder="drug-families" label="HK 注册号 / 批号细节图（放大镜核验）" aspectRatio="4:3" />
+                  </div>
+                  <div className="sm:col-span-3">
+                    <ImageUploader value={editForm.labelBackUrl || ''} onChange={(url) => setE('labelBackUrl', url)} folder="drug-families" label="背面成分表 / 说明书实拍" aspectRatio="4:3" />
+                  </div>
+                  {variantList(editForm).length > 0 && (
+                    <div className="sm:col-span-3 border-t border-blue-100 pt-3">
+                      <p className="text-xs font-semibold text-[#0A2647] mb-2">剂量规格级实盒图（Variant Image Binding）</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {variantList(editForm).map((v) => (
+                          <ImageUploader key={v.dosage} value={v.imageUrl} onChange={(url) => setVariantImage(v.dosage, url)} folder="drug-families" label={`${v.dosage} 规格实盒图（未上传则继承默认主图）`} aspectRatio="1:1" />
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div><label className={LABEL}>排序</label><input type="number" min={0} value={editForm.sortOrder} onChange={(e) => setE('sortOrder', parseInt(e.target.value) || 0)} className={FIELD} /></div>
                   <div className="flex items-end"><label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={editForm.isActive} onChange={(e) => setE('isActive', e.target.checked)} />前台显示</label></div>
                 </div>

@@ -72,6 +72,7 @@ export default async function B2bRightsPage() {
         select: {
           slug: true, hkBrandName: true, genericName: true, mainlandBrand: true,
           diseaseCategory: true, isOriginator: true, regNos: true,
+          imageUrl: true, dosageForm: true, legalClass: true,
         },
       },
     },
@@ -137,6 +138,7 @@ export default async function B2bRightsPage() {
               id: s.id, code: s.code, dosage: s.dosage, period: s.period, tier: s.tier,
               drugCount: s.drugCount, supplement: s.supplement, otc: s.otc, hasEr1: s.hasEr1,
               price: s.price, b2bTag: s.b2bTag, family: s.drugFamily,
+              customCoverUrl: s.customCoverUrl, imageDisplayMode: s.imageDisplayMode,
             }))}
           />
         </div>

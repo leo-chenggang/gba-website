@@ -43,7 +43,7 @@ const periodLabel: Record<string, string> = {
 }
 
 // 三阶配置器：第一阶选规格 → 第二阶选周期 → 第三阶选权益层级
-export default function TierConfigurator({ skus, slug }: { skus: ConfigSku[]; slug: string }) {
+export default function TierConfigurator({ skus, slug, onDosageChange }: { skus: ConfigSku[]; slug: string; onDosageChange?: (dosage: string) => void }) {
   // 规格选项（去重）
   const dosageOptions = useMemo(() => Array.from(new Set(skus.map((s) => s.dosage || ''))).filter(Boolean), [skus])
 
@@ -74,6 +74,7 @@ export default function TierConfigurator({ skus, slug }: { skus: ConfigSku[]; sl
 
   const pickDosage = (d: string) => {
     setDosage(d)
+    onDosageChange?.(d)
     const nextPeriod = Array.from(new Set(skus.filter((s) => (s.dosage || '') === d).map((s) => s.period)))[0] || ''
     setPeriod(nextPeriod)
     const nextTier = ['基础', '基础+', '科技', '科技+', '升级', '升级+', '升级科技+'].find((t) =>

@@ -22,6 +22,9 @@ export async function POST(req: NextRequest) {
         period: b.period, tier: b.tier, drugCount: b.drugCount, supplement: b.supplement,
         otc: b.otc, hasEr1: b.hasEr1 ?? false, price: Number(b.price) || 0,
         b2bTag: b.b2bTag, sortOrder: b.sortOrder ?? 0,
+        imageDisplayMode: b.imageDisplayMode || 'AUTO_COLLAGE', customCoverUrl: b.customCoverUrl,
+        customBannerUrl: b.customBannerUrl, appendItemGallery: b.appendItemGallery ?? true,
+        collageItemOrder: b.collageItemOrder,
       },
     })
     return NextResponse.json(row, { status: 201 })

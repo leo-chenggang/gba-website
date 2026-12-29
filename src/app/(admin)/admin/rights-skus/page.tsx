@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import ImageUploader from '@/components/ui/ImageUploader'
 
 interface Family { id: number; hkBrandName: string; genericName: string }
 interface Sku {
@@ -18,6 +19,11 @@ interface Sku {
   b2bTag: string | null
   sortOrder: number
   isActive: boolean
+  imageDisplayMode: string
+  customCoverUrl: string | null
+  customBannerUrl: string | null
+  appendItemGallery: boolean
+  collageItemOrder: string | null
   drugFamily?: { hkBrandName: string; genericName: string }
 }
 
@@ -25,7 +31,7 @@ const PERIODS = ['2月', '3月', '12月']
 const TIERS = ['基础', '基础+', '科技', '科技+', '升级', '升级+', '升级科技+']
 const B2B_TAGS = ['', '高频获客', '中高端', '高净值']
 
-const EMPTY = { code: '', drugFamilyId: 0, dosage: '', period: '3月', tier: '基础', drugCount: '', supplement: '', otc: '', hasEr1: false, price: 0, b2bTag: '', sortOrder: 0 }
+const EMPTY = { code: '', drugFamilyId: 0, dosage: '', period: '3月', tier: '基础', drugCount: '', supplement: '', otc: '', hasEr1: false, price: 0, b2bTag: '', sortOrder: 0, imageDisplayMode: 'AUTO_COLLAGE', customCoverUrl: '', customBannerUrl: '', appendItemGallery: true, collageItemOrder: '' }
 
 const FIELD = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]'
 const LABEL = 'block text-xs font-medium text-gray-600 mb-1'
@@ -149,6 +155,32 @@ export default function RightsSkusPage() {
                     <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={editForm.hasEr1} onChange={(e) => setE('hasEr1', e.target.checked)} />含 ER1</label>
                     <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={editForm.isActive} onChange={(e) => setE('isActive', e.target.checked)} />显示</label>
                   </div>
+                </div>
+                {/* 视觉展示与图片配置 */}
+                <div className="border-t border-blue-100 pt-3 mt-1">
+                  <p className="text-xs font-semibold text-[#0A2647] mb-2">视觉展示与图片配置</p>
+                  <div className="flex gap-4 mb-3">
+                    <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                      <input type="radio" name="imgMode" checked={editForm.imageDisplayMode !== 'CUSTOM_OVERRIDE'} onChange={() => setE('imageDisplayMode', 'AUTO_COLLAGE')} />
+                      自动关联单品图片（默认推荐）
+                    </label>
+                    <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                      <input type="radio" name="imgMode" checked={editForm.imageDisplayMode === 'CUSTOM_OVERRIDE'} onChange={() => setE('imageDisplayMode', 'CUSTOM_OVERRIDE')} />
+                      上传独立主图
+                    </label>
+                  </div>
+                  {editForm.imageDisplayMode === 'CUSTOM_OVERRIDE' ? (
+                    <div className="space-y-3">
+                      <ImageUploader value={editForm.customCoverUrl || ''} onChange={(url) => setE('customCoverUrl', url)} folder="rights-skus" label="权益包列表封面图（1:1 必填）" aspectRatio="1:1" />
+                      <ImageUploader value={editForm.customBannerUrl || ''} onChange={(url) => setE('customBannerUrl', url)} folder="rights-skus" label="详情页首帧横幅图（选填）" aspectRatio="16:9" />
+                      <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                        <input type="checkbox" checked={editForm.appendItemGallery} onChange={(e) => setE('appendItemGallery', e.target.checked)} />
+                        详情页画廊自动追加所有关联单品实盒图
+                      </label>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-gray-400">自动继承包内处方药 / 器械 / 膳食补充剂 / OTC 的单品主图，按数量动态拼图（1/2/3/4+ 构图）。</p>
+                  )}
                 </div>
                 <div className="flex gap-3">
                   <button onClick={handleEditSave} disabled={editSaving} className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">{editSaving ? '保存中...' : '保存'}</button>

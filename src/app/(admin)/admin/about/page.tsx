@@ -30,6 +30,13 @@ export default function AboutManagePage() {
   const [aboutAllianceIntro, setAboutAllianceIntro] = useState('')
   const [aboutWorkingGroups, setAboutWorkingGroups] = useState('')
   const [aboutMemberCriteria, setAboutMemberCriteria] = useState('')
+  // 公司简介 9 区块（2026-12 重构）
+  const [aboutHeroTitle, setAboutHeroTitle] = useState('')
+  const [aboutHeroSubtitle, setAboutHeroSubtitle] = useState('')
+  const [aboutHeroMetrics, setAboutHeroMetrics] = useState('')
+  const [aboutServiceScope, setAboutServiceScope] = useState('')
+  const [aboutFaq, setAboutFaq] = useState('')
+  const [aboutServices, setAboutServices] = useState('')
 
   useEffect(() => {
     fetch('/api/settings')
@@ -50,6 +57,12 @@ export default function AboutManagePage() {
           setAboutAllianceIntro(d.aboutAllianceIntro || '')
           setAboutWorkingGroups(d.aboutWorkingGroups || '')
           setAboutMemberCriteria(d.aboutMemberCriteria || '')
+          setAboutHeroTitle(d.aboutHeroTitle || '')
+          setAboutHeroSubtitle(d.aboutHeroSubtitle || '')
+          setAboutHeroMetrics(d.aboutHeroMetrics || '')
+          setAboutServiceScope(d.aboutServiceScope || '')
+          setAboutFaq(d.aboutFaq || '')
+          setAboutServices(d.aboutServices || '')
           try {
             setCredentials(JSON.parse(d.aboutCredentials || '[]'))
           } catch {
@@ -82,6 +95,12 @@ export default function AboutManagePage() {
           aboutAllianceIntro,
           aboutWorkingGroups,
           aboutMemberCriteria,
+          aboutHeroTitle,
+          aboutHeroSubtitle,
+          aboutHeroMetrics,
+          aboutServiceScope,
+          aboutFaq,
+          aboutServices,
         }),
       })
       if (!res.ok) {
@@ -128,6 +147,35 @@ export default function AboutManagePage() {
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
             <h3 className="text-sm font-semibold text-gray-700 mb-3">公司简介</h3>
             <textarea value={aboutIntro} onChange={(e) => setAboutIntro(e.target.value)} placeholder="请输入公司简介内容..." rows={8} className={field} />
+          </div>
+
+          {/* ===== 公司简介 9 区块配置 ===== */}
+          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 space-y-4">
+            <h3 className="text-sm font-semibold text-gray-700">公司简介 9 区块配置</h3>
+            <div>
+              <label className="text-xs text-gray-500 block mb-1">Hero 主标题</label>
+              <input value={aboutHeroTitle} onChange={(e) => setAboutHeroTitle(e.target.value)} placeholder="把香港医疗资源，合规接到内地" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+            </div>
+            <div>
+              <label className="text-xs text-gray-500 block mb-1">Hero 副标语</label>
+              <input value={aboutHeroSubtitle} onChange={(e) => setAboutHeroSubtitle(e.target.value)} placeholder="线上复诊 → 凭方购药 → 合规直邮 → 到港就医" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+            </div>
+            <div>
+              <label className="text-xs text-gray-500 block mb-1">Hero 数据徽章（JSON）</label>
+              <textarea value={aboutHeroMetrics} onChange={(e) => setAboutHeroMetrics(e.target.value)} placeholder='[{"label":"香港注册药物","value":"约200款"}]' rows={4} className={jsonField} />
+            </div>
+            <div>
+              <label className="text-xs text-gray-500 block mb-1">服务边界双栏（JSON，side=can/cannot）</label>
+              <textarea value={aboutServiceScope} onChange={(e) => setAboutServiceScope(e.target.value)} placeholder='[{"side":"can","text":"常见病/慢性病复诊"},{"side":"cannot","text":"首诊与急危重症"}]' rows={4} className={jsonField} />
+            </div>
+            <div>
+              <label className="text-xs text-gray-500 block mb-1">高频问答 FAQ（JSON）</label>
+              <textarea value={aboutFaq} onChange={(e) => setAboutFaq(e.target.value)} placeholder='[{"question":"需要去香港吗？","answer":"不用。"}]' rows={5} className={jsonField} />
+            </div>
+            <div>
+              <label className="text-xs text-gray-500 block mb-1">三大增值服务（JSON）</label>
+              <textarea value={aboutServices} onChange={(e) => setAboutServices(e.target.value)} placeholder='[{"title":"跨境医疗专车","desc":"...","tag":"费用另计"}]' rows={5} className={jsonField} />
+            </div>
           </div>
 
           {/* ===== 企业核心价值 ===== */}

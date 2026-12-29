@@ -20,7 +20,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
 
   try {
     const body = await req.json()
-    const { title, titleEn, slug, summary, summaryEn, content, contentEn, coverImageUrl, category, published, isActive } = body
+    const { title, titleEn, slug, subtitle, summary, summaryEn, content, contentEn, contentJson, coverImageUrl, category, cardLayoutType, diseaseTags, authorName, medicalReviewer, readingMinutes, status, seoTitle, seoDesc, ogImageUrl, published, isActive } = body
 
     const article = await prisma.newsArticle.update({
       where: { id },
@@ -28,12 +28,23 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
         title,
         titleEn:      titleEn      ?? null,
         slug,
+        subtitle:     subtitle     ?? null,
         summary:      summary      ?? null,
         summaryEn:    summaryEn    ?? null,
         content:      content      ?? '',
         contentEn:    contentEn    ?? null,
+        contentJson:  contentJson  ?? null,
         coverImageUrl: coverImageUrl ?? null,
         category:     category     ?? 'news',
+        cardLayoutType: cardLayoutType ?? 'standard',
+        diseaseTags:  diseaseTags  ?? null,
+        authorName:   authorName   ?? null,
+        medicalReviewer: medicalReviewer ?? null,
+        readingMinutes: readingMinutes ?? null,
+        status:       status       ?? 'PUBLISHED',
+        seoTitle:     seoTitle     ?? null,
+        seoDesc:      seoDesc      ?? null,
+        ogImageUrl:   ogImageUrl   ?? null,
         published:    published    ?? false,
         publishedAt:  published ? new Date() : null,
         ...(isActive !== undefined ? { isActive } : {}),

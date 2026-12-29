@@ -33,6 +33,12 @@ model SiteSettings {
   aboutAllianceIntro String?  // 联盟介绍（长文本）
   aboutWorkingGroups String?  // JSON [{name, desc}] 6 工作组
   aboutMemberCriteria String? // JSON [{title, desc}] 会员准则
+  aboutHeroTitle    String?   // 公司简介 hero 主标题
+  aboutHeroSubtitle String?   // 公司简介 hero 副标语
+  aboutHeroMetrics  String?   // JSON [{label, value}] 数据徽章
+  aboutServiceScope String?   // JSON [{side:'can'|'cannot', text}] 服务边界双栏
+  aboutFaq          String?   // JSON [{question, answer}] 高频问答
+  aboutServices     String?   // JSON [{title, desc, tag}] 三大增值服务
   icpNumber        String?
   updatedAt DateTime @updatedAt
 }
@@ -67,21 +73,32 @@ model TeamMember {
 }
 
 model NewsArticle {
-  id            Int   @id @default(autoincrement())
-  title         String
-  titleEn       String?
-  slug          String    @unique
-  summary       String?
-  summaryEn     String?
-  content       String
-  contentEn     String?
-  coverImageUrl String?
-  category      String    @default("news")
-  published     Boolean   @default(false)
-  publishedAt   DateTime?
-  isActive      Boolean   @default(true)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  id              Int      @id @default(autoincrement())
+  title           String
+  titleEn         String?
+  slug            String   @unique
+  subtitle        String?
+  summary         String?
+  summaryEn       String?
+  content         String   @default("")
+  contentEn       String?
+  contentJson     String?
+  coverImageUrl   String?
+  category        String   @default("news")
+  cardLayoutType  String   @default("standard")
+  diseaseTags     String?
+  authorName      String?
+  medicalReviewer String?
+  readingMinutes  Int?
+  status          String   @default("PUBLISHED")
+  seoTitle        String?
+  seoDesc         String?
+  ogImageUrl      String?
+  published       Boolean  @default(false)
+  publishedAt     DateTime?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 model Partner {
@@ -468,7 +485,10 @@ model DrugFamily {
   blackBox        String?                    // FDA 黑框警示
   specWarning     String?                    // 规格/人群差异警示（琥珀色）
   storageTemp     String?                    // 储存温控
-  imageUrl        String?                    // 白底高清实盒图
+  imageUrl        String?                    // 白底高清实盒图（PRIMARY_BOX 主视觉）
+  hkRegZoomUrl    String?                    // HK 注册号/批号细节图（放大镜核验）
+  labelBackUrl    String?                    // 背面成分表/说明书实拍（膳食补充剂必填）
+  variantImages   String?                    // JSON [{dosage, imageUrl}] 剂量规格级差异化实盒图
   processImageUrl String?                    // 工艺原理简图（GITS 渗透泵 / GelShield 缓释 / 单导联心电贴）
   specDetail      String?                    // 每粒毫克数 / 全成分标签
   coaNote         String?                    // 批次 COA 资质说明
@@ -496,6 +516,11 @@ model RightsSku {
   price        Int                          // 套装售价 RMB
   b2bTag       String?                      // B 端客群标签（高频获客/中高端/高净值）
   sortOrder    Int      @default(0)
+  imageDisplayMode  String   @default("AUTO_COLLAGE")  // AUTO_COLLAGE / CUSTOM_OVERRIDE
+  customCoverUrl    String?                            // 独立权益包 1:1 主图
+  customBannerUrl   String?                            // 详情首帧横幅图
+  appendItemGallery Boolean  @default(true)            // 自定义模式下是否追加单品实盒图
+  collageItemOrder  String?                            // JSON [{productId, show}] 拼图顺序与显隐
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
