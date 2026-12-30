@@ -49,7 +49,7 @@ export default async function Footer() {
   ]
 
   return (
-    <footer className="bg-[#0A2647] text-white">
+    <footer className="bg-[var(--brand-navy)] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         {/* 上層：Logo + 導航列 */}
         <div className="flex flex-col lg:flex-row gap-10">

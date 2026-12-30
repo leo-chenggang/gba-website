@@ -32,7 +32,7 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2.5 shrink-0" onClick={() => { setOpen(false); setOpenMenu(null) }}>
             <img src={logoUrl || '/uploads/logo/gangyi-mark.svg'} alt={siteName} className="h-8 w-8 shrink-0" />
-            <span className="text-base sm:text-lg font-bold text-[#0A2647] leading-tight whitespace-nowrap">{siteName}</span>
+            <span className="text-base sm:text-lg font-bold text-[var(--brand-navy)] leading-tight whitespace-nowrap">{siteName}</span>
           </Link>
 
           {/* Desktop nav（hover 下拉） */}
@@ -42,7 +42,7 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
                 <div key={link.href} className="relative group">
                   <Link
                     href={link.href}
-                    className="flex items-center gap-1 px-3 py-2 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 rounded-lg transition-colors"
+                    className="flex items-center gap-1 px-3 py-2 text-sm text-gray-600 hover:text-[var(--brand-navy)] hover:bg-gray-50 rounded-lg transition-colors"
                   >
                     {link.label}
                     <ChevronDown className="w-3.5 h-3.5 opacity-60 group-hover:rotate-180 transition-transform" />
@@ -53,7 +53,7 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
                       <Link
                         key={c.href}
                         href={c.href}
-                        className="block px-4 py-2 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 transition-colors"
+                        className="block px-4 py-2 text-sm text-gray-600 hover:text-[var(--brand-navy)] hover:bg-gray-50 transition-colors"
                       >
                         {c.label}
                       </Link>
@@ -64,7 +64,7 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="px-3 py-2 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 rounded-lg transition-colors"
+                  className="px-3 py-2 text-sm text-gray-600 hover:text-[var(--brand-navy)] hover:bg-gray-50 rounded-lg transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -76,14 +76,14 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
             <LanguageSwitcher />
             <button
               onClick={() => openDrawer({ mode: 'patient' })}
-              className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#0A2647] bg-[#C9A84C]/10 hover:bg-[#C9A84C]/20 rounded-lg transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[var(--brand-navy)] bg-[var(--brand-gold)]/10 hover:bg-[var(--brand-gold)]/20 rounded-lg transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               药学协作中心
             </button>
             <Link
               href="/contact"
-              className="px-3 py-2 text-sm font-semibold text-[#0A2647] border border-[#0A2647] rounded-lg hover:bg-[#0A2647] hover:text-white transition-colors"
+              className="px-3 py-2 text-sm font-semibold text-[var(--brand-navy)] border border-[var(--brand-navy)] rounded-lg hover:bg-[var(--brand-navy)] hover:text-white transition-colors"
             >
               联系我们
             </Link>
@@ -92,7 +92,7 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
           {/* Mobile toggle */}
           <button
             onClick={() => setOpen(!open)}
-            className="lg:hidden p-2 text-gray-500 hover:text-[#0A2647]"
+            className="lg:hidden p-2 text-gray-500 hover:text-[var(--brand-navy)]"
             aria-label="菜单"
           >
             {open ? (
@@ -127,7 +127,7 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
                           key={c.href}
                           href={c.href}
                           onClick={() => setOpen(false)}
-                          className="block px-8 py-2.5 text-sm text-gray-500 hover:text-[#0A2647] transition-colors"
+                          className="block px-8 py-2.5 text-sm text-gray-500 hover:text-[var(--brand-navy)] transition-colors"
                         >
                           {c.label}
                         </Link>
@@ -140,7 +140,7 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block px-4 py-3 text-sm text-gray-600 hover:text-[#0A2647] hover:bg-gray-50 transition-colors"
+                  className="block px-4 py-3 text-sm text-gray-600 hover:text-[var(--brand-navy)] hover:bg-gray-50 transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -151,7 +151,7 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="px-3 py-1.5 text-sm font-semibold text-[#0A2647] border border-[#0A2647] rounded-lg"
+                className="px-3 py-1.5 text-sm font-semibold text-[var(--brand-navy)] border border-[var(--brand-navy)] rounded-lg"
               >
                 联系我们
               </Link>
