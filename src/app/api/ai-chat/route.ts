@@ -89,6 +89,7 @@ async function callLLM(
     const reader = res.body.getReader()
     const decoder = new TextDecoder()
     let buffer = ''
+    let firstDelta = false
     while (true) {
       const { done, value } = await reader.read()
       if (done) break
@@ -106,7 +107,13 @@ async function callLLM(
         try {
           const json = JSON.parse(payload)
           const delta = json.choices?.[0]?.delta?.content || ''
-          if (delta) onDelta(delta)
+          if (delta) {
+            if (!firstDelta) {
+              firstDelta = true
+              clearTimeout(timeout) // 首字已到，清除首字超时（后续流式不受 8s 限制）
+            }
+            onDelta(delta)
+          }
         } catch {
           /* 忽略非 JSON 行 */
         }
