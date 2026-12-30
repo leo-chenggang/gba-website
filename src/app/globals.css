@@ -9,6 +9,9 @@
   --light-gray: #F5F7FA;
   --text-dark: #1A1A2E;
   --text-muted: #6B7280;
+  /* LC-ONE V4.0 白标换肤变量（B端 org_code 主题注入覆盖点，默认对齐港壹医品牌色） */
+  --brand-navy: #0A2647;
+  --brand-gold: #C9A84C;
 }
 
 body {

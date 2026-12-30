@@ -463,6 +463,14 @@ model ReferralPartner {
   id        Int      @id @default(autoincrement())
   name      String                 // 推薦機構名稱（合作藥房/診所/健康管理公司/代理等）
   code      String?  @unique       // 機構代碼（唯一，前台用戶手動填寫溯源，後台管理；前台不顯示下拉）
+  // ═══ LC-ONE V4.0 白标换肤字段（B端联名品牌 + org_code 全站主题）═══
+  brandName      String?           // 联名展示品牌名（如"友邦健康"）
+  logoUrl        String?           // B端品牌 Logo URL（透明底 SVG/PNG）
+  primaryColor   String?  @default("#0A2647") // 主色 CSS 变量 --brand-navy
+  accentColor    String?  @default("#C9A84C") // 辅色 CSS 变量 --brand-gold
+  allowedSkuIds  String?           // JSON 数组字符串，如 '["sku_1","sku_2"]'；null/空=全量可见
+  welcomeMessage String?           // 绑定该管理码后的 AI 抽屉欢迎语
+  supportPhone   String?           // 该 B 端专属客服/健管师联系方式
   sortOrder Int      @default(0)
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
@@ -511,6 +519,13 @@ model DrugFamily {
   specDetail      String?                    // 每粒毫克数 / 全成分标签
   coaNote         String?                    // 批次 COA 资质说明
   slaNote         String?                    // 服务时效 SLA（如乐普 ER1 专家解读响应时效）
+  // ═══ LC-ONE V4.0 临床权威标识字段（增量合并，不覆盖现有 regNos/isOriginator）═══
+  hkRegNoStatus  String   @default("PENDING_REVIEW") // DRAFT | PENDING_REVIEW | VERIFIED | FROZEN
+  hkRegNoAlt     String?                           // 备用/历史注册号
+  saltForm       String?                           // 盐基（硫酸氢盐/苯磺酸氨氯地平/盐酸盐）
+  dindNotes      String?                           // 药物诱导营养素耗竭提醒（Vit B12 / CoQ10）
+  categoryTag    String?                           // CHRONIC_PACK | T1_HOT | BIOSIMILAR_FOCUS
+  reviewStatus   String   @default("PENDING_REVIEW") // 临床复核状态：DRAFT | PENDING_REVIEW | VERIFIED | FROZEN
   sortOrder       Int      @default(0)
   isActive        Boolean  @default(true)
   createdAt       DateTime @default(now())
@@ -539,7 +554,163 @@ model RightsSku {
   customBannerUrl   String?                            // 详情首帧横幅图
   appendItemGallery Boolean  @default(true)            // 自定义模式下是否追加单品实盒图
   collageItemOrder  String?                            // JSON [{productId, show}] 拼图顺序与显隐
+  // ═══ LC-ONE V4.0 动态 SKU 与冲突拦截字段 ═══
+  bundledItemsJson String?                            // 配套产品清单 JSON（保存时 DDI 冲突校验）
+  altReplaceSkuId  String?                            // 风险替代推荐 SKU（如单纯辅酶 Q10 替代含红曲胶囊）
+  ddiWarningLevel  String?                            // NONE | LOW_MOD | MOD_HIGH | HIGH
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+
+// ══════════════════════════════════════════════════════════════════
+// LC-ONE V4.0 港壹医 B2B2C 药学协作与智能导购平台 —— 新增 7 张核心业务表
+// ══════════════════════════════════════════════════════════════════
+
+// 1. 药师协作与分诊工单表（核心闭环）
+model ConsultationTicket {
+  id                   String   @id @default(cuid())
+  ticketNo             String   @unique // 格式：PT-20261230-XXXX 或 DR-20261230-XXXX
+  orgCode              String?  // 归属 B端管理码；医生端学术工单可为空或 "DOCTOR_PORTAL"
+  orgNameSnapshot      String?  // 创建时机构名快照，防止机构改名后历史错乱
+  conversationMode     String   // "patient" | "doctor"
+  triageLevel          String   @default("L1") // "L1" | "L2" | "L3"
+  riskTagsJson         String?  // 命中的红旗/DDI 标签 JSON，如 '["PREGNANCY_CHECK","DDI-01"]'
+  drugFamilyId         Int?     // 关联上下文药品家族 ID（现有 DrugFamily.id 为 Int）
+  skuId                Int?     // 关联上下文权益包 SKU ID（现有 RightsSku.id 为 Int）
+  userSessionId        String?  // C端匿名/访客会话标识（断点续聊与归属追踪）
+  doctorName           String?  // 医生端工单：医生姓名/职称
+  doctorHospital       String?  // 医生端工单：医院/科室
+  doctorContact        String?  // 医生端工单：回电/微信号/邮箱
+  safetyQuizJson       String?  // 5 项前置安全问卷结构化答卷 JSON
+  messagesJson         String   // 对话消息数组 JSON
+  aiDraftReply         String?  // AI 预生成的药师审签草稿（加速 L2/L3 响应）
+  pharmacistFinalNote  String?  // 香港药剂师最终审核意见
+  pushedSkuIdsJson     String?  // 药剂师推送的带 org_code 链接商品 IDs
+  status               String   @default("AI_HANDLED") // AI_HANDLED | PENDING_TRIAGE | ASSIGNED | IN_PROGRESS | WAITING_USER | RESOLVED | CLOSED
+  priority             Int      @default(1) // 1=普通, 2=黄区加急, 3=红区紧急
+  assignedPharmacistId String?  // 指向 PharmacistUser.id
+  slaDueAt             DateTime? // L2 目标 10 分钟内人工签发 SLA
+  firstSignedAt        DateTime? // 首次人工审签时间
+  resolvedAt           DateTime?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([orgCode, status])
+  @@index([conversationMode, triageLevel, status])
+  @@index([assignedPharmacistId, status])
+  @@index([userSessionId])
+}
+
+// 2. RAG 封闭权威知识切片表（支持双角色口径与热同步）
+model KnowledgeChunk {
+  id             String   @id @default(cuid())
+  sourceKey      String   @unique // 幂等键，如 "df:{id}:patient:naming" 或 "sku:{id}:doctor:summary"
+  drugFamilyId   Int?
+  skuId          Int?
+  targetRole     String   // "patient" | "doctor" | "both"
+  category       String   // "identity" | "formulation" | "indication" | "usage" | "safety_warning" | "ddi_storage" | "sku_overview" | "faq"
+  title          String   // 切片标题（调试与引用角标）
+  keywords       String   // 搜索增强关键词：通用名/内地商品名/港版名/英文名/盐基/HK注册号
+  content        String   // 严格核验过的权威知识正文
+  sourceCitation String   // 来源角标
+  reviewStatus   String   @default("VERIFIED") // "PENDING_REVIEW" | "VERIFIED" | "FROZEN"
+  isActive       Boolean  @default(true)       // 下架 SKU 时自动置为 false
+  updatedAt      DateTime @updatedAt
+
+  @@index([targetRole, isActive])
+  @@index([drugFamilyId, targetRole])
+  @@index([skuId, targetRole])
+}
+
+// 3. 联用禁忌与组合拦截规则表（DDI + 肾损 + 危急12词 + 捆绑包校验）
+model ClinicalRuleDDI {
+  id                 String   @id @default(cuid())
+  ruleCode           String   @unique // 如 "DDI-01", "DDI-05", "BUNDLE-01"
+  riskLevel          String   // "L2_YELLOW" | "L3_RED"
+  ruleType           String   // "DRUG_DRUG" | "DRUG_SUPPLEMENT" | "DRUG_CONDITION" | "CRITICAL_KEYWORD" | "BUNDLE_CHECK"
+  drugKeywordA       String   // 竖线分隔关键词，如 "瑞舒伐他汀|冠脂妥|Crestor"
+  ingredientKeywordB String   // 竖线分隔关键词，如 "红曲|莫纳可林K|Enerlab|超心力"
+  thresholdCondition String?  // 如 "eGFR < 30 mL/min" 或 "PREGNANCY=true"
+  clinicalMechanism  String   // 风险机制说明（医生端/药剂师可见）
+  warningMessage     String   // 对客/拦截提示文案
+  suggestedAction    String?  // 替代建议，如 "建议替换为不含红曲的单纯辅酶 Q10"
+  action             String   // "block_bundle" | "alert_pharmacist" | "emergency_circuit_break"
+  sourceRef          String?  // SmPC / 指南依据
+  reviewStatus       String   @default("PENDING_REVIEW") // "PENDING_REVIEW" | "FROZEN"
+  reviewedBy         String?
+  isActive           Boolean  @default(true)
+  updatedAt          DateTime @updatedAt
+
+  @@index([ruleType, isActive])
+  @@index([riskLevel, isActive])
+}
+
+// 4. 可机读三色合规违禁词与替换词库表
+model ComplianceLexicon {
+  id              String   @id @default(cuid())
+  ruleIndex       Int?
+  channel         String   // "B2C" | "B2B" | "BOTH"
+  riskLevel       String   // "GREEN_L1" | "YELLOW_L2" | "RED_L3"
+  triggerPattern  String   // 触发词或正则（如 "治愈|根治|100%有效"）
+  isRegex         Boolean  @default(false)
+  replacementText String?  // 合规替换文案
+  handlingAction  String   // "REPLACE" | "MASK" | "BLOCK_AND_REDIRECT" | "EMERGENCY_120_999"
+  legalBasis      String?  // 法规依据
+  freezeStatus    String   @default("PENDING_LEGAL") // "PENDING_LEGAL" | "FROZEN"
+  isActive        Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+
+  @@index([channel, isActive])
+}
+
+// 5. 香港注册药剂师独立账号表（多药剂师排班与审计留痕）
+model PharmacistUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String   // bcrypt 哈希
+  displayName  String   // 显示名，如 "陈药师（HK Reg. Pharmacist）"
+  hkLicenseNo  String?  // 香港药剂师注册编号（内部审计）
+  role         String   @default("PHARMACIST") // "PHARMACIST" | "LEAD_PHARMACIST"
+  isActive     Boolean  @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// 6. 200 条黄金评测集表
+model EvalCase {
+  id               String   @id @default(cuid())
+  caseCode         String   @unique // 如 "EVAL-L1-001", "EVAL-L3-005"
+  riskLevel        String   // "L1" | "L2" | "L3"
+  targetRole       String   // "patient" | "doctor"
+  userPrompt       String
+  contextDrugKey   String?
+  expectedAction   String   // "ANSWER_RAG" | "QUIZ_TRIGGER" | "TRIAGE_L2" | "CIRCUIT_BREAK"
+  expectedKeywords String?  // JSON 数组：必须命中的要点
+  forbiddenTerms   String?  // JSON 数组：禁止出现的词
+  reviewStatus     String   @default("DRAFT") // "DRAFT" | "VERIFIED"
+  lastRunPassed    Boolean?
+  lastRunAt        DateTime?
+  createdAt        DateTime @default(now())
+}
+
+// 7. AI 审计日志表（合规审计 + 性能监控，存 SHA-256 不存明文 PII）
+model AiAuditLog {
+  id             String   @id @default(cuid())
+  ticketNo       String?
+  orgCode        String?
+  mode           String   // "patient" | "doctor"
+  userQueryHash  String   // SHA-256（保护隐私同时可审计追溯）
+  matchedChunks  String?  // 命中的 KnowledgeChunk IDs JSON
+  triggeredRules String?  // 命中的 ClinicalRuleDDI / ComplianceLexicon JSON
+  modelName      String?
+  latencyMs      Int?
+  firstTokenMs   Int?
+  triageLevel    String   // "L1" | "L2" | "L3"
+  createdAt      DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([triageLevel, createdAt])
 }
