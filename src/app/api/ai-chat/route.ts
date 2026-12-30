@@ -3,7 +3,6 @@ import { cookies } from 'next/headers'
 import crypto from 'crypto'
 import prisma from '@/lib/prisma'
 import { detectCircuitBreak, detectQuizTriggers, detectDdi } from '@/lib/guardrail/ddi-checker'
-import { filterText } from '@/lib/guardrail/lexicon-filter'
 import { retrieveChunks } from '@/lib/rag/retriever'
 import { buildSystemPrompt, buildUserMessage } from '@/lib/rag/prompts'
 import { checkRateLimit } from '@/lib/rate-limit'
@@ -206,11 +205,10 @@ export async function POST(req: NextRequest): Promise<Response> {
       })
 
       if (!llmOk.ok) {
-        // 降级：确定性 RAG 摘要（先经三色词库后置过滤再输出）
+        // 降级：确定性 RAG 摘要（权威核验内容，不做"去医疗化"词库过滤，避免误伤疾病名/临床信息）
         const raw = chunks.map((c) => c.content).filter(Boolean).join('\n\n') || '暂未检索到相关核验知识，请转香港药剂师确认。'
-        const filtered = await filterText(raw, mode === 'doctor' ? 'B2B' : 'B2C')
-        fullText = filtered.text
-        controller.enqueue(encoder.encode(sse('delta', { text: filtered.text })))
+        fullText = raw
+        controller.enqueue(encoder.encode(sse('delta', { text: raw })))
         controller.enqueue(encoder.encode(sse('error', { code: 'LLM_FALLBACK', message: 'AI 服务暂不可用，已为您提供基于权威资料的确定性参考' })))
       }
 
