@@ -34,7 +34,7 @@ export default function PolicyEcosystemSection({ policyPoints }: { policyPoints?
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           {p.map((item, i) => (
             <div key={i} className="bg-[#F4F9F8] border border-gray-100 rounded-2xl p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-              <div className="w-10 h-10 rounded-full bg-[#0D2B4E] text-[#C9A84C] font-bold flex items-center justify-center text-sm mb-4">
+              <div className="w-10 h-10 rounded-full bg-[#0D2B4E] text-[var(--brand-gold)] font-bold flex items-center justify-center text-sm mb-4">
                 {String(i + 1).padStart(2, '0')}
               </div>
               <h3 className="font-bold text-[#0D2B4E]">{item.title}</h3>

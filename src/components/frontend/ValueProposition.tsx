@@ -24,11 +24,11 @@ export default function ValueProposition() {
             <div className="space-y-5">
               {valuePoints.map((p) => (
                 <div key={p.title} className="flex gap-4 items-start">
-                  <div className="w-10 h-10 rounded-lg bg-[#0A2647] text-[#C9A84C] flex items-center justify-center font-bold shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[var(--brand-navy)] text-[var(--brand-gold)] flex items-center justify-center font-bold shrink-0">
                     ✓
                   </div>
                   <div>
-                    <p className="font-semibold text-[#0A2647]">{p.title}</p>
+                    <p className="font-semibold text-[var(--brand-navy)]">{p.title}</p>
                     <p className="text-sm text-gray-500 mt-0.5 leading-relaxed">{p.desc}</p>
                   </div>
                 </div>
@@ -36,7 +36,7 @@ export default function ValueProposition() {
             </div>
             <Link
               href="/about"
-              className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-[#C9A84C] text-[#0A2647] font-semibold rounded-lg hover:bg-[#d4b55a] transition-colors"
+              className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-[var(--brand-gold)] text-[var(--brand-navy)] font-semibold rounded-lg hover:bg-[#d4b55a] transition-colors"
             >
               了解港壹醫 <span aria-hidden>→</span>
             </Link>
@@ -44,11 +44,11 @@ export default function ValueProposition() {
 
           {/* 右图：深蓝渐变视觉卡片 */}
           <div className="relative">
-            <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#0A2647] to-[#0d3060] flex items-center justify-center text-center p-8 shadow-xl">
+            <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] flex items-center justify-center text-center p-8 shadow-xl">
               <div>
-                <p className="text-5xl sm:text-6xl font-bold text-[#C9A84C] mb-4">港壹醫</p>
+                <p className="text-5xl sm:text-6xl font-bold text-[var(--brand-gold)] mb-4">港壹醫</p>
                 <p className="text-white/80 text-lg">香港优质医疗 · 直达大湾区</p>
-                <div className="w-16 h-1 bg-[#C9A84C] rounded-full mx-auto mt-6" />
+                <div className="w-16 h-1 bg-[var(--brand-gold)] rounded-full mx-auto mt-6" />
               </div>
             </div>
           </div>

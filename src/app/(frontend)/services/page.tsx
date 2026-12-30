@@ -41,13 +41,13 @@ export default async function ServicesPage() {
                 <Link
                   key={s.key}
                   href={`/services/${s.key}`}
-                  className="group bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg hover:border-[#C9A84C]/30 transition-all flex gap-5"
+                  className="group bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg hover:border-[var(--brand-gold)]/30 transition-all flex gap-5"
                 >
                   <div className="shrink-0 w-16 h-16 bg-[#F4F7FB] rounded-xl flex items-center justify-center">
-                    <Icon className="w-8 h-8 text-[#0A2647]" />
+                    <Icon className="w-8 h-8 text-[var(--brand-navy)]" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-lg font-semibold text-gray-800 group-hover:text-[#0A2647] transition-colors mb-1">
+                    <h3 className="text-lg font-semibold text-gray-800 group-hover:text-[var(--brand-navy)] transition-colors mb-1">
                       {s.title}
                     </h3>
                     {s.titleEn && <p className="text-xs text-gray-400 mb-2">{s.titleEn}</p>}

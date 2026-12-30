@@ -15,7 +15,7 @@ export default function TeamCard({ name, title, category, photoUrl, specialties,
   return (
     <Link
       href={`/team/${catPath}/${slug}`}
-      className="group bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg hover:border-[#C9A84C]/30 transition-all text-center"
+      className="group bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg hover:border-[var(--brand-gold)]/30 transition-all text-center"
     >
       <div className="w-32 h-32 mx-auto mb-4 rounded-2xl bg-gray-100 overflow-hidden flex items-center justify-center">
         {photoUrl ? (
@@ -24,12 +24,12 @@ export default function TeamCard({ name, title, category, photoUrl, specialties,
           <div className="text-gray-400 text-4xl">👤</div>
         )}
       </div>
-      <h3 className="font-semibold text-gray-800 group-hover:text-[#0A2647] transition-colors">{name}</h3>
+      <h3 className="font-semibold text-gray-800 group-hover:text-[var(--brand-navy)] transition-colors">{name}</h3>
       <p className="text-sm text-[#1E6FBF] mb-2">{title}</p>
       {specialties && (
         <div className="flex flex-wrap justify-center gap-1">
           {specialties.split(',').slice(0, 3).map((s) => (
-            <span key={s} className="px-2 py-0.5 bg-[#F4F7FB] text-[#0A2647] text-xs rounded-full">
+            <span key={s} className="px-2 py-0.5 bg-[#F4F7FB] text-[var(--brand-navy)] text-xs rounded-full">
               {s.trim()}
             </span>
           ))}

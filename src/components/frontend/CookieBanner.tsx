@@ -21,7 +21,7 @@ export default function CookieBanner() {
         </p>
         <button
           onClick={() => { localStorage.setItem('cookie-consent', 'true'); setShow(false) }}
-          className="px-6 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] shrink-0"
+          className="px-6 py-2 bg-[var(--brand-navy)] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] shrink-0"
         >
           接受
         </button>

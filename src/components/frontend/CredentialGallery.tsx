@@ -19,7 +19,7 @@ export default function CredentialGallery({ credentials }: { credentials: Creden
             key={i}
             onClick={() => c.imageUrl && setSelected(c.imageUrl)}
             className={`bg-white rounded-xl border border-gray-100 overflow-hidden transition-all ${
-              c.imageUrl ? 'hover:shadow-lg hover:border-[#C9A84C]/30 cursor-pointer group' : 'p-6'
+              c.imageUrl ? 'hover:shadow-lg hover:border-[var(--brand-gold)]/30 cursor-pointer group' : 'p-6'
             }`}
           >
             {c.imageUrl ? (

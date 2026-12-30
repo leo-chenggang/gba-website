@@ -78,7 +78,7 @@ export default function DrugComparisonTable() {
     <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-[#0A2647] mb-2">内地与香港常用慢性病药品对照</h2>
+          <h2 className="text-3xl font-bold text-[var(--brand-navy)] mb-2">内地与香港常用慢性病药品对照</h2>
           <p className="text-gray-500 text-sm">同一通用名 · 香港注册原研药 ↔ 内地常用药对照 · 按慢性病主题分组</p>
         </div>
 
@@ -90,7 +90,7 @@ export default function DrugComparisonTable() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜索通用名、商品名、活性成分、适应症..."
-            className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[#0A2647] focus:ring-4 focus:ring-[#0A2647]/10 outline-none text-sm placeholder-gray-400 bg-white transition-all"
+            className="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-gray-200 focus:border-[var(--brand-navy)] focus:ring-4 focus:ring-[var(--brand-navy)]/10 outline-none text-sm placeholder-gray-400 bg-white transition-all"
           />
         </div>
 
@@ -108,8 +108,8 @@ export default function DrugComparisonTable() {
                     className="w-full flex items-center justify-between px-5 py-4 hover:bg-gray-50 transition-colors text-left"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-1.5 h-5 bg-[#C9A84C] rounded-full"></span>
-                      <span className="font-semibold text-[#0A2647]">{group.category}</span>
+                      <span className="w-1.5 h-5 bg-[var(--brand-gold)] rounded-full"></span>
+                      <span className="font-semibold text-[var(--brand-navy)]">{group.category}</span>
                       <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{group.list.length} 种</span>
                     </div>
                     <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -132,7 +132,7 @@ export default function DrugComparisonTable() {
                             <tr key={drug.id} className="hover:bg-gray-50 transition-colors align-top">
                               {/* 通用名 + 活性成分 + 剂量 */}
                               <td className="px-4 py-3">
-                                <p className="font-semibold text-[#0A2647]">{drug.genericName}</p>
+                                <p className="font-semibold text-[var(--brand-navy)]">{drug.genericName}</p>
                                 {drug.genericNameEn && <p className="text-xs text-gray-400 mt-0.5">{drug.genericNameEn}</p>}
                                 {drug.activeIngredient && (
                                   <p className="text-[11px] text-gray-400 mt-1">{drug.activeIngredient}</p>
@@ -143,13 +143,13 @@ export default function DrugComparisonTable() {
                               </td>
                               {/* 内地 */}
                               <td className="px-4 py-3">
-                                <p className="font-medium text-[#0A2647]">{drug.cnBrandName}</p>
+                                <p className="font-medium text-[var(--brand-navy)]">{drug.cnBrandName}</p>
                               </td>
                               {/* 香港 */}
                               <td className="px-4 py-3">
-                                <p className="font-medium text-[#C9A84C]">{drug.hkBrandName}</p>
+                                <p className="font-medium text-[var(--brand-gold)]">{drug.hkBrandName}</p>
                                 {drug.hkRegNo && (
-                                  <span className="inline-block mt-1.5 px-2 py-0.5 rounded text-[11px] bg-[#0A2647]/5 text-[#0A2647] font-medium">
+                                  <span className="inline-block mt-1.5 px-2 py-0.5 rounded text-[11px] bg-[var(--brand-navy)]/5 text-[var(--brand-navy)] font-medium">
                                     注册号 {drug.hkRegNo}
                                   </span>
                                 )}

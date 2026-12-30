@@ -20,7 +20,7 @@ export default async function MilestonesPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold mb-3">发展历程</h1>
           <p className="text-gray-300">一路走来的里程碑</p>
@@ -34,9 +34,9 @@ export default async function MilestonesPage() {
               {milestones.map((m, i) => (
                 <div key={i} className="flex gap-6">
                   <div className="shrink-0 w-24 text-right">
-                    <span className="text-[#C9A84C] font-bold text-lg">{m.year}</span>
+                    <span className="text-[var(--brand-gold)] font-bold text-lg">{m.year}</span>
                   </div>
-                  <div className="flex-1 pb-6 border-l-2 border-[#C9A84C]/30 pl-6">
+                  <div className="flex-1 pb-6 border-l-2 border-[var(--brand-gold)]/30 pl-6">
                     <h3 className="font-semibold text-gray-800 text-lg">{m.title}</h3>
                     <p className="text-sm text-gray-500 mt-1">{m.desc}</p>
                   </div>

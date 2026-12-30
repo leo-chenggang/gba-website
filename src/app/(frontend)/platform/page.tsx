@@ -85,16 +85,16 @@ export default async function PlatformPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0A2647] via-[#0d3060] to-[#123a6b] text-white py-20 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] via-[#0d3060] to-[#123a6b] text-white py-20 relative overflow-hidden">
         <div className="absolute right-[-120px] top-[-120px] w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(201,168,76,.25),transparent_70%)]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <p className="text-sm font-bold tracking-[2px] text-[#C9A84C] uppercase mb-3">立足香港 佈局灣區 聯通世界</p>
+          <p className="text-sm font-bold tracking-[2px] text-[var(--brand-gold)] uppercase mb-3">立足香港 佈局灣區 聯通世界</p>
           <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">大灣區生命科技：<br className="hidden md:block" />跨境醫療創新的領航者</h1>
           <p className="text-lg text-[#cfe0f2] mt-6 max-w-2xl">
             港壹醫是全國首家港資互聯網醫院平台，內地中高端患者無需赴港就醫，即可一鍵預約尊享全球最優質、前沿的醫療資源。
           </p>
           <div className="mt-6 inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2">
-            <span className="text-[#C9A84C] font-bold">✓</span>
+            <span className="text-[var(--brand-gold)] font-bold">✓</span>
             <span className="text-sm">全國首家「港澳互聯網醫院」牌照 · 合法合規 · 權威認證</span>
           </div>
         </div>
@@ -108,9 +108,9 @@ export default async function PlatformPage() {
           <div className="mb-12"><SectionHeader eyebrow="企業核心價值" title="三大核心價值" /></div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {values.map((v, i) => (
-              <div key={i} className="bg-[#f7f9fb] border border-gray-100 rounded-2xl p-8 hover:-translate-y-1 hover:shadow-xl hover:border-[#C9A84C]/40 transition-all duration-300">
-                <p className="text-3xl font-extrabold text-[#C9A84C]">{String(i + 1).padStart(2, '0')}</p>
-                <h3 className="text-lg font-bold text-[#0A2647] mt-3">{v.title}</h3>
+              <div key={i} className="bg-[#f7f9fb] border border-gray-100 rounded-2xl p-8 hover:-translate-y-1 hover:shadow-xl hover:border-[var(--brand-gold)]/40 transition-all duration-300">
+                <p className="text-3xl font-extrabold text-[var(--brand-gold)]">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="text-lg font-bold text-[var(--brand-navy)] mt-3">{v.title}</h3>
                 <p className="text-sm text-gray-600 mt-3 leading-relaxed">{v.desc}</p>
               </div>
             ))}
@@ -123,11 +123,11 @@ export default async function PlatformPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-2xl border border-gray-100 p-8 md:p-12 grid md:grid-cols-2 gap-8">
             <div>
-              <p className="text-sm font-bold tracking-[2px] text-[#C9A84C] uppercase">企業創辦人</p>
-              <h2 className="text-2xl font-bold text-[#0A2647] mt-3">{founderName}</h2>
+              <p className="text-sm font-bold tracking-[2px] text-[var(--brand-gold)] uppercase">企業創辦人</p>
+              <h2 className="text-2xl font-bold text-[var(--brand-navy)] mt-3">{founderName}</h2>
               <p className="text-sm text-gray-500 mt-2">創辦人、醫務總監</p>
               <ul className="mt-6 space-y-2.5 text-sm text-gray-700">
-                {founderTitlesFinal.map((t, i) => <li key={i} className="flex gap-2"><span className="text-[#C9A84C] font-bold shrink-0">✓</span><span>{t}</span></li>)}
+                {founderTitlesFinal.map((t, i) => <li key={i} className="flex gap-2"><span className="text-[var(--brand-gold)] font-bold shrink-0">✓</span><span>{t}</span></li>)}
               </ul>
             </div>
             <div className="flex items-center">
@@ -143,9 +143,9 @@ export default async function PlatformPage() {
           <div className="mb-12"><SectionHeader eyebrow="合規" title="跨境視診合規 · 雙重執業資格" subtitle="港醫開方 · 港藥師把關 · 人病藥三方匹配" /></div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {complianceLayers.map((c, i) => (
-              <div key={i} className="bg-white border border-gray-100 rounded-2xl p-8 hover:-translate-y-1 hover:shadow-xl hover:border-[#C9A84C]/40 transition-all duration-300">
-                <p className="text-sm font-bold text-[#C9A84C]">{c.layer}</p>
-                <h3 className="text-base font-bold text-[#0A2647] mt-2 mb-4">{c.title}</h3>
+              <div key={i} className="bg-white border border-gray-100 rounded-2xl p-8 hover:-translate-y-1 hover:shadow-xl hover:border-[var(--brand-gold)]/40 transition-all duration-300">
+                <p className="text-sm font-bold text-[var(--brand-gold)]">{c.layer}</p>
+                <h3 className="text-base font-bold text-[var(--brand-navy)] mt-2 mb-4">{c.title}</h3>
                 <ul className="space-y-2">
                   {c.points.map((pt, j) => (
                     <li key={j} className="text-sm text-gray-600 leading-relaxed flex gap-2">
@@ -166,8 +166,8 @@ export default async function PlatformPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
             {steps.map((s, i) => (
               <div key={i} className="relative bg-white rounded-xl p-6 border border-gray-100 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-                <div className="w-9 h-9 rounded-full bg-[#0A2647] text-[#C9A84C] font-bold flex items-center justify-center text-sm">{s.step || String(i + 1)}</div>
-                <h3 className="text-base font-bold text-[#0A2647] mt-4">{s.title}</h3>
+                <div className="w-9 h-9 rounded-full bg-[var(--brand-navy)] text-[var(--brand-gold)] font-bold flex items-center justify-center text-sm">{s.step || String(i + 1)}</div>
+                <h3 className="text-base font-bold text-[var(--brand-navy)] mt-4">{s.title}</h3>
                 <p className="text-sm text-gray-600 mt-2 leading-relaxed">{s.desc}</p>
               </div>
             ))}
@@ -181,9 +181,9 @@ export default async function PlatformPage() {
           <div className="mb-12"><SectionHeader eyebrow="跨國藥廠合作" title="跨境藥品供應鏈協同" /></div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {coop.map((c, i) => (
-              <div key={i} className="bg-[#f7f9fb] border border-gray-100 rounded-2xl p-8 hover:-translate-y-1 hover:shadow-xl hover:border-[#C9A84C]/40 transition-all duration-300">
-                <p className="text-3xl font-extrabold text-[#C9A84C]">{String(i + 1).padStart(2, '0')}</p>
-                <h3 className="text-lg font-bold text-[#0A2647] mt-3">{c.title}</h3>
+              <div key={i} className="bg-[#f7f9fb] border border-gray-100 rounded-2xl p-8 hover:-translate-y-1 hover:shadow-xl hover:border-[var(--brand-gold)]/40 transition-all duration-300">
+                <p className="text-3xl font-extrabold text-[var(--brand-gold)]">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="text-lg font-bold text-[var(--brand-navy)] mt-3">{c.title}</h3>
                 <p className="text-sm text-gray-600 mt-3 leading-relaxed">{c.desc}</p>
               </div>
             ))}
@@ -198,8 +198,8 @@ export default async function PlatformPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {policyPoints.map((p, i) => (
               <div key={i} className="relative bg-white rounded-xl p-6 border border-gray-100 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-                <div className="w-9 h-9 rounded-full bg-[#0A2647] text-[#C9A84C] font-bold flex items-center justify-center text-sm">{String(i + 1).padStart(2, '0')}</div>
-                <h3 className="text-base font-bold text-[#0A2647] mt-4">{p.title}</h3>
+                <div className="w-9 h-9 rounded-full bg-[var(--brand-navy)] text-[var(--brand-gold)] font-bold flex items-center justify-center text-sm">{String(i + 1).padStart(2, '0')}</div>
+                <h3 className="text-base font-bold text-[var(--brand-navy)] mt-4">{p.title}</h3>
                 <p className="text-sm text-gray-600 mt-2 leading-relaxed">{p.desc}</p>
               </div>
             ))}
@@ -217,7 +217,7 @@ export default async function PlatformPage() {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
                 {workingGroups.map((g, i) => (
                   <div key={i} className="bg-[#f7f9fb] border border-gray-100 rounded-xl p-5">
-                    <p className="text-sm font-bold text-[#0A2647]">{g.name}</p>
+                    <p className="text-sm font-bold text-[var(--brand-navy)]">{g.name}</p>
                     {g.desc && <p className="text-xs text-gray-600 mt-1 leading-relaxed">{g.desc}</p>}
                   </div>
                 ))}
@@ -225,12 +225,12 @@ export default async function PlatformPage() {
             )}
             {memberCriteria.length > 0 && (
               <div className="max-w-4xl mx-auto">
-                <h3 className="text-lg font-bold text-[#0A2647] mb-4 text-center">機構會員邀請準則</h3>
+                <h3 className="text-lg font-bold text-[var(--brand-navy)] mb-4 text-center">機構會員邀請準則</h3>
                 <ul className="space-y-3">
                   {memberCriteria.map((m, i) => (
                     <li key={i} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
-                      <span className="text-[#C9A84C] font-bold shrink-0">({i + 1})</span>
-                      <span><span className="font-bold text-[#0A2647]">{m.title}</span>{m.desc ? `：${m.desc}` : ''}</span>
+                      <span className="text-[var(--brand-gold)] font-bold shrink-0">({i + 1})</span>
+                      <span><span className="font-bold text-[var(--brand-navy)]">{m.title}</span>{m.desc ? `：${m.desc}` : ''}</span>
                     </li>
                   ))}
                 </ul>
@@ -244,15 +244,15 @@ export default async function PlatformPage() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
           <div className="bg-[#f7f9fb] border border-gray-100 rounded-2xl p-8">
-            <p className="text-sm font-bold tracking-[2px] text-[#C9A84C] uppercase">BIOHK 2026</p>
-            <h3 className="text-lg font-bold text-[#0A2647] mt-2">數智家醫簽約儀式</h3>
+            <p className="text-sm font-bold tracking-[2px] text-[var(--brand-gold)] uppercase">BIOHK 2026</p>
+            <h3 className="text-lg font-bold text-[var(--brand-navy)] mt-2">數智家醫簽約儀式</h3>
             <p className="text-sm text-gray-600 mt-3 leading-relaxed">
               於香港會議展覽中心舉行，匯聚醫療界領袖探討香港發展為國際醫療樞紐，活動焦點在於推動「數智家醫」合作項目，利用數字化平台促進跨境醫療互聯互通，引領大健康產業國際化。
             </p>
           </div>
           <div className="bg-[#f7f9fb] border border-gray-100 rounded-2xl p-8">
-            <p className="text-sm font-bold tracking-[2px] text-[#C9A84C] uppercase">B2B2C 生態</p>
-            <h3 className="text-lg font-bold text-[#0A2647] mt-2">內地核心渠道合作</h3>
+            <p className="text-sm font-bold tracking-[2px] text-[var(--brand-gold)] uppercase">B2B2C 生態</p>
+            <h3 className="text-lg font-bold text-[var(--brand-navy)] mt-2">內地核心渠道合作</h3>
             <ul className="text-sm text-gray-600 mt-3 space-y-2 leading-relaxed">
               <li>· 服務賦能：深耕服務建長遠關係</li>
               <li>· 硬核支撐：合規牌照與技術直連</li>
@@ -263,11 +263,11 @@ export default async function PlatformPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white">
+      <section className="py-16 bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-bold">攜手同行 · 共創大灣區生命科技美好未來</h2>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/services" className="px-8 py-3 bg-[#C9A84C] text-[#0A2647] font-bold rounded-xl hover:bg-[#dbb55f] transition-colors">了解服務</Link>
+            <Link href="/services" className="px-8 py-3 bg-[var(--brand-gold)] text-[var(--brand-navy)] font-bold rounded-xl hover:bg-[#dbb55f] transition-colors">了解服務</Link>
             <Link href="/rights" className="px-8 py-3 border border-white/40 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">查看權益包</Link>
           </div>
         </div>

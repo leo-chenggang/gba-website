@@ -11,7 +11,7 @@ import ReferralFields from './ReferralFields'
 const SERVICE_OPTIONS = ['糖代謝共治', '心腦血管共治', '痛風尿酸共治', '女性健康關愛', '樂齡關愛', '兒童成長關愛', '暫不確定，想先了解']
 const PERIOD_OPTIONS = ['3 個月', '6 個月', '12 個月', '待溝通']
 
-const inputCls = 'w-full px-4 py-3 rounded-xl border border-[#E5D8D2] bg-white text-[#201A18] text-sm placeholder:text-[#A89B94] focus:outline-none focus:ring-2 focus:ring-[#0A2647]/40 focus:border-[#0A2647] transition'
+const inputCls = 'w-full px-4 py-3 rounded-xl border border-[#E5D8D2] bg-white text-[#201A18] text-sm placeholder:text-[#A89B94] focus:outline-none focus:ring-2 focus:ring-[var(--brand-navy)]/40 focus:border-[var(--brand-navy)] transition'
 const labelCls = 'block text-sm font-medium text-[#5C4A44] mb-1.5'
 
 export default function RightPackageInquiryForm() {
@@ -60,8 +60,8 @@ export default function RightPackageInquiryForm() {
   if (done) {
     return (
       <div className="text-center py-10">
-        <CheckCircle2 className="w-12 h-12 text-[#0A2647] mx-auto mb-4" />
-        <h3 className="text-2xl font-bold text-[#0A2647] mb-2">意向已收到</h3>
+        <CheckCircle2 className="w-12 h-12 text-[var(--brand-navy)] mx-auto mb-4" />
+        <h3 className="text-2xl font-bold text-[var(--brand-navy)] mb-2">意向已收到</h3>
         <p className="text-sm text-[#5C4A44]">已收到您的意向，我們將在 1 個工作日內與您聯繫。</p>
       </div>
     )
@@ -75,11 +75,11 @@ export default function RightPackageInquiryForm() {
       {/* A. 聯繫方式 */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div>
-          <label className={labelCls}>姓名 <span className="text-[#C9A84C]">*</span></label>
+          <label className={labelCls}>姓名 <span className="text-[var(--brand-gold)]">*</span></label>
           <input className={inputCls} value={form.name} onChange={(e) => set('name', e.target.value)} maxLength={50} placeholder="您的姓名" />
         </div>
         <div>
-          <label className={labelCls}>手機號 <span className="text-[#C9A84C]">*</span></label>
+          <label className={labelCls}>手機號 <span className="text-[var(--brand-gold)]">*</span></label>
           <input className={inputCls} value={form.phone} onChange={(e) => set('phone', e.target.value)} maxLength={30} placeholder="+86 / +852" />
         </div>
         <div>
@@ -139,15 +139,15 @@ export default function RightPackageInquiryForm() {
       {/* D. 授權確認（逐項勾選，禁止默認勾選） */}
       <div className="space-y-3">
         <label className="flex items-start gap-3 cursor-pointer">
-          <input type="checkbox" checked={form.consentPrivacy} onChange={(e) => set('consentPrivacy', e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#0A2647]" />
-          <span className="text-sm text-gray-600">我已閱讀並同意<a href="/compliance/privacy-policy" className="text-[#0A2647] underline">《隱私政策》</a></span>
+          <input type="checkbox" checked={form.consentPrivacy} onChange={(e) => set('consentPrivacy', e.target.checked)} className="mt-0.5 w-4 h-4 accent-[var(--brand-navy)]" />
+          <span className="text-sm text-gray-600">我已閱讀並同意<a href="/compliance/privacy-policy" className="text-[var(--brand-navy)] underline">《隱私政策》</a></span>
         </label>
         <label className="flex items-start gap-3 cursor-pointer">
-          <input type="checkbox" checked={form.consentContact} onChange={(e) => set('consentContact', e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#0A2647]" />
+          <input type="checkbox" checked={form.consentContact} onChange={(e) => set('consentContact', e.target.checked)} className="mt-0.5 w-4 h-4 accent-[var(--brand-navy)]" />
           <span className="text-sm text-gray-600">我同意港壹醫及服務專員就本次登記事項與我聯繫</span>
         </label>
         <label className="flex items-start gap-3 cursor-pointer">
-          <input type="checkbox" checked={form.consentAck} onChange={(e) => set('consentAck', e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#0A2647]" />
+          <input type="checkbox" checked={form.consentAck} onChange={(e) => set('consentAck', e.target.checked)} className="mt-0.5 w-4 h-4 accent-[var(--brand-navy)]" />
           <span className="text-sm text-gray-600">我知悉本登記僅為服務意向，不構成診療、處方或購藥行為，具體服務以正式簽署的服務協議為準</span>
         </label>
       </div>
@@ -155,7 +155,7 @@ export default function RightPackageInquiryForm() {
       {error && <p className="text-sm text-[#B0444A]">{error}</p>}
 
       <button type="submit" disabled={submitting}
-        className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#0A2647] text-white text-sm font-semibold hover:bg-[#0d3060] transition-colors disabled:opacity-60 shadow-lg shadow-[#0A2647]/25">
+        className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--brand-navy)] text-white text-sm font-semibold hover:bg-[#0d3060] transition-colors disabled:opacity-60 shadow-lg shadow-[var(--brand-navy)]/25">
         {submitting ? '提交中...' : '提交意向登記'} <Send className="w-4 h-4" />
       </button>
 

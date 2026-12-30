@@ -63,7 +63,7 @@ export default async function StatsCounter() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 80} className="text-center">
-              <p className="text-4xl sm:text-5xl font-bold text-[#0A2647] mb-2 tracking-tight">
+              <p className="text-4xl sm:text-5xl font-bold text-[var(--brand-navy)] mb-2 tracking-tight">
                 {s.value.toLocaleString('en-US')}
               </p>
               <p className="text-sm text-gray-600">{s.label}</p>

@@ -43,7 +43,7 @@ export default async function HealthInfoPage() {
           {feature && <NewsHero feature={feature} highlights={highlights} />}
 
           <div>
-            <h2 className="text-2xl font-bold text-[#0A2647] mb-6">最新文章</h2>
+            <h2 className="text-2xl font-bold text-[var(--brand-navy)] mb-6">最新文章</h2>
             <NewsFeed articles={feedArticles} />
           </div>
         </div>

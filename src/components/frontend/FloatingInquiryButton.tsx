@@ -32,7 +32,7 @@ export default function FloatingInquiryButton() {
       <button
         onClick={() => setOpen(true)}
         aria-label="登記權益包意向"
-        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#C9A84C] text-[#0A2647] font-semibold text-sm shadow-lg shadow-[#C9A84C]/30 hover:bg-[#dbb55f] transition-all hover:scale-105 active:scale-95"
+        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--brand-gold)] text-[var(--brand-navy)] font-semibold text-sm shadow-lg shadow-[var(--brand-gold)]/30 hover:bg-[#dbb55f] transition-all hover:scale-105 active:scale-95"
       >
         <ClipboardList className="w-5 h-5 shrink-0" />
         <span className="hidden sm:inline">登記權益包意向</span>
@@ -48,7 +48,7 @@ export default function FloatingInquiryButton() {
           <div className="relative bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-8">
             <div className="flex items-center justify-between mb-5">
               <div>
-                <h3 className="text-xl font-bold text-[#0A2647]">權益包服務意向登記</h3>
+                <h3 className="text-xl font-bold text-[var(--brand-navy)]">權益包服務意向登記</h3>
                 <p className="text-xs text-gray-500 mt-1">留下意向，服務專員將在 1 個工作日內與您聯繫</p>
               </div>
               <button onClick={() => setOpen(false)} aria-label="關閉" className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">

@@ -30,7 +30,7 @@ export default function BrandHeroSection({
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* 左：主标题 + 副标语 */}
           <div>
-            <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[2px] text-[#C9A84C] uppercase bg-white/10 border border-white/15 rounded-full px-4 py-1.5 mb-6">
+            <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[2px] text-[var(--brand-gold)] uppercase bg-white/10 border border-white/15 rounded-full px-4 py-1.5 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-[#00A896]" />
               立足香港 · 布局湾区 · 联通世界
             </p>
@@ -66,7 +66,7 @@ export default function BrandHeroSection({
             <div className="grid grid-cols-2 gap-3 mt-4">
               {m.map((item) => (
                 <div key={item.label} className="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-4 py-3">
-                  <p className="text-xl font-extrabold text-[#C9A84C] tabular-nums">{item.value}</p>
+                  <p className="text-xl font-extrabold text-[var(--brand-gold)] tabular-nums">{item.value}</p>
                   <p className="text-xs text-[#cfe0f2] mt-0.5">{item.label}</p>
                 </div>
               ))}

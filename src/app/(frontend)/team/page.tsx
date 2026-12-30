@@ -32,7 +32,7 @@ export default async function TeamPage() {
           <section key={cat.key} className="py-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-[#0A2647]">{cat.label}</h2>
+                <h2 className="text-2xl font-bold text-[var(--brand-navy)]">{cat.label}</h2>
                 <Link href={`/team/${cat.key}`} className="text-sm text-[#1E6FBF] hover:underline">
                   查看全部 →
                 </Link>

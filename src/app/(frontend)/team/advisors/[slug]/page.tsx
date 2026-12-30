@@ -18,7 +18,7 @@ export default async function TeamDetailPage({
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold mb-3">{member.name}</h1>
           <p className="text-gray-300">{member.title}</p>

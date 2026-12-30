@@ -19,7 +19,7 @@ export default function AboutTabs({ current }: { current: string }) {
             href={t.href}
             className={`px-4 py-2 text-sm rounded-lg font-semibold shrink-0 transition-colors ${
               t.key === current
-                ? 'bg-[#0A2647] text-white shadow-sm'
+                ? 'bg-[var(--brand-navy)] text-white shadow-sm'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >

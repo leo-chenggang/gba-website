@@ -26,7 +26,7 @@ export default function FounderProfileCard({
           <div className="grid md:grid-cols-5">
             {/* 左：人物 */}
             <div className="md:col-span-2 bg-gradient-to-br from-[#0D2B4E] to-[#144d7c] text-white p-8 flex flex-col justify-center">
-              <p className="text-xs font-bold tracking-[2px] text-[#C9A84C] uppercase">创办人 · 医务总监</p>
+              <p className="text-xs font-bold tracking-[2px] text-[var(--brand-gold)] uppercase">创办人 · 医务总监</p>
               <h2 className="text-2xl font-extrabold mt-3">{name || '刘信通医生'}</h2>
               <p className="text-sm text-[#cfe0f2] mt-2">港壹医平台 · 广州南沙信兴互联网医院</p>
               <div className="mt-6 flex items-center gap-3">

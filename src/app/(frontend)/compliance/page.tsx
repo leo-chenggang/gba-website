@@ -10,7 +10,7 @@ const pages = [
 export default function CompliancePage() {
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold mb-3">合规中心</h1>
           <p className="text-gray-300">合规经营，值得信赖</p>
@@ -21,11 +21,11 @@ export default function CompliancePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {pages.map((p) => (
               <Link key={p.href} href={p.href}
-                className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg hover:border-[#C9A84C]/30 transition-all flex gap-4"
+                className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg hover:border-[var(--brand-gold)]/30 transition-all flex gap-4"
               >
                 <span className="text-3xl">{p.icon}</span>
                 <div>
-                  <h3 className="font-semibold text-[#0A2647]">{p.title}</h3>
+                  <h3 className="font-semibold text-[var(--brand-navy)]">{p.title}</h3>
                   <p className="text-sm text-gray-500">{p.desc}</p>
                 </div>
               </Link>

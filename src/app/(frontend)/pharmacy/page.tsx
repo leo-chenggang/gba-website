@@ -19,7 +19,7 @@ export default async function PharmacyPage() {
       <section className="py-8 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-3">
-            <Link href="/pharmacy" className="px-4 py-2 bg-[#0A2647] text-white text-sm rounded-lg font-semibold">
+            <Link href="/pharmacy" className="px-4 py-2 bg-[var(--brand-navy)] text-white text-sm rounded-lg font-semibold">
               药品中心
             </Link>
             <Link href="/pharmacy/prescription" className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg hover:bg-gray-200">

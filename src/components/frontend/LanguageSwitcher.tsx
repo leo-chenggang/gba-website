@@ -55,21 +55,21 @@ export default function LanguageSwitcher() {
       <button
         onClick={() => switchLang('cn')}
         aria-label="简体中文"
-        className={`px-2 py-1 text-xs rounded-md transition-colors ${lang === 'cn' ? 'bg-[#0A2647] text-white font-semibold' : 'text-gray-500 hover:text-[#0A2647]'}`}
+        className={`px-2 py-1 text-xs rounded-md transition-colors ${lang === 'cn' ? 'bg-[var(--brand-navy)] text-white font-semibold' : 'text-gray-500 hover:text-[var(--brand-navy)]'}`}
       >
         简
       </button>
       <button
         onClick={() => switchLang('tw')}
         aria-label="繁體中文"
-        className={`px-2 py-1 text-xs rounded-md transition-colors ${lang === 'tw' ? 'bg-[#0A2647] text-white font-semibold' : 'text-gray-500 hover:text-[#0A2647]'}`}
+        className={`px-2 py-1 text-xs rounded-md transition-colors ${lang === 'tw' ? 'bg-[var(--brand-navy)] text-white font-semibold' : 'text-gray-500 hover:text-[var(--brand-navy)]'}`}
       >
         繁
       </button>
       <button
         onClick={() => switchLang('en')}
         aria-label="English"
-        className={`px-2 py-1 text-xs rounded-md transition-colors ${lang === 'en' ? 'bg-[#0A2647] text-white font-semibold' : 'text-gray-500 hover:text-[#0A2647]'}`}
+        className={`px-2 py-1 text-xs rounded-md transition-colors ${lang === 'en' ? 'bg-[var(--brand-navy)] text-white font-semibold' : 'text-gray-500 hover:text-[var(--brand-navy)]'}`}
       >
         EN
       </button>

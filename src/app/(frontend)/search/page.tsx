@@ -26,7 +26,7 @@ function highlight(text: string, query: string) {
   const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
   return parts.map((part, i) =>
     part.toLowerCase() === query.trim().toLowerCase()
-      ? <mark key={i} className="bg-[#C9A84C]/30 text-[#0A2647] font-semibold rounded px-0.5">{part}</mark>
+      ? <mark key={i} className="bg-[var(--brand-gold)]/30 text-[var(--brand-navy)] font-semibold rounded px-0.5">{part}</mark>
       : part
   )
 }
@@ -73,7 +73,7 @@ function SearchPageInner() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <h1 className="text-2xl font-bold text-[#0A2647] mb-6">產品搜尋</h1>
+      <h1 className="text-2xl font-bold text-[var(--brand-navy)] mb-6">產品搜尋</h1>
 
       {/* 搜索框 */}
       <form onSubmit={submit} className="relative max-w-2xl mb-6">
@@ -82,9 +82,9 @@ function SearchPageInner() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="搜尋藥品名稱、成份或症狀..."
-          className="w-full pl-12 pr-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-[#0A2647] focus:ring-4 focus:ring-[#0A2647]/10 outline-none text-base placeholder-gray-400 bg-white transition-all"
+          className="w-full pl-12 pr-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-[var(--brand-navy)] focus:ring-4 focus:ring-[var(--brand-navy)]/10 outline-none text-base placeholder-gray-400 bg-white transition-all"
         />
-        <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-1.5 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060]">
+        <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-1.5 bg-[var(--brand-navy)] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060]">
           搜索
         </button>
       </form>
@@ -94,7 +94,7 @@ function SearchPageInner() {
         <div className="flex flex-wrap gap-2 mb-6">
           {POPULAR.map((t) => (
             <button key={t} onClick={() => router.push(`/search?q=${encodeURIComponent(t)}`)}
-              className="px-3 py-1.5 rounded-full text-sm text-[#0A2647] bg-white border border-gray-200 hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors">
+              className="px-3 py-1.5 rounded-full text-sm text-[var(--brand-navy)] bg-white border border-gray-200 hover:border-[var(--brand-gold)] hover:text-[var(--brand-gold)] transition-colors">
               {t}
             </button>
           ))}
@@ -106,16 +106,16 @@ function SearchPageInner() {
           {/* 结果计数 + 排序 */}
           <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
             <p className="text-sm text-gray-500">
-              {loading ? '搜尋中...' : <>找到 <span className="font-bold text-[#0A2647]">{results.length}</span> 個結果</>}
+              {loading ? '搜尋中...' : <>找到 <span className="font-bold text-[var(--brand-navy)]">{results.length}</span> 個結果</>}
             </p>
             <div className="flex items-center gap-2">
               <span className="text-xs text-gray-400">排序：</span>
               <button onClick={() => setSort('relevance')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium ${sort === 'relevance' ? 'bg-[#0A2647] text-white' : 'bg-white text-gray-600 border border-gray-200'}`}>
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium ${sort === 'relevance' ? 'bg-[var(--brand-navy)] text-white' : 'bg-white text-gray-600 border border-gray-200'}`}>
                 相關性
               </button>
               <button onClick={() => setSort('price')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium ${sort === 'price' ? 'bg-[#0A2647] text-white' : 'bg-white text-gray-600 border border-gray-200'}`}>
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium ${sort === 'price' ? 'bg-[var(--brand-navy)] text-white' : 'bg-white text-gray-600 border border-gray-200'}`}>
                 價格
               </button>
             </div>
@@ -140,7 +140,7 @@ function SearchPageInner() {
               <div className="flex flex-wrap justify-center gap-2">
                 {POPULAR.map((t) => (
                   <button key={t} onClick={() => router.push(`/search?q=${encodeURIComponent(t)}`)}
-                    className="px-3 py-1 rounded-full text-xs text-[#0A2647] bg-white border border-gray-200 hover:border-[#C9A84C] transition-colors">
+                    className="px-3 py-1 rounded-full text-xs text-[var(--brand-navy)] bg-white border border-gray-200 hover:border-[var(--brand-gold)] transition-colors">
                     {t}
                   </button>
                 ))}
@@ -164,12 +164,12 @@ function SearchPageInner() {
                       {r.categories.slice(0, 3).map((c) => (
                         <span key={c} className="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded">{c}</span>
                       ))}
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${r.source === 'GBALS' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#0A2647]/5 text-[#0A2647]'}`}>
+                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${r.source === 'GBALS' ? 'bg-emerald-50 text-emerald-700' : 'bg-[var(--brand-navy)]/5 text-[var(--brand-navy)]'}`}>
                         {r.source}
                       </span>
                     </div>
                   </div>
-                  {r.price > 0 && <div className="text-sm font-bold text-[#0A2647] shrink-0">HK${r.price}</div>}
+                  {r.price > 0 && <div className="text-sm font-bold text-[var(--brand-navy)] shrink-0">HK${r.price}</div>}
                 </div>
               ))}
             </div>

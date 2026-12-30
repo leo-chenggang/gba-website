@@ -17,7 +17,7 @@ export default function TeamTabs({ current }: { current: string }) {
             href={t.href}
             className={`px-4 py-2 text-sm rounded-lg font-semibold transition-colors ${
               t.key === current
-                ? 'bg-[#0A2647] text-white'
+                ? 'bg-[var(--brand-navy)] text-white'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >

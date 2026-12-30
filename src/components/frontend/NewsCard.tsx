@@ -23,7 +23,7 @@ export default function NewsCard({ title, summary, coverImageUrl, category, publ
   return (
     <Link
       href={`/health-info/news/${slug}`}
-      className={`group bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-lg hover:border-[#C9A84C]/30 transition-all ${
+      className={`group bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-lg hover:border-[var(--brand-gold)]/30 transition-all ${
         cardLayoutType === 'big' ? 'md:col-span-2' : ''
       }`}
     >
@@ -52,7 +52,7 @@ export default function NewsCard({ title, summary, coverImageUrl, category, publ
             </span>
           )}
         </div>
-        <h3 className="font-semibold text-gray-800 mb-2 group-hover:text-[#0A2647] transition-colors line-clamp-2">
+        <h3 className="font-semibold text-gray-800 mb-2 group-hover:text-[var(--brand-navy)] transition-colors line-clamp-2">
           {title}
         </h3>
         {summary && (

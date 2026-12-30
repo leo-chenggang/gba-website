@@ -11,18 +11,18 @@ export default async function HeroBanner() {
 
   if (banners.length === 0) {
     return (
-      <section className="relative bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white">
+      <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="max-w-3xl">
             <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-tight mb-6">
               连接大湾区<br />
-              <span className="text-[#C9A84C]">优质医疗资源</span>
+              <span className="text-[var(--brand-gold)]">优质医疗资源</span>
             </h1>
             <p className="text-lg sm:text-xl text-gray-200 mb-8 leading-relaxed">
               为大湾区居民提供香港医生线上问诊、香港原厂药品合规直送，不出境即享香港优质医疗
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/services" className="px-6 py-3 bg-[#C9A84C] text-[#0A2647] font-semibold rounded-lg hover:bg-[#d4b55a]">了解服务</Link>
+              <Link href="/services" className="px-6 py-3 bg-[var(--brand-gold)] text-[var(--brand-navy)] font-semibold rounded-lg hover:bg-[#d4b55a]">了解服务</Link>
               <Link href="/contact" className="px-6 py-3 border border-white/30 text-white font-semibold rounded-lg hover:bg-white/10">联系我们</Link>
             </div>
           </div>
@@ -37,7 +37,7 @@ export default async function HeroBanner() {
     const [hero, ...rest] = banners
     return (
       <>
-        <section className="relative bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white overflow-hidden">
+        <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white overflow-hidden">
           {hero.imageUrl && (
             <div className="absolute inset-0 opacity-25">
               <img loading="lazy" decoding="async" src={hero.imageUrl} alt="" className="w-full h-full object-cover" />
@@ -53,12 +53,12 @@ export default async function HeroBanner() {
               )}
               <div className="flex flex-wrap gap-4">
                 {hero.linkUrl ? (
-                  <a href={hero.linkUrl} target="_blank" rel="noopener noreferrer" className="px-6 py-3 bg-[#C9A84C] text-[#0A2647] font-semibold rounded-lg hover:bg-[#d4b55a]">
+                  <a href={hero.linkUrl} target="_blank" rel="noopener noreferrer" className="px-6 py-3 bg-[var(--brand-gold)] text-[var(--brand-navy)] font-semibold rounded-lg hover:bg-[#d4b55a]">
                     了解更多
                   </a>
                 ) : (
                   <>
-                    <Link href="/services" className="px-6 py-3 bg-[#C9A84C] text-[#0A2647] font-semibold rounded-lg hover:bg-[#d4b55a]">了解服务</Link>
+                    <Link href="/services" className="px-6 py-3 bg-[var(--brand-gold)] text-[var(--brand-navy)] font-semibold rounded-lg hover:bg-[#d4b55a]">了解服务</Link>
                     <Link href="/contact" className="px-6 py-3 border border-white/30 text-white font-semibold rounded-lg hover:bg-white/10">联系我们</Link>
                   </>
                 )}
@@ -81,7 +81,7 @@ export default async function HeroBanner() {
   // 单张 → 全屏 hero（選第一張有圖的 Banner，都沒圖則選第一張）
   const b = banners.find((b) => b.imageUrl) || banners[0]
   return (
-    <section className="relative bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white overflow-hidden">
+    <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white overflow-hidden">
       {/* 背景图片 */}
       {b.imageUrl && (
         <div className="absolute inset-0 opacity-30">
@@ -98,12 +98,12 @@ export default async function HeroBanner() {
           )}
           <div className="flex flex-wrap gap-4">
             {b.linkUrl ? (
-              <Link href={b.linkUrl} className="px-6 py-3 bg-[#C9A84C] text-[#0A2647] font-semibold rounded-lg hover:bg-[#d4b55a]">
+              <Link href={b.linkUrl} className="px-6 py-3 bg-[var(--brand-gold)] text-[var(--brand-navy)] font-semibold rounded-lg hover:bg-[#d4b55a]">
                 了解更多
               </Link>
             ) : (
               <>
-                <Link href="/services" className="px-6 py-3 bg-[#C9A84C] text-[#0A2647] font-semibold rounded-lg hover:bg-[#d4b55a]">了解服务</Link>
+                <Link href="/services" className="px-6 py-3 bg-[var(--brand-gold)] text-[var(--brand-navy)] font-semibold rounded-lg hover:bg-[#d4b55a]">了解服务</Link>
                 <Link href="/contact" className="px-6 py-3 border border-white/30 text-white font-semibold rounded-lg hover:bg-white/10">联系我们</Link>
               </>
             )}

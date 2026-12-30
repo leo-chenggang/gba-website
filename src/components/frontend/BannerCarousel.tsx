@@ -95,7 +95,7 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
           if (e.key === 'ArrowLeft') { e.preventDefault(); scrollByStep(-1) }
           if (e.key === 'ArrowRight') { e.preventDefault(); scrollByStep(1) }
         }}
-        className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide px-4 sm:px-6 lg:px-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A84C] rounded-lg"
+        className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide px-4 sm:px-6 lg:px-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-gold)] rounded-lg"
       >
         {banners.map((b) => (
           <BannerCard key={b.id} banner={b} />
@@ -108,14 +108,14 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
           <button
             onClick={() => scrollByStep(-1)}
             aria-label="上一个"
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/90 shadow-md flex items-center justify-center text-[#0A2647] hover:bg-white transition-colors"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/90 shadow-md flex items-center justify-center text-[var(--brand-navy)] hover:bg-white transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={() => scrollByStep(1)}
             aria-label="下一个"
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/90 shadow-md flex items-center justify-center text-[#0A2647] hover:bg-white transition-colors"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/90 shadow-md flex items-center justify-center text-[var(--brand-navy)] hover:bg-white transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -130,7 +130,7 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
               key={i}
               onClick={() => scrollToIndex(i)}
               aria-label={`第 ${i + 1} 张`}
-              className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#0A2647]' : 'w-2 bg-gray-300 hover:bg-gray-400'}`}
+              className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[var(--brand-navy)]' : 'w-2 bg-gray-300 hover:bg-gray-400'}`}
             />
           ))}
         </div>
@@ -154,12 +154,12 @@ function BannerCard({ banner }: { banner: Banner }) {
             className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#0A2647] to-[#0d3060]" />
+          <div className="w-full h-full bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060]" />
         )}
       </div>
       {/* 文字区：图片下方分开显示（不遮挡图片） */}
       <div className="p-5 flex-1">
-        <h3 className="text-[#0A2647] font-bold text-lg leading-snug">{banner.title}</h3>
+        <h3 className="text-[var(--brand-navy)] font-bold text-lg leading-snug">{banner.title}</h3>
         {banner.subtitle && (
           <p className="text-gray-500 text-sm mt-1.5 leading-relaxed">{banner.subtitle}</p>
         )}

@@ -19,7 +19,7 @@ export default async function IndustryPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold mb-3">行业动态</h1>
           <p className="text-gray-300">跨境医疗 · 药械监管 · 临床进展</p>

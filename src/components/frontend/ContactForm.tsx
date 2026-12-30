@@ -51,7 +51,7 @@ export default function ContactForm({ email }: { email: string }) {
 
   return (
     <div className="bg-white rounded-xl border border-gray-100 p-8">
-      <h2 className="text-xl font-bold text-[#0A2647] mb-6">发送消息</h2>
+      <h2 className="text-xl font-bold text-[var(--brand-navy)] mb-6">发送消息</h2>
 
       {sent ? (
         <div className="text-center py-8">
@@ -73,7 +73,7 @@ export default function ContactForm({ email }: { email: string }) {
               id="name"
               type="text"
               placeholder="请输入您的姓名"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-navy)]"
             />
           </div>
           <div>
@@ -82,7 +82,7 @@ export default function ContactForm({ email }: { email: string }) {
               id="fromEmail"
               type="email"
               placeholder="请输入您的邮箱地址"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-navy)]"
             />
           </div>
           <div>
@@ -91,7 +91,7 @@ export default function ContactForm({ email }: { email: string }) {
               id="message"
               rows={4}
               placeholder="请输入您想咨询的内容..."
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-navy)] resize-y"
             />
           </div>
           <div>
@@ -100,7 +100,7 @@ export default function ContactForm({ email }: { email: string }) {
               id="referralOrg"
               type="text"
               placeholder="必填，请填写为您转介的机构代码"
-              className={`w-full px-3 py-2 border rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0A2647] ${referralError ? 'border-red-500 ring-2 ring-red-500/20' : 'border-gray-200'}`}
+              className={`w-full px-3 py-2 border rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[var(--brand-navy)] ${referralError ? 'border-red-500 ring-2 ring-red-500/20' : 'border-gray-200'}`}
             />
             {referralError && <p className="text-xs text-red-600 mt-1.5">{referralError}</p>}
           </div>
@@ -110,7 +110,7 @@ export default function ContactForm({ email }: { email: string }) {
               id="referralName"
               type="text"
               placeholder="选填"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-navy)]"
             />
           </div>
 
@@ -119,7 +119,7 @@ export default function ContactForm({ email }: { email: string }) {
           <button
             type="submit"
             disabled={sending || !email}
-            className="w-full px-6 py-3 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-50"
+            className="w-full px-6 py-3 bg-[var(--brand-navy)] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-50"
           >
             {!email ? '请先设置联系邮箱' : sending ? '发送中...' : '发送消息'}
           </button>

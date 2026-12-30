@@ -36,14 +36,14 @@ export default function PartnerLoginPage() {
 
   const tabCls = (active: boolean) =>
     `flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all ${
-      active ? 'bg-[#0A2647] text-white' : 'text-gray-500 hover:bg-gray-100'
+      active ? 'bg-[var(--brand-navy)] text-white' : 'text-gray-500 hover:bg-gray-100'
     }`
 
   return (
-    <div className="min-h-screen bg-[#0A2647] flex items-center justify-center px-4 py-10">
+    <div className="min-h-screen bg-[var(--brand-navy)] flex items-center justify-center px-4 py-10">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-8">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-[#C9A84C] rounded-2xl flex items-center justify-center text-[#0A2647] font-bold text-2xl mx-auto mb-4">
+          <div className="w-14 h-14 bg-[var(--brand-gold)] rounded-2xl flex items-center justify-center text-[var(--brand-navy)] font-bold text-2xl mx-auto mb-4">
             G
           </div>
           <h1 className="text-xl font-bold text-gray-800">合作方合规模块</h1>
@@ -67,13 +67,13 @@ export default function PartnerLoginPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
                 <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required
                   placeholder="请输入登录邮箱"
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] focus:border-transparent" />
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-navy)] focus:border-transparent" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">密码</label>
                 <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required
                   placeholder="请输入密码"
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] focus:border-transparent" />
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-navy)] focus:border-transparent" />
               </div>
             </>
           ) : (
@@ -81,14 +81,14 @@ export default function PartnerLoginPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1">授权码</label>
               <input value={accessCode} onChange={(e) => setAccessCode(e.target.value)} required
                 placeholder="请输入管理员发放的授权码"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] focus:border-transparent" />
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand-navy)] focus:border-transparent" />
             </div>
           )}
 
           {error && <p className="text-sm text-red-500 text-center">{error}</p>}
 
           <button type="submit" disabled={loading}
-            className="w-full py-2.5 bg-[#0A2647] text-white rounded-lg text-sm font-semibold hover:bg-[#0d3060] transition-colors disabled:opacity-60">
+            className="w-full py-2.5 bg-[var(--brand-navy)] text-white rounded-lg text-sm font-semibold hover:bg-[#0d3060] transition-colors disabled:opacity-60">
             {loading ? '登录中...' : '登 录'}
           </button>
         </form>

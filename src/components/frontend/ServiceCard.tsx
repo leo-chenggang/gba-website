@@ -13,19 +13,19 @@ export default function ServiceCard({ title, titleEn, description, imageUrl, hre
   return (
     <Link
       href={href}
-      className="group h-full bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-xl hover:border-[#C9A84C]/40 hover:-translate-y-1 transition-all duration-300 flex flex-col"
+      className="group h-full bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-xl hover:border-[var(--brand-gold)]/40 hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
       {imageUrl && (
-        <div className="w-14 h-14 mb-5 rounded-xl bg-[#0A2647] flex items-center justify-center overflow-hidden group-hover:bg-[#C9A84C] transition-colors duration-300">
+        <div className="w-14 h-14 mb-5 rounded-xl bg-[var(--brand-navy)] flex items-center justify-center overflow-hidden group-hover:bg-[var(--brand-gold)] transition-colors duration-300">
           <img loading="lazy" decoding="async" src={imageUrl} alt={title} className="w-8 h-8 object-contain" />
         </div>
       )}
-      <h3 className="text-lg font-bold text-[#0A2647] mb-1 group-hover:text-[#0d3060] transition-colors">
+      <h3 className="text-lg font-bold text-[var(--brand-navy)] mb-1 group-hover:text-[#0d3060] transition-colors">
         {title}
       </h3>
       {titleEn && <p className="text-xs text-gray-400 mb-2 tracking-wide uppercase">{titleEn}</p>}
       {description && <p className="text-sm text-gray-500 leading-relaxed line-clamp-2 flex-1">{description}</p>}
-      <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#C9A84C]">
+      <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--brand-gold)]">
         了解详情 <span className="group-hover:translate-x-1 transition-transform">→</span>
       </span>
     </Link>

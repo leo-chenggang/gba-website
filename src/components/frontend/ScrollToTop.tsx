@@ -22,7 +22,7 @@ export default function ScrollToTop() {
       className={`
         fixed bottom-24 right-6 z-50
         w-10 h-10 rounded-full
-        bg-[#0A2647] text-white
+        bg-[var(--brand-navy)] text-white
         shadow-lg hover:bg-[#0d3060]
         flex items-center justify-center
         transition-all duration-300

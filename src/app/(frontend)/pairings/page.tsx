@@ -57,7 +57,7 @@ export default async function PairingsPage() {
             <a
               key={t.topic}
               href={`#${t.topic}`}
-              className="px-3 py-1.5 rounded-full text-xs font-medium text-[#0A2647] bg-white border border-gray-200 hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors"
+              className="px-3 py-1.5 rounded-full text-xs font-medium text-[var(--brand-navy)] bg-white border border-gray-200 hover:border-[var(--brand-gold)] hover:text-[var(--brand-gold)] transition-colors"
             >
               {t.topic}
             </a>
@@ -69,8 +69,8 @@ export default async function PairingsPage() {
       {topics.map((group) => (
         <section key={group.topic} id={group.topic} className="py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-[#0A2647] mb-6 flex items-center gap-2">
-              <span className="w-1 h-6 bg-[#C9A84C] rounded-full"></span>
+            <h2 className="text-2xl font-bold text-[var(--brand-navy)] mb-6 flex items-center gap-2">
+              <span className="w-1 h-6 bg-[var(--brand-gold)] rounded-full"></span>
               {group.topic}
             </h2>
 
@@ -83,14 +83,14 @@ export default async function PairingsPage() {
                   {/* 处方药 */}
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-semibold text-[#0A2647] bg-[#0A2647]/5 px-2 py-0.5 rounded">
+                      <span className="text-xs font-semibold text-[var(--brand-navy)] bg-[var(--brand-navy)]/5 px-2 py-0.5 rounded">
                         处方药
                       </span>
                       {p.level && (
                         <span className="text-[10px] text-gray-400">{p.level}</span>
                       )}
                     </div>
-                    <p className="font-semibold text-[#0A2647]">{p.drugBrand}</p>
+                    <p className="font-semibold text-[var(--brand-navy)]">{p.drugBrand}</p>
                     {p.genericName && (
                       <p className="text-xs text-gray-500 mt-0.5">内地通用名：{p.genericName}</p>
                     )}
@@ -105,7 +105,7 @@ export default async function PairingsPage() {
                         <span className="text-[11px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded">{p.activeIngredient}</span>
                       )}
                       {p.regNo && (
-                        <span className="text-[11px] bg-[#0A2647]/5 text-[#0A2647] px-1.5 py-0.5 rounded">注册号 {p.regNo}</span>
+                        <span className="text-[11px] bg-[var(--brand-navy)]/5 text-[var(--brand-navy)] px-1.5 py-0.5 rounded">注册号 {p.regNo}</span>
                       )}
                     </div>
                   </div>
@@ -113,17 +113,17 @@ export default async function PairingsPage() {
                   {/* 保健品配对 */}
                   {(p.supplementSpeed || p.supplementIsdg) && (
                     <div className="pt-3 border-t border-gray-50">
-                      <span className="text-xs font-semibold text-[#C9A84C]">配搭保健品</span>
+                      <span className="text-xs font-semibold text-[var(--brand-gold)]">配搭保健品</span>
                       <div className="mt-2 space-y-1.5">
                         {p.supplementSpeed && (
                           <p className="text-sm text-gray-700 flex items-start gap-2">
-                            <span className="text-[#C9A84C] mt-0.5">◆</span>
+                            <span className="text-[var(--brand-gold)] mt-0.5">◆</span>
                             <span>{p.supplementSpeed}</span>
                           </p>
                         )}
                         {p.supplementIsdg && (
                           <p className="text-sm text-gray-700 flex items-start gap-2">
-                            <span className="text-[#C9A84C] mt-0.5">◆</span>
+                            <span className="text-[var(--brand-gold)] mt-0.5">◆</span>
                             <span>{p.supplementIsdg}</span>
                           </p>
                         )}

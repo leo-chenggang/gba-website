@@ -26,7 +26,7 @@ function highlight(text: string, query: string) {
   const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
   return parts.map((part, i) =>
     part.toLowerCase() === query.trim().toLowerCase()
-      ? <mark key={i} className="bg-[#C9A84C]/30 text-[#0A2647] font-semibold rounded px-0.5">{part}</mark>
+      ? <mark key={i} className="bg-[var(--brand-gold)]/30 text-[var(--brand-navy)] font-semibold rounded px-0.5">{part}</mark>
       : part
   )
 }
@@ -95,10 +95,10 @@ export default function ProductSearch() {
   }
 
   return (
-    <section className="py-12 bg-gradient-to-b from-[#0A2647]/5 to-white">
+    <section className="py-12 bg-gradient-to-b from-[var(--brand-navy)]/5 to-white">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-6">
-          <h3 className="text-2xl font-bold text-[#0A2647] mb-1">產品搜尋</h3>
+          <h3 className="text-2xl font-bold text-[var(--brand-navy)] mb-1">產品搜尋</h3>
           <p className="text-sm text-gray-500">輸入藥品名稱、成份或症狀，快速找到所需產品</p>
         </div>
 
@@ -133,7 +133,7 @@ export default function ProductSearch() {
                 <button
                   key={term}
                   onClick={() => { setQuery(term); inputRef.current?.focus() }}
-                  className="px-3 py-1 rounded-full text-xs text-[#0A2647] bg-white border border-gray-200 hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors"
+                  className="px-3 py-1 rounded-full text-xs text-[var(--brand-navy)] bg-white border border-gray-200 hover:border-[var(--brand-gold)] hover:text-[var(--brand-gold)] transition-colors"
                 >
                   {term}
                 </button>
@@ -155,7 +155,7 @@ export default function ProductSearch() {
                           <button
                             key={term}
                             onClick={() => { setQuery(term); inputRef.current?.focus() }}
-                            className="px-3 py-1 rounded-full text-xs text-[#0A2647] bg-white border border-gray-200 hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors"
+                            className="px-3 py-1 rounded-full text-xs text-[var(--brand-navy)] bg-white border border-gray-200 hover:border-[var(--brand-gold)] hover:text-[var(--brand-gold)] transition-colors"
                           >
                             {term}
                           </button>
@@ -200,14 +200,14 @@ export default function ProductSearch() {
                               </span>
                             ))}
                             <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
-                              r.source === 'GBALS' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#0A2647]/5 text-[#0A2647]'
+                              r.source === 'GBALS' ? 'bg-emerald-50 text-emerald-700' : 'bg-[var(--brand-navy)]/5 text-[var(--brand-navy)]'
                             }`}>
                               {r.source}
                             </span>
                           </div>
                         </div>
                         {r.price > 0 && (
-                          <div className="text-sm font-bold text-[#0A2647] shrink-0">HK${r.price}</div>
+                          <div className="text-sm font-bold text-[var(--brand-navy)] shrink-0">HK${r.price}</div>
                         )}
                       </div>
                     </div>

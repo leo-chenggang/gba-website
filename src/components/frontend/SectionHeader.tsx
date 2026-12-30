@@ -12,11 +12,11 @@ export default function SectionHeader({ eyebrow, title, subtitle, align = 'cente
   return (
     <div className={`flex flex-col ${alignClass} mb-12`}>
       {eyebrow && (
-        <p className="text-xs font-bold tracking-[3px] uppercase text-[#C9A84C] mb-3">{eyebrow}</p>
+        <p className="text-xs font-bold tracking-[3px] uppercase text-[var(--brand-gold)] mb-3">{eyebrow}</p>
       )}
-      <h2 className="text-3xl sm:text-4xl font-bold text-[#0A2647] leading-tight mb-3">{title}</h2>
+      <h2 className="text-3xl sm:text-4xl font-bold text-[var(--brand-navy)] leading-tight mb-3">{title}</h2>
       {subtitle && <p className="text-gray-500 max-w-2xl">{subtitle}</p>}
-      <div className="w-16 h-1 bg-[#C9A84C] rounded-full mt-4" />
+      <div className="w-16 h-1 bg-[var(--brand-gold)] rounded-full mt-4" />
     </div>
   )
 }

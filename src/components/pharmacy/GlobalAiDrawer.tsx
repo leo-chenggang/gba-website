@@ -190,7 +190,7 @@ export default function GlobalAiDrawer() {
       {/* 抽屉面板：桌面右侧滑出 / 移动端全屏 */}
       <div className="absolute right-0 top-0 h-full w-full sm:max-w-[460px] bg-white shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-[#0A2647] text-white">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-[var(--brand-navy)] text-white">
           <div className="flex items-center gap-2.5">
             {state.mode === 'doctor' ? <Stethoscope className="w-5 h-5" /> : <Sparkles className="w-5 h-5" />}
             <div>
@@ -207,14 +207,14 @@ export default function GlobalAiDrawer() {
         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
           {messages.length === 0 && (
             <div className="text-center pt-10">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-[#0A2647]/5 flex items-center justify-center mb-3">
-                <ShieldAlert className="w-7 h-7 text-[#C9A84C]" />
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-[var(--brand-navy)]/5 flex items-center justify-center mb-3">
+                <ShieldAlert className="w-7 h-7 text-[var(--brand-gold)]" />
               </div>
               <p className="text-gray-700 font-semibold">专属药学协作服务</p>
               <p className="text-sm text-gray-500 mt-1">香港注册药剂师支持 · 危急症状即时熔断</p>
               <div className="mt-5 space-y-2">
                 {QUICK_PROMPTS.map((p) => (
-                  <button key={p} onClick={() => send(p)} className="block w-full text-left px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-600 hover:border-[#0A2647]/30 hover:bg-gray-50 transition-colors">
+                  <button key={p} onClick={() => send(p)} className="block w-full text-left px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-600 hover:border-[var(--brand-navy)]/30 hover:bg-gray-50 transition-colors">
                     {p}
                   </button>
                 ))}
@@ -225,7 +225,7 @@ export default function GlobalAiDrawer() {
           {messages.map((msg, i) => (
             <div key={i} className={msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
               <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
-                msg.role === 'user' ? 'bg-[#0A2647] text-white rounded-br-sm' : 'bg-gray-50 text-gray-800 rounded-bl-sm'
+                msg.role === 'user' ? 'bg-[var(--brand-navy)] text-white rounded-br-sm' : 'bg-gray-50 text-gray-800 rounded-bl-sm'
               }`}>
                 {/* 危急熔断红卡 */}
                 {msg.circuitBreak && (
@@ -279,12 +279,12 @@ export default function GlobalAiDrawer() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && send(input)}
               placeholder="输入用药问题，如「冠脂妥怎么吃」…"
-              className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0A2647]/40 focus:ring-2 focus:ring-[#0A2647]/10"
+              className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[var(--brand-navy)]/40 focus:ring-2 focus:ring-[var(--brand-navy)]/10"
             />
             <button
               onClick={() => send(input)}
               disabled={streaming || !input.trim()}
-              className="p-2.5 rounded-xl bg-[#0A2647] text-white disabled:opacity-40 hover:bg-[#123a66] transition-colors"
+              className="p-2.5 rounded-xl bg-[var(--brand-navy)] text-white disabled:opacity-40 hover:bg-[#123a66] transition-colors"
               aria-label="发送"
             >
               <Send className="w-4 h-4" />

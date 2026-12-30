@@ -9,7 +9,7 @@ const categories = [
 export default function CategoriesPage() {
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#0A2647] to-[#0d3060] text-white py-16">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold mb-3">药品分类</h1>
           <p className="text-gray-300">按类别浏览药品</p>
@@ -22,10 +22,10 @@ export default function CategoriesPage() {
               const Icon = c.icon
               return (
                 <Link key={c.key} href={c.href}
-                  className="bg-white rounded-xl border border-gray-100 p-8 hover:shadow-lg hover:border-[#C9A84C]/30 transition-all text-center"
+                  className="bg-white rounded-xl border border-gray-100 p-8 hover:shadow-lg hover:border-[var(--brand-gold)]/30 transition-all text-center"
                 >
-                  <Icon className="w-12 h-12 text-[#0A2647] mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-[#0A2647] mb-2">{c.label}</h3>
+                  <Icon className="w-12 h-12 text-[var(--brand-navy)] mx-auto mb-4" />
+                  <h3 className="text-xl font-bold text-[var(--brand-navy)] mb-2">{c.label}</h3>
                   <p className="text-sm text-gray-500">{c.desc}</p>
                 </Link>
               )

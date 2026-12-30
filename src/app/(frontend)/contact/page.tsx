@@ -19,7 +19,7 @@ export default async function ContactPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* 联系方式 */}
             <div className="bg-white rounded-xl border border-gray-100 p-8">
-              <h2 className="text-xl font-bold text-[#0A2647] mb-6">联系方式</h2>
+              <h2 className="text-xl font-bold text-[var(--brand-navy)] mb-6">联系方式</h2>
               <ul className="space-y-4 text-sm text-gray-600">
                 {settings?.email && (
                   <li className="flex gap-3">
