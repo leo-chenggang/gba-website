@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import { validateBundle, type BundleCheckResult } from '@/lib/guardrail/ddi-checker'
 
 // ════════════════════════════════════════════════════════════════
 // LC-ONE V4.0 知识切片热同步钩子（src/lib/rag/sync.ts）
@@ -170,4 +171,28 @@ export async function rebuildAllKnowledgeChunks(): Promise<number> {
   for (const df of families) count += await syncDrugFamilyKnowledgeChunks(df.id)
   for (const sku of skus) count += await syncSkuKnowledgeChunks(sku.id)
   return count
+}
+
+
+// 保存权益包前的 DDI 冲突校验（主药 + 配套成分 → block_bundle/alert_pharmacist）
+export async function validateSkuBundle(
+  drugFamilyId: number,
+  supplement?: string | null,
+  otc?: string | null,
+  bundledItemsJson?: string | null
+): Promise<BundleCheckResult> {
+  const df = await prisma.drugFamily.findUnique({ where: { id: drugFamilyId } })
+  const drugNames = [df?.genericName, df?.hkBrandName, df?.genericNameEn].filter((v): v is string => !!v)
+  const ingredientNames: string[] = []
+  if (supplement) ingredientNames.push(supplement)
+  if (otc) ingredientNames.push(otc)
+  if (bundledItemsJson) {
+    try {
+      const arr = JSON.parse(bundledItemsJson)
+      if (Array.isArray(arr)) ingredientNames.push(...arr.map(String))
+    } catch {
+      /* 非法 JSON 忽略 */
+    }
+  }
+  return validateBundle(drugNames, ingredientNames)
 }

@@ -1,10 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { syncSkuKnowledgeChunks, validateSkuBundle } from '@/lib/rag/sync'
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params
     const b = await req.json()
+    // 保存前 DDI 冲突校验（命中 block_bundle 且无 overrideReason → 409 拦截）
+    const bundle = await validateSkuBundle(Number(b.drugFamilyId), b.supplement, b.otc, b.bundledItemsJson)
+    if (bundle.requireOverride && !b.overrideReason) {
+      return NextResponse.json({ error: '检测到高危临床冲突，禁止上架', conflictRules: bundle.conflictRules.map((r) => ({ ruleCode: r.ruleCode, riskLevel: r.riskLevel, mechanism: r.clinicalMechanism, suggestedAction: r.suggestedAction })), requireOverride: true }, { status: 409 })
+    }
+
     const row = await prisma.rightsSku.update({
       where: { id: Number(id) },
       data: {
@@ -15,8 +22,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         imageDisplayMode: b.imageDisplayMode || 'AUTO_COLLAGE', customCoverUrl: b.customCoverUrl,
         customBannerUrl: b.customBannerUrl, appendItemGallery: b.appendItemGallery ?? true,
         collageItemOrder: b.collageItemOrder,
+        bundledItemsJson: b.bundledItemsJson, altReplaceSkuId: b.altReplaceSkuId, ddiWarningLevel: b.ddiWarningLevel,
       },
     })
+    await syncSkuKnowledgeChunks(row.id) // 热同步权益包切片（isActive=false 即下架隐身）
     return NextResponse.json(row)
   } catch (err) {
     console.error('[PUT /api/rights-skus]', err)
@@ -28,6 +37,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   try {
     const { id } = await params
     await prisma.rightsSku.delete({ where: { id: Number(id) } })
+    await syncSkuKnowledgeChunks(Number(id)) // 下架切片（findUnique 返回 null → isActive=false）
     return NextResponse.json({ ok: true })
   } catch (err) {
     console.error('[DELETE /api/rights-skus]', err)

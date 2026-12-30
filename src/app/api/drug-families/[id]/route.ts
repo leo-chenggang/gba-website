@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { syncDrugFamilyKnowledgeChunks } from '@/lib/rag/sync'
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -30,6 +31,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         sortOrder: b.sortOrder, isActive: b.isActive,
       },
     })
+    await syncDrugFamilyKnowledgeChunks(Number(id)) // 热同步知识切片
     return NextResponse.json(row)
   } catch (err) {
     console.error('[PUT /api/drug-families]', err)
@@ -41,6 +43,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   try {
     const { id } = await params
     await prisma.drugFamily.delete({ where: { id: Number(id) } })
+    await syncDrugFamilyKnowledgeChunks(Number(id)) // 下架切片（findUnique 返回 null → isActive=false）
     return NextResponse.json({ ok: true })
   } catch (err) {
     console.error('[DELETE /api/drug-families]', err)

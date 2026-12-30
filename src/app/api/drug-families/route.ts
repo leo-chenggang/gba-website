@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { syncDrugFamilyKnowledgeChunks } from '@/lib/rag/sync'
 
 export async function GET() {
   const list = await prisma.drugFamily.findMany({
@@ -32,6 +33,7 @@ export async function POST(req: NextRequest) {
         sortOrder: b.sortOrder ?? 0,
       },
     })
+    await syncDrugFamilyKnowledgeChunks(row.id) // 热同步知识切片
     return NextResponse.json(row, { status: 201 })
   } catch (err) {
     console.error('[POST /api/drug-families]', err)
