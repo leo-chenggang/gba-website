@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Sparkles } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
+import { useAiChat } from '@/context/AiChatContext'
 
 interface NavChildLink {
   href: string
@@ -23,6 +24,7 @@ interface Props {
 export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
   const [open, setOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<string | null>(null)
+  const { openDrawer } = useAiChat()
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
@@ -72,6 +74,13 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
 
           <div className="hidden lg:flex items-center gap-3 ml-2">
             <LanguageSwitcher />
+            <button
+              onClick={() => openDrawer({ mode: 'patient' })}
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#0A2647] bg-[#C9A84C]/10 hover:bg-[#C9A84C]/20 rounded-lg transition-colors"
+            >
+              <Sparkles className="w-4 h-4" />
+              药学协作中心
+            </button>
             <Link
               href="/contact"
               className="px-3 py-2 text-sm font-semibold text-[#0A2647] border border-[#0A2647] rounded-lg hover:bg-[#0A2647] hover:text-white transition-colors"
