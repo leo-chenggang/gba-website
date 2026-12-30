@@ -239,7 +239,18 @@ export default function DrugFamiliesPage() {
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700">{f.diseaseCategory}</span>
                     <span className="text-xs text-gray-400">{f.genericName}{f.mainlandBrand ? ` · ${f.mainlandBrand}` : ''}</span>
                   </div>
-                  <p className="text-xs text-gray-400 mt-0.5">{f.regNos || '未填注册号'} · {f.legalClass}</p>
+                  <p className="text-xs text-gray-400 mt-0.5 flex items-center gap-2 flex-wrap">
+                    {f.regNos || '未填注册号'} · {f.legalClass}
+                    {f.reviewStatus === 'PENDING_REVIEW' && (
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">注册号待药剂师实盒复核</span>
+                    )}
+                    {f.reviewStatus === 'VERIFIED' && (
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">已核验</span>
+                    )}
+                    {f.reviewStatus === 'FROZEN' && (
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-gray-100 text-gray-600 border border-gray-200">已冻结</span>
+                    )}
+                  </p>
                 </div>
                 <div className="text-xs text-gray-400 w-16 text-center flex-shrink-0"><span className="block text-gray-600 font-medium text-lg">{f._count?.skus ?? 0}</span>SKU</div>
                 <div className="text-xs text-gray-400 w-10 text-center flex-shrink-0"><span className="block text-gray-500 font-medium">{f.sortOrder}</span>排序</div>

@@ -139,7 +139,10 @@ export default async function Footer() {
 
         {/* 底層：版權 + 法律鏈接 */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-          <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
+          <div className="flex flex-col gap-1">
+            <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
+            <span className="text-gray-600">本权益服务由广州南沙信兴互联网医院有限公司提供；药品由香港持牌药房凭香港注册医生处方与药剂师审核配发。</span>
+          </div>
           <div className="flex gap-6">
             <Link href="/compliance/privacy-policy" className="hover:text-gray-300 transition-colors">
               隐私政策

@@ -46,6 +46,8 @@ export default function RightsSkusPage() {
   const [editForm, setEditForm] = useState<Sku | null>(null)
   const [editSaving, setEditSaving] = useState(false)
   const [filterFamily, setFilterFamily] = useState<number>(0)
+  const [conflict, setConflict] = useState<{ conflictRules: { ruleCode: string; riskLevel: string; mechanism: string; suggestedAction?: string }[]; requireOverride: boolean; type: 'add' | 'edit' } | null>(null)
+  const [overrideReason, setOverrideReason] = useState('')
 
   const load = async () => {
     const [skus, fams] = await Promise.all([
@@ -63,7 +65,11 @@ export default function RightsSkusPage() {
     e.preventDefault(); setSaving(true)
     try {
       const res = await fetch('/api/rights-skus', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
-      if (!res.ok) { const d = await res.json().catch(() => ({})); alert(d.error || '添加失败') }
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}))
+        if (res.status === 409) setConflict({ conflictRules: d.conflictRules || [], requireOverride: d.requireOverride, type: 'add' })
+        else alert(d.error || '添加失败')
+      }
       else { setForm({ ...EMPTY }); load() }
     } catch { alert('网络错误') } finally { setSaving(false) }
   }
@@ -72,7 +78,11 @@ export default function RightsSkusPage() {
     if (!editForm) return; setEditSaving(true)
     try {
       const res = await fetch(`/api/rights-skus/${editForm.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(editForm) })
-      if (!res.ok) { const d = await res.json().catch(() => ({})); alert(d.error || '保存失败') }
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}))
+        if (res.status === 409) setConflict({ conflictRules: d.conflictRules || [], requireOverride: d.requireOverride, type: 'edit' })
+        else alert(d.error || '保存失败')
+      }
       else { setEditId(null); setEditForm(null); load() }
     } catch { alert('网络错误') } finally { setEditSaving(false) }
   }
@@ -84,6 +94,23 @@ export default function RightsSkusPage() {
       if (!res.ok) { const d = await res.json(); alert('删除失败：' + (d.error || res.status)) }
       else load()
     } catch { alert('删除失败') }
+  }
+
+  const forceSave = async () => {
+    if (!conflict) return
+    if (!overrideReason.trim()) return alert('请填写强制保存原因')
+    const url = conflict.type === 'add' ? '/api/rights-skus' : `/api/rights-skus/${editForm?.id}`
+    const body = conflict.type === 'add' ? { ...form, overrideReason } : { ...editForm, overrideReason }
+    const res = await fetch(url, { method: conflict.type === 'add' ? 'POST' : 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    if (res.ok) {
+      setConflict(null); setOverrideReason('')
+      if (conflict.type === 'add') setForm({ ...EMPTY })
+      else { setEditId(null); setEditForm(null) }
+      load()
+    } else {
+      const d = await res.json().catch(() => ({}))
+      alert(d.error || '强制保存失败')
+    }
   }
 
   const displayList = filterFamily ? list.filter((s) => s.drugFamilyId === filterFamily) : list
@@ -210,6 +237,37 @@ export default function RightsSkusPage() {
           </div>
         )}
       </div>
+
+      {/* 高危临床冲突拦截弹窗 */}
+      {conflict && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setConflict(null)} />
+          <div className="relative bg-white rounded-2xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-2xl">⚠️</span>
+              <h3 className="text-lg font-bold text-red-600">高危临床冲突拦截</h3>
+            </div>
+            <p className="text-sm text-gray-500 mb-4">检测到以下联用风险，默认禁止保存上架</p>
+            <div className="space-y-3">
+              {conflict.conflictRules.map((r, i) => (
+                <div key={i} className="border border-red-100 rounded-xl p-3 bg-red-50/50">
+                  <p className="font-mono text-xs font-bold text-red-600">{r.ruleCode} · {r.riskLevel}</p>
+                  {r.mechanism && <p className="text-sm text-gray-700 mt-1">{r.mechanism}</p>}
+                  {r.suggestedAction && <p className="text-xs text-amber-700 mt-1">替代建议：{r.suggestedAction}</p>}
+                </div>
+              ))}
+            </div>
+            {conflict.requireOverride && (
+              <div className="mt-4 space-y-2">
+                <p className="text-xs text-gray-500">仅高级管理员可强制保存（以待审草稿落库，不对外上架）</p>
+                <input value={overrideReason} onChange={(e) => setOverrideReason(e.target.value)} placeholder="填写强制保存原因" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-200" />
+                <button onClick={forceSave} className="w-full py-2.5 bg-red-600 text-white text-sm font-semibold rounded-lg hover:bg-red-700 transition-colors">强制以待审草稿保存</button>
+              </div>
+            )}
+            <button onClick={() => setConflict(null)} className="mt-3 w-full py-2.5 bg-gray-100 text-gray-600 text-sm font-semibold rounded-lg hover:bg-gray-200 transition-colors">取消</button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

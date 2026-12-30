@@ -64,7 +64,7 @@ export default function PharmacistTicketDetail({
   sku: Sku | null
   riskTags: RiskTag[]
   messages: { role?: string; content?: string }[]
-  candidates: (Sku & { drugFamilyId: number })[]
+  candidates: (Sku & { drugFamilyId: number; ddiWarning?: string[] | null })[]
   currentPharmacistId: string
 }) {
   const router = useRouter()
@@ -283,7 +283,14 @@ export default function PharmacistTicketDetail({
                     className="accent-[#059669]"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold text-gray-700 truncate">{c.code}</p>
+                    <p className="text-xs font-semibold text-gray-700 truncate flex items-center gap-1.5">
+                      {c.code}
+                      {c.ddiWarning && c.ddiWarning.length > 0 && (
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-50 text-red-600 border border-red-200" title="包内存在高危临床冲突，推送前请复核">
+                          ⚠ {c.ddiWarning.join('·')}
+                        </span>
+                      )}
+                    </p>
                     <p className="text-xs text-gray-400 tabular-nums">¥{c.price}</p>
                   </div>
                 </label>

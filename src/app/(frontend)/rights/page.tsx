@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import { cookies } from 'next/headers'
 import prisma from '@/lib/prisma'
+import { getOrgByCode, parseAllowedSkuIds } from '@/lib/org-theme'
 import SmartSearch from '@/components/frontend/SmartSearch'
 import LangSwitcher from '@/components/frontend/LangSwitcher'
 import { OriginatorBadge, HkRegBadge } from '@/components/frontend/DrugTrustBadges'
@@ -18,10 +20,18 @@ const diseaseMeta: Record<string, { en: string; icon: string; desc: string }> = 
 
 export default async function RightsPage({ searchParams }: { searchParams: Promise<{ disease?: string }> }) {
   const { disease } = await searchParams
+  const cookieStore = await cookies()
+  const org = await getOrgByCode(cookieStore.get('org_code')?.value)
+  const allowedSkuIds = parseAllowedSkuIds(org?.allowedSkuIds)
   const families = await prisma.drugFamily.findMany({
     where: { isActive: true },
     orderBy: { sortOrder: 'asc' },
-    include: { skus: { where: { isActive: true }, orderBy: { price: 'asc' } } },
+    include: {
+      skus: {
+        where: { isActive: true, ...(allowedSkuIds ? { id: { in: allowedSkuIds } } : {}) },
+        orderBy: { price: 'asc' },
+      },
+    },
   })
 
   const skuCount = families.reduce((n, f) => n + f.skus.length, 0)

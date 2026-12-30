@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { name, sortOrder, code } = body || {}
+    const { name, sortOrder, code, brandName, logoUrl, primaryColor, accentColor, allowedSkuIds } = body || {}
     if (!name || !String(name).trim()) return NextResponse.json({ error: '機構名為必填' }, { status: 400 })
     const codeS = code ? String(code).trim() : null
     // 機構代碼唯一性（選填，填了須唯一）
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
       const dup = await prisma.referralPartner.findUnique({ where: { code: codeS } })
       if (dup) return NextResponse.json({ error: '機構代碼已存在' }, { status: 400 })
     }
-    const row = await prisma.referralPartner.create({ data: { name: String(name).trim(), code: codeS, sortOrder: sortOrder ?? 0 } })
+    const row = await prisma.referralPartner.create({ data: { name: String(name).trim(), code: codeS, sortOrder: sortOrder ?? 0, brandName: brandName || null, logoUrl: logoUrl || null, primaryColor: /^#[0-9A-Fa-f]{6}$/.test(primaryColor || '') ? primaryColor : null, accentColor: /^#[0-9A-Fa-f]{6}$/.test(accentColor || '') ? accentColor : null, allowedSkuIds: allowedSkuIds || null } })
     return NextResponse.json(row, { status: 201 })
   } catch (err) {
     console.error('[POST /api/referral-partners] Error:', err)
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   try {
     const body = await req.json()
-    const { id, name, sortOrder, isActive, code } = body || {}
+    const { id, name, sortOrder, isActive, code, brandName, logoUrl, primaryColor, accentColor, allowedSkuIds } = body || {}
     if (!id) return NextResponse.json({ error: '缺少 id' }, { status: 400 })
     // 機構代碼唯一性（改 code 時校驗，排除自身）
     const codeS = code === undefined ? undefined : (code ? String(code).trim() : null)
@@ -51,6 +51,11 @@ export async function PUT(req: NextRequest) {
         ...(codeS !== undefined && { code: codeS }),
         ...(sortOrder !== undefined && { sortOrder: Number(sortOrder) }),
         ...(isActive !== undefined && { isActive }),
+        ...(brandName !== undefined && { brandName: brandName || null }),
+        ...(logoUrl !== undefined && { logoUrl: logoUrl || null }),
+        ...(primaryColor !== undefined && { primaryColor: /^#[0-9A-Fa-f]{6}$/.test(primaryColor || '') ? primaryColor : null }),
+        ...(accentColor !== undefined && { accentColor: /^#[0-9A-Fa-f]{6}$/.test(accentColor || '') ? accentColor : null }),
+        ...(allowedSkuIds !== undefined && { allowedSkuIds: allowedSkuIds || null }),
       },
     })
     return NextResponse.json(row)

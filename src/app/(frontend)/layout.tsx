@@ -7,6 +7,8 @@ import ScrollToTop from '@/components/frontend/ScrollToTop'
 import FloatingInquiryButton from '@/components/frontend/FloatingInquiryButton'
 import { AiChatProvider } from '@/context/AiChatContext'
 import GlobalAiDrawer from '@/components/pharmacy/GlobalAiDrawer'
+import OrgCodeGateModal from '@/components/pharmacy/OrgCodeGateModal'
+import SafetyQuizModal from '@/components/pharmacy/SafetyQuizModal'
 import { getOrgByCode, safeHex } from '@/lib/org-theme'
 
 export default async function FrontendLayout({
@@ -33,6 +35,8 @@ export default async function FrontendLayout({
         <ScrollToTop />
         <FloatingInquiryButton />
         <GlobalAiDrawer />
+        <OrgCodeGateModal />
+        <SafetyQuizModal />
       </AiChatProvider>
     </div>
   )

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { cookies } from 'next/headers'
 import prisma from '@/lib/prisma'
+import { getOrgByCode, parseAllowedSkuIds } from '@/lib/org-theme'
 import ClinicalInfoTabs from '@/components/frontend/ClinicalInfoTabs'
 import LangSwitcher from '@/components/frontend/LangSwitcher'
 import RightsHero from '@/components/frontend/RightsHero'
@@ -10,6 +12,7 @@ import {
   SpecWarningBar,
   BlackBoxBar,
 } from '@/components/frontend/DrugTrustBadges'
+import SkuAskChips from '@/components/pharmacy/SkuAskChips'
 
 export const revalidate = 60
 
@@ -36,9 +39,17 @@ const otcInfo: Record<string, { regNo: string; comp: string; note: string }> = {
 
 export default async function DrugFamilyDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  const cookieStore = await cookies()
+  const org = await getOrgByCode(cookieStore.get('org_code')?.value)
+  const allowedSkuIds = parseAllowedSkuIds(org?.allowedSkuIds)
   const family = await prisma.drugFamily.findUnique({
     where: { slug },
-    include: { skus: { where: { isActive: true }, orderBy: { price: 'asc' } } },
+    include: {
+      skus: {
+        where: { isActive: true, ...(allowedSkuIds ? { id: { in: allowedSkuIds } } : {}) },
+        orderBy: { price: 'asc' },
+      },
+    },
   })
   if (!family || !family.isActive) notFound()
 
@@ -115,6 +126,19 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
           </div>
         </section>
       )}
+
+      {/* 上下文快捷提问芯片（不跳转，唤起 AI 协作抽屉） */}
+      <section className="py-6 bg-white border-t border-gray-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold text-[#0F2D52] mb-3">还想了解？直接问港壹医药学协作</p>
+          <SkuAskChips
+            drugFamilyId={family.id}
+            hkBrandName={family.hkBrandName}
+            genericName={family.genericName}
+            mainlandBrand={family.mainlandBrand}
+          />
+        </div>
+      </section>
 
       {/* 资质与素材（§7.2 内容校准） */}
       {(family.specDetail || family.coaNote || family.slaNote || family.processImageUrl) && (

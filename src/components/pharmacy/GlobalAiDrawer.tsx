@@ -32,7 +32,7 @@ interface Message {
 const QUICK_PROMPTS = ['内地和港版药名怎么对照？', '降压药怎么整片吞服？', '需要随餐还是空腹？', '和红曲保健品能一起吃吗？']
 
 export default function GlobalAiDrawer() {
-  const { state, closeDrawer } = useAiChat()
+  const { state, closeDrawer, openOrgGate, openQuiz } = useAiChat()
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [streaming, setStreaming] = useState(false)
@@ -112,7 +112,12 @@ export default function GlobalAiDrawer() {
       })
 
       if (!res.ok || !res.body) {
-        assistantError = `请求失败（HTTP ${res.status}）`
+        if (res.status === 403) {
+          assistantError = '请先绑定机构管理码后再使用药学协作服务'
+          openOrgGate()
+        } else {
+          assistantError = `请求失败（HTTP ${res.status}）`
+        }
         finished = true
         flushAssistant()
         setStreaming(false)
@@ -156,8 +161,9 @@ export default function GlobalAiDrawer() {
               assistantTriageNote = ((data.hits as { message?: string }[]) || []).map((h) => h.message).filter(Boolean).join('\n')
               break
             case 'quiz_required':
-              assistantError = '检测到高危风险因素，请先完成 5 项安全自检后转药剂师评估'
+              assistantError = '检测到高危风险因素，请先完成 5 项安全自检'
               finished = true
+              openQuiz({ drugFamilyId: state.drugFamilyId, skuId: state.skuId })
               break
             case 'error':
               assistantError = (data.message as string) || '服务异常，请稍后重试'
