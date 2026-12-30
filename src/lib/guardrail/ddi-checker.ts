@@ -117,6 +117,20 @@ export async function detectDdi(query: string): Promise<DdiHit[]> {
   return hits
 }
 
+// 综合 DDI 冲突检测（医生端快速筛查：检测所有规则类型，不区分 action）
+export async function checkDdiConflict(query: string): Promise<DdiHit[]> {
+  const rules = await prisma.clinicalRuleDDI.findMany({ where: { isActive: true } })
+  const hits: DdiHit[] = []
+  for (const rule of rules) {
+    const a = splitKeywords(rule.drugKeywordA)
+    const b = splitKeywords(rule.ingredientKeywordB)
+    const hitA = a.some((k) => query.includes(k))
+    const hitB = b.length === 0 || b.some((k) => query.includes(k))
+    if (hitA && hitB) hits.push(toHit(rule))
+  }
+  return hits
+}
+
 // 捆绑包冲突校验（后台保存权益包：主药名数组 + 配套成分数组）
 export async function validateBundle(
   drugNames: string[],

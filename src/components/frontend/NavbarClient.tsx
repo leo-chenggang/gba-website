@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ChevronDown, Sparkles } from 'lucide-react'
+import { ChevronDown, Sparkles, Stethoscope } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useAiChat } from '@/context/AiChatContext'
 
@@ -81,6 +81,13 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
               <Sparkles className="w-4 h-4" />
               药学协作中心
             </button>
+            <Link
+              href="/doctor"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[var(--brand-navy)] hover:bg-gray-50 rounded-lg transition-colors"
+            >
+              <Stethoscope className="w-4 h-4" />
+              医生学术
+            </Link>
             <Link
               href="/contact"
               className="px-3 py-2 text-sm font-semibold text-[var(--brand-navy)] border border-[var(--brand-navy)] rounded-lg hover:bg-[var(--brand-navy)] hover:text-white transition-colors"
