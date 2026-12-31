@@ -17,7 +17,7 @@ const ENTITIES = [
     no: '03',
     name: '药房 · 香港持牌药房',
     role: '持牌药房',
-    color: '#C9A84C',
+    color: 'var(--brand-gold)',
     points: ['凭方配药 · 药师审单', '原包装交寄 · 一盒一码', '药费留港（不占外汇额度）'],
   },
 ]

@@ -197,7 +197,7 @@ export default function SkuFilterTable({ skus }: { skus: B2bSku[] }) {
         h1{font-size:22px;margin-bottom:4px} .sub{color:#666;font-size:13px;margin-bottom:20px}
         table{width:100%;border-collapse:collapse;font-size:12px}
         th,td{border:1px solid #ddd;padding:8px 10px;text-align:left}
-        th{background:#0F2D52;color:#fff} td.num{text-align:right}
+        th{background:var(--clinical-navy);color:#fff} td.num{text-align:right}
         .total{margin-top:16px;text-align:right;font-size:15px;font-weight:bold}
         .foot{margin-top:24px;color:#999;font-size:11px}
       </style></head><body>

@@ -15,7 +15,7 @@ interface Settings {
 }
 
 const defaultSettings: Settings = {
-  siteName: '广州南沙信兴互联网医院',
+  siteName: '港壹医 · 大湾区生命科技',
   logoUrl:  '',
   email:    '',
   phone:    '',
@@ -86,7 +86,7 @@ export default function SettingsPage() {
               value={form.siteName}
               onChange={(e) => set('siteName', e.target.value)}
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
-              placeholder="广州南沙信兴互联网医院"
+              placeholder="港壹医 · 大湾区生命科技"
             />
           </div>
 

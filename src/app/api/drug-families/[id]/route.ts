@@ -3,6 +3,7 @@ import prisma, { withTransaction } from '@/lib/prisma'
 import { syncDrugFamilyKnowledgeChunks } from '@/lib/rag/sync'
 import { withRouteHandler } from '@/lib/api-handler'
 import { writeAdminAuditLog } from '@/lib/audit-log'
+import { revalidateFor } from '@/lib/cache'
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -46,6 +47,7 @@ export const PUT = withRouteHandler({
       resourceId: row.id,
       afterJson: JSON.stringify({ id: row.id, slug: row.slug, genericName: row.genericName, hkBrandName: row.hkBrandName, isActive: row.isActive }),
     })
+    revalidateFor('DrugFamily')
     return NextResponse.json(row)
   },
 })
@@ -65,6 +67,7 @@ export const DELETE = withRouteHandler({
       resourceType: 'DrugFamily',
       resourceId: id,
     })
+    revalidateFor('DrugFamily')
     return NextResponse.json({ ok: true })
   },
 })

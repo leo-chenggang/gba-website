@@ -14,7 +14,7 @@ export type PackageRef = {
 }
 
 const CALLOUT_STYLE = {
-  info: { border: '#0F2D52', bg: '#F4F7FB', text: '#0F2D52', icon: '💡', label: '科普要点' },
+  info: { border: 'var(--clinical-navy)', bg: '#F4F7FB', text: 'var(--clinical-navy)', icon: '💡', label: '科普要点' },
   warning: { border: '#B45309', bg: '#FFF7ED', text: '#92400E', icon: '⚠️', label: '用药提醒' },
   danger: { border: '#C62828', bg: '#FEF2F2', text: '#991B1B', icon: '⛔', label: '就医红线' },
 } as const

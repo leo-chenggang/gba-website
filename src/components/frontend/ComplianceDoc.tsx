@@ -79,7 +79,7 @@ function Table({ head, rows, card }: { head: string[]; rows: React.ReactNode[][]
           .card-table thead { display: none; }
           .card-table tr { display: block; margin-bottom: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
           .card-table td { display: flex; gap: 12px; padding: 9px 14px; border: none !important; }
-          .card-table td::before { content: attr(data-label); flex-shrink: 0; width: 84px; font-weight: 700; color: #0A2647; }
+          .card-table td::before { content: attr(data-label); flex-shrink: 0; width: 84px; font-weight: 700; color: var(--brand-navy); }
         }
       `}</style>
     </div>

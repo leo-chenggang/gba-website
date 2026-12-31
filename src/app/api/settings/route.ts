@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma'
 import { withRouteHandler } from '@/lib/api-handler'
 import { UpdateSiteSettingsSchema } from '@/lib/validators/settings.schema'
 import { writeAdminAuditLog } from '@/lib/audit-log'
+import { revalidateFor } from '@/lib/cache'
 
 // GET 公开读（仅公开字段；后续按需过滤内部开关/私钥/测试标志）
 export const GET = withRouteHandler({
@@ -30,6 +31,7 @@ export const POST = withRouteHandler({
       resourceId: settings.id,
       afterJson: JSON.stringify({ siteName: settings.siteName }),
     })
+    revalidateFor('SiteSettings')
     return NextResponse.json(settings)
   },
 })

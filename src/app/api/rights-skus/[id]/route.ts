@@ -3,6 +3,7 @@ import prisma, { withTransaction } from '@/lib/prisma'
 import { syncSkuKnowledgeChunks, validateSkuBundle } from '@/lib/rag/sync'
 import { withRouteHandler } from '@/lib/api-handler'
 import { writeAdminAuditLog } from '@/lib/audit-log'
+import { revalidateFor } from '@/lib/cache'
 
 export const PUT = withRouteHandler({
   auth: { mode: 'admin' },
@@ -40,6 +41,7 @@ export const PUT = withRouteHandler({
       resourceId: row.id,
       afterJson: JSON.stringify({ id: row.id, code: row.code, drugFamilyId: row.drugFamilyId, tier: row.tier, price: row.price, isActive: row.isActive }),
     })
+    revalidateFor('RightsSku')
     return NextResponse.json(row)
   },
 })
@@ -59,6 +61,7 @@ export const DELETE = withRouteHandler({
       resourceType: 'RightsSku',
       resourceId: id,
     })
+    revalidateFor('RightsSku')
     return NextResponse.json({ ok: true })
   },
 })

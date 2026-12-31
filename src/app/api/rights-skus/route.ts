@@ -3,6 +3,7 @@ import prisma, { withTransaction } from '@/lib/prisma'
 import { syncSkuKnowledgeChunks, validateSkuBundle } from '@/lib/rag/sync'
 import { withRouteHandler } from '@/lib/api-handler'
 import { writeAdminAuditLog } from '@/lib/audit-log'
+import { revalidateFor } from '@/lib/cache'
 
 export async function GET() {
   const list = await prisma.rightsSku.findMany({
@@ -50,6 +51,7 @@ export const POST = withRouteHandler({
       resourceId: row.id,
       afterJson: JSON.stringify({ id: row.id, code: row.code, drugFamilyId: row.drugFamilyId, tier: row.tier, price: row.price }),
     })
+    revalidateFor('RightsSku')
     return NextResponse.json(row, { status: 201 })
   },
 })

@@ -3,6 +3,7 @@ import prisma, { withTransaction } from '@/lib/prisma'
 import { syncDrugFamilyKnowledgeChunks } from '@/lib/rag/sync'
 import { withRouteHandler } from '@/lib/api-handler'
 import { writeAdminAuditLog } from '@/lib/audit-log'
+import { revalidateFor } from '@/lib/cache'
 
 export async function GET() {
   const list = await prisma.drugFamily.findMany({
@@ -48,6 +49,7 @@ export const POST = withRouteHandler({
       resourceId: row.id,
       afterJson: JSON.stringify({ id: row.id, slug: row.slug, genericName: row.genericName, hkBrandName: row.hkBrandName }),
     })
+    revalidateFor('DrugFamily')
     return NextResponse.json(row, { status: 201 })
   },
 })

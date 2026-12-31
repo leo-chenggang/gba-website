@@ -65,7 +65,7 @@ export default async function MedicalAestheticsPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicSchema).replace(/</g, '\\u003c') }} />
 
       {/* ① 預告條 */}
       <div className="bg-[#3A1F26] text-[#F5E8DC] text-center text-xs sm:text-sm py-2.5 px-4 tracking-wide">
