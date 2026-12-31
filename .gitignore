@@ -51,3 +51,4 @@ next-env.d.ts
 # GeoIP 数据库（130MB，服务器下载，不入 git）
 /lib/geoip/*.mmdb
 /lib/geoip/*.mmdb.aria2
+.archive/

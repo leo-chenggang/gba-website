@@ -23,6 +23,7 @@ export async function saveUploadedFile(
     try {
       buffer = await sharp(buffer)
         .rotate()                       // 自动按 EXIF orientation 正图
+        .resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true }) // 限宽/高 2000，防超大图超 200KB
         .webp({ quality: 80 })          // 转 WebP 压缩（减 66-89%）
         .toBuffer()
       ext = '.webp'
