@@ -619,6 +619,7 @@ model ConsultationTicket {
   ticketNo             String   @unique // 格式：PT-20261230-XXXX 或 DR-20261230-XXXX
   orgCode              String?  // 归属 B端管理码；医生端学术工单可为空或 "DOCTOR_PORTAL"
   orgNameSnapshot      String?  // 创建时机构名快照，防止机构改名后历史错乱
+  coBrandLabelSnapshot String?  // P3_02 触点5：三方联名快照「{机构名} × 大湾区香港医生协会 × 大湾区生命科技有限公司」
   conversationMode     String   // "patient" | "doctor"
   triageLevel          String   @default("L1") // "L1" | "L2" | "L3"
   riskTagsJson         String?  // 命中的红旗/DDI 标签 JSON，如 '["PREGNANCY_CHECK","DDI-01"]'

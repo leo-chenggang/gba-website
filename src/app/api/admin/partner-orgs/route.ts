@@ -17,6 +17,7 @@ const CreateSchema = z.object({
   coBrandEnabled: z.boolean().optional(),
   coBrandRoleText: z.string().max(64).nullable().optional(),
   status: z.enum(['PENDING', 'ACTIVE']).optional(),
+  initialCode: z.string().max(64).nullable().optional(),
 }).strict()
 
 // GET /api/admin/partner-orgs → 机构组织列表

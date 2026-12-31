@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import prisma from '@/lib/prisma'
+import { formatCoBrandText } from '@/lib/cobrand'
 import { getOrgByCode } from '@/lib/org-theme'
 
 export const runtime = 'nodejs'
@@ -35,6 +36,7 @@ export async function POST(req: NextRequest) {
   // 通道鉴权：patient 需有效 org_code；doctor 免
   let orgCode: string | null = null
   let orgNameSnapshot: string | null = null
+  let coBrandLabelSnapshot: string | null = null
   if (mode === 'patient') {
     const cookieStore = await cookies()
     const org = await getOrgByCode(cookieStore.get('org_code')?.value)
@@ -43,6 +45,7 @@ export async function POST(req: NextRequest) {
     }
     orgCode = cookieStore.get('org_code')?.value ?? null
     orgNameSnapshot = org.displayName
+    coBrandLabelSnapshot = formatCoBrandText(org.displayName)
   } else {
     orgCode = 'DOCTOR_PORTAL'
   }
@@ -54,6 +57,7 @@ export async function POST(req: NextRequest) {
       ticketNo,
       orgCode,
       orgNameSnapshot,
+      coBrandLabelSnapshot,
       conversationMode: mode,
       triageLevel: 'L2', // 工单进入人工审签队列
       drugFamilyId: body.drugFamilyId ? Number(body.drugFamilyId) : null,

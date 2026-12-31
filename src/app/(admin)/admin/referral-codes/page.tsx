@@ -40,7 +40,7 @@ interface Code {
 }
 
 const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy'
-const EMPTY = { displayName: '', brandName: '', primaryColor: '#0A2647', accentColor: '#C9A84C', allowedSkuIds: '', supportPhone: '' }
+const EMPTY = { displayName: '', code: '', brandName: '', primaryColor: '#0A2647', accentColor: '#C9A84C', allowedSkuIds: '', supportPhone: '' }
 
 function hexToRgb(hex: string): [number, number, number] | null {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
@@ -92,8 +92,9 @@ export default function ReferralCodesAdminPage() {
 
   const addOrg = async () => {
     if (!form.displayName.trim()) return alert('機構名為必填')
-    const r = await fetch('/api/admin/partner-orgs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) }).then((x) => x.json())
+    const r = await fetch('/api/admin/partner-orgs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, initialCode: form.code || null }) }).then((x) => x.json())
     if (r.ok === false) return alert(r.error?.message || '新增失敗')
+    if (r.data?.code) setIssued({ orgId: r.data.id, codes: [r.data.code] })
     setForm({ ...EMPTY }); load()
   }
 
@@ -171,6 +172,7 @@ export default function ReferralCodesAdminPage() {
         <h3 className="text-sm font-semibold text-gray-700 mb-3">新增機構</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <input className={inputCls} placeholder="機構名稱 *" value={form.displayName} onChange={(e) => setForm({ ...form, displayName: e.target.value })} />
+          <input className={`${inputCls} font-mono`} placeholder="機構碼（可選，如 HX123456）" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
           <input className={inputCls} placeholder="聯名品牌名（可選）" value={form.brandName} onChange={(e) => setForm({ ...form, brandName: e.target.value })} />
           <input className={inputCls} placeholder="客服電話（可選）" value={form.supportPhone} onChange={(e) => setForm({ ...form, supportPhone: e.target.value })} />
           <div className="flex items-center gap-2">
@@ -254,8 +256,8 @@ export default function ReferralCodesAdminPage() {
             ) : (
               <>
                 <button onClick={() => { setEditId(org.id); setEdit(org) }} className="p-1.5 text-brand-navy hover:bg-blue-50 rounded" title="編輯"><Pencil className="w-4 h-4" /></button>
-                <button onClick={() => issueTrial(org.id, 24)} className="p-1.5 text-amber-600 hover:bg-amber-50 rounded" title="發臨時體驗碼(24h)"><KeyRound className="w-4 h-4" /></button>
-                <button onClick={() => issueBatch(org.id)} className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded" title="批量發碼"><KeyRound className="w-4 h-4" /></button>
+                <button onClick={() => issueTrial(org.id, 24)} className="px-2.5 py-1 text-xs font-medium text-amber-700 border border-amber-300 rounded hover:bg-amber-50">发临时码</button>
+                <button onClick={() => issueBatch(org.id)} className="px-2.5 py-1 text-xs font-medium text-emerald-700 border border-emerald-300 rounded hover:bg-emerald-50">批量发码</button>
                 {org.status === 'ACTIVE' ? (
                   <button onClick={() => suspendOrg(org.id, org.displayName)} className="p-1.5 text-gray-500 hover:bg-gray-100 rounded" title="停用"><Ban className="w-4 h-4" /></button>
                 ) : (

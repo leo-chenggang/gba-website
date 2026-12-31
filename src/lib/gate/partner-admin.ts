@@ -1,6 +1,6 @@
 import prisma from '@/lib/prisma'
 import { withTransaction } from '@/lib/prisma'
-import { generateCode, hashCode } from './code'
+import { generateCode, hashCode, normalizeCode } from './code'
 
 // ════════════════════════════════════════════════════════════════
 // P3-T5 合作端后台管理工作流（平台 ADMIN 操作）
@@ -233,10 +233,11 @@ export interface OrgInput {
   coBrandEnabled?: boolean
   coBrandRoleText?: string | null
   status?: 'PENDING' | 'ACTIVE' | 'SUSPENDED' | 'TERMINATED'
+  initialCode?: string | null  // 创建机构时可选直接录入机构码（明文一次，存哈希）
 }
 
 /** 创建机构组织（slug 唯一；无 code 时待后台发码） */
-export async function createOrg(input: OrgInput, actorId: string): Promise<{ id: string; slug: string }> {
+export async function createOrg(input: OrgInput, actorId: string): Promise<{ id: string; slug: string; code?: string | null }> {
   const slug = input.slug?.trim() || generateSlug(input.displayName)
   const org = await prisma.partnerOrganization.create({
     data: {
@@ -259,7 +260,31 @@ export async function createOrg(input: OrgInput, actorId: string): Promise<{ id:
   await prisma.partnerAccessAuditLog.create({
     data: { orgId: org.id, event: 'ORG_CREATED', actorType: 'ADMIN', actorId },
   })
-  return { id: org.id, slug: org.slug }
+
+  // 可选：创建时直接录入初始机构码（明文一次，存哈希）
+  let code: string | null = null
+  const rawCode = input.initialCode?.trim()
+  if (rawCode) {
+    const normalized = normalizeCode(rawCode)
+    code = rawCode
+    await prisma.partnerAccessCode.create({
+      data: {
+        orgId: org.id,
+        codeHash: hashCode(normalized),
+        codePrefix: normalized.slice(0, 2),
+        codeLast4: normalized.slice(-4),
+        codeType: 'FORMAL_CUSTOMER',
+        label: input.displayName.trim(),
+        maxActiveDevices: 2,
+        allowSwitchOut: true,
+        status: 'ACTIVE',
+        issuedBy: actorId,
+        issuedChannel: 'ADMIN_UI',
+      },
+    })
+  }
+
+  return { id: org.id, slug: org.slug, code }
 }
 
 /** 机构组织列表（含码数/设备数） */

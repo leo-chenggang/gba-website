@@ -6,12 +6,7 @@ import { getCny2027RemainingMs, isCny2027Active } from '@/lib/config/festivals'
 
 // P2_01 2027 丁未羊年新春短动画弹窗（5.5s 自动收起，24h 频控，reduced-motion 降级）
 
-const STORAGE_KEY = 'gba_cny2027_seen_date'
 const AUTO_CLOSE_MS = 5500
-
-function todayKeyHkt(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong' }).format(new Date())
-}
 
 export function Cny2027PopupModal({
   initialActive,
@@ -24,12 +19,6 @@ export function Cny2027PopupModal({
 
   useEffect(() => {
     if (!initialActive || !isCny2027Active()) return
-    try {
-      if (window.localStorage.getItem(STORAGE_KEY) === todayKeyHkt()) return
-      window.localStorage.setItem(STORAGE_KEY, todayKeyHkt())
-    } catch {
-      // 隐私模式忽略 localStorage 错误
-    }
     setOpen(true)
 
     const closeTimer = window.setTimeout(close, AUTO_CLOSE_MS)

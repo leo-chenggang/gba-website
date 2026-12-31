@@ -16,6 +16,7 @@ import {
   BlackBoxBar,
 } from '@/components/frontend/DrugTrustBadges'
 import SkuAskChips from '@/components/pharmacy/SkuAskChips'
+import { CoBrandBadge } from '@/components/cobrand/CoBrandBadge'
 
 export const revalidate = 60
 
@@ -131,6 +132,7 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
             <LangSwitcher />
           </div>
 
+          <CoBrandBadge variant="hero" className="mb-3" />
           <RightsHero
             family={family}
             skus={family.skus.map((s) => ({

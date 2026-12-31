@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useAiChat } from '@/context/AiChatContext'
+import { useCoBrand } from '@/components/gate/ModalSequencer'
 import { X, Send, ShieldAlert, Stethoscope, Sparkles } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -45,6 +46,7 @@ const QUICK_PROMPTS = ['内地和港版药名怎么对照？', '降压药怎么�
 
 export default function GlobalAiDrawer() {
   const { state, closeDrawer, openOrgGate, openQuiz } = useAiChat()
+  const cobrand = useCoBrand()
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [streaming, setStreaming] = useState(false)
@@ -212,7 +214,7 @@ export default function GlobalAiDrawer() {
           <div className="flex items-center gap-2.5">
             {state.mode === 'doctor' ? <Stethoscope className="w-5 h-5" /> : <Sparkles className="w-5 h-5" />}
             <div>
-              <p className="text-sm font-semibold leading-tight">港壹医药学协作</p>
+              <p className="text-sm font-semibold leading-tight">{cobrand?.orgName ? `${cobrand.orgName} · 智能健康顾问` : '港壹医药学协作'}</p>
               <p className="text-[11px] text-white/70">{state.mode === 'doctor' ? '内地医生学术参考' : '用药科普 · 权益包顾问 · 香港药剂师支持'}</p>
             </div>
           </div>

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import prisma from '@/lib/prisma'
 import BannerCarousel from './BannerCarousel'
 import SectionHeader from './SectionHeader'
+import { CoBrandBadge } from '@/components/cobrand/CoBrandBadge'
 
 export default async function HeroBanner() {
   const banners = await prisma.heroBanner.findMany({
@@ -14,6 +15,7 @@ export default async function HeroBanner() {
       <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="max-w-3xl">
+            <CoBrandBadge variant="hero" className="mb-4" />
             <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-tight mb-6">
               连接大湾区<br />
               <span className="text-[var(--brand-gold)]">优质医疗资源</span>
@@ -45,6 +47,7 @@ export default async function HeroBanner() {
           )}
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
             <div className="max-w-3xl">
+              <CoBrandBadge variant="hero" className="mb-4" />
               <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-tight mb-6">
                 {hero.title}
               </h1>
@@ -90,6 +93,7 @@ export default async function HeroBanner() {
       )}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
         <div className="max-w-3xl">
+          <CoBrandBadge variant="hero" className="mb-4" />
           <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-tight mb-6">
             {b.title}
           </h1>

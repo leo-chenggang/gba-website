@@ -33,7 +33,7 @@ export function useCoBrand(): CoBrandState | null {
 
 type Modal = 'none' | 'gate' | 'goat_blessing'
 
-const GOAT_STORAGE_KEY = 'gy_goat_2027_last_shown_at'
+const GOAT_STORAGE_KEY = 'gy_goat_2027_last_shown_v2'
 
 function canShowGoat(): boolean {
   if (!isCny2027Active()) return false
