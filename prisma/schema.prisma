@@ -9,7 +9,7 @@ datasource db {
 
 model SiteSettings {
   id        Int  @id @default(autoincrement())
-  siteName  String   @default("广州南沙信兴互联网医院")
+  siteName  String   @default("港壹医 · 大湾区生命科技")
   logoUrl   String?
   email     String?
   phone     String?
@@ -70,6 +70,10 @@ model TeamMember {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  workflowStatus String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt      DateTime? // 非空即进入回收站
+  deletedBy      String?
+  updatedBy      String?
 }
 
 model NewsArticle {
@@ -129,6 +133,10 @@ model Partner {
   isActive   Boolean  @default(true)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
+  workflowStatus String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt      DateTime? // 非空即进入回收站
+  deletedBy      String?
+  updatedBy      String?
 }
 
 model ServiceSection {
@@ -139,6 +147,10 @@ model ServiceSection {
   description String?
   imageUrl    String?
   updatedAt   DateTime @updatedAt
+  workflowStatus String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt      DateTime? // 非空即进入回收站
+  deletedBy      String?
+  updatedBy      String?
 }
 
 model DrugProduct {
@@ -152,6 +164,10 @@ model DrugProduct {
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  workflowStatus String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt      DateTime? // 非空即进入回收站
+  deletedBy      String?
+  updatedBy      String?
 }
 
 model MediaFile {
@@ -220,6 +236,9 @@ model PartnerAccount {
   companyName  String
   accessCode   String    @unique
   isActive     Boolean   @default(true)
+  tokenVersion Int       @default(0) // 改密/禁用/踢下线时 +1
+  role         String    @default("PARTNER_ADMIN") // "PARTNER_ADMIN" | "PARTNER_STAFF"
+  referralPartnerId Int? // 关联 ReferralPartner.id（合作方租户隔离）
   lastLoginAt  DateTime?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
@@ -392,6 +411,10 @@ model AestheticService {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  workflowStatus String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt      DateTime? // 非空即进入回收站
+  deletedBy      String?
+  updatedBy      String?
 }
 
 // 醫美產品（注射類：HarmonyCa 美神針 / Juvélook 素顏針 / Radiesse 再生針 / Xeomin 天使肉毒）
@@ -407,6 +430,10 @@ model AestheticProduct {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  workflowStatus String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt      DateTime? // 非空即进入回收站
+  deletedBy      String?
+  updatedBy      String?
 }
 
 // 保健品（Activitar 美白凝凍 / 嫣妍寶 / iSDG 膠原蛋白片 / 雪白粒）
@@ -420,6 +447,10 @@ model WellnessSupplement {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  workflowStatus String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt      DateTime? // 非空即进入回收站
+  deletedBy      String?
+  updatedBy      String?
 }
 
 // 醫美預約諮詢（閉環：前台提交 → 落庫 → 後台查看/跟進）
@@ -475,6 +506,10 @@ model ReferralPartner {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  workflowStatus String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt      DateTime? // 非空即进入回收站
+  deletedBy      String?
+  updatedBy      String?
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -530,6 +565,10 @@ model DrugFamily {
   isActive        Boolean  @default(true)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+  workflowStatus  String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt       DateTime? // 非空即进入回收站（保留 30 天后物理清理）
+  deletedBy       String?
+  updatedBy       String?
   skus            RightsSku[]
 }
 
@@ -561,6 +600,10 @@ model RightsSku {
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  workflowStatus String    @default("PUBLISHED") // DRAFT | IN_REVIEW | PUBLISHED | ARCHIVED
+  deletedAt      DateTime? // 非空即进入回收站（保留 30 天后物理清理）
+  deletedBy      String?
+  updatedBy      String?
 }
 
 
@@ -674,6 +717,9 @@ model PharmacistUser {
   hkLicenseNo  String?  // 香港药剂师注册编号（内部审计）
   role         String   @default("PHARMACIST") // "PHARMACIST" | "LEAD_PHARMACIST"
   isActive     Boolean  @default(true)
+  tokenVersion Int      @default(0) // 改密/禁用/踢下线时 +1，旧 JWT 立即失效
+  totpEnabled  Boolean  @default(false)
+  totpSecretEnc String? // AES-256-GCM 密文
   lastLoginAt  DateTime?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
@@ -713,4 +759,133 @@ model AiAuditLog {
 
   @@index([createdAt])
   @@index([triageLevel, createdAt])
+}
+
+// ═══ V5.0 Sprint 2 T2.1 增量 Schema（多角色 RBAC + 审计 + 版本 + 行为 + 数据中台）═══
+
+// 8. 多角色管理员账户表（替代单一 ADMIN_PASSWORD）
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+  AUDITOR
+}
+
+model AdminUser {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  displayName    String
+  passwordHash   String    // bcrypt cost 12
+  role           AdminRole @default(EDITOR)
+  isActive       Boolean   @default(true)
+  tokenVersion   Int       @default(0) // 改密/禁用/踢下线时 +1，旧 JWT 立即失效
+  totpEnabled    Boolean   @default(false)
+  totpSecretEnc  String?   // AES-256-GCM 密文
+  recoveryCodes  String?   // JSON: SHA-256 哈希数组
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+  lastLoginAt    DateTime?
+  lastLoginIpHash String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+// 9. 不可变后台操作审计表
+model AdminAuditLog {
+  id           String   @id @default(cuid())
+  requestId    String
+  actorType    String   // admin | pharmacist | partner | cron
+  actorId      String
+  actorEmail   String?
+  actorRole    String
+  action       String   // CREATE | UPDATE | DELETE | SOFT_DELETE | RESTORE | PUBLISH | UNPUBLISH | EXPORT | LOGIN | LOGIN_FAIL | PASSWORD_CHANGE | VIEW_PII | KNOWLEDGE_REBUILD | EVAL_RUN
+  resourceType String   // DrugFamily | RightsSku | ReferralPartner | SiteSettings | NewsArticle | Lead | AdminUser | ...
+  resourceId   String?
+  beforeJson   String?  // 变更前脱敏快照（严禁存密码/密钥/明文手机）
+  afterJson    String?  // 变更后脱敏快照
+  ipHash       String?  // SHA-256(ip + salt) 前 16 位
+  userAgent    String?
+  status       String   @default("SUCCESS") // SUCCESS | DENIED | FAILED
+  createdAt    DateTime @default(now())
+
+  @@index([resourceType, resourceId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+}
+
+// 10. 通用版本快照表（扩展覆盖药品/SKU/机构码）
+model EntityRevision {
+  id            String   @id @default(cuid())
+  entityType    String   // DrugFamily | RightsSku | ReferralPartner | ClinicalRuleDDI | ComplianceLexicon
+  entityId      String
+  version       Int
+  snapshotJson  String
+  changeSummary String?
+  actorId       String
+  actorName     String
+  createdAt     DateTime @default(now())
+
+  @@unique([entityType, entityId, version])
+  @@index([entityType, entityId, createdAt])
+}
+
+// 11. 统一匿名行为事件表（AI 智能导购与转化漏斗底座）
+model BehaviorEvent {
+  id           String   @id @default(cuid())
+  sessionId    String   // 前端生成匿名 UUIDv4（Cookie/localStorage）
+  orgCode      String?  // 白标机构归属
+  eventType    String   // PAGE_VIEW | SKU_VIEW | SKU_CLICK | SEARCH | AI_OPEN | AI_ASK | AI_CITATION_CLICK | INQUIRY_START | INQUIRY_SUBMIT | ORG_BIND | DOCTOR_DDI_CHECK
+  entityType   String?  // RightsSku | DrugFamily | NewsArticle | ...
+  entityId     String?
+  metadataJson String?  // 脱敏元数据（如搜索词长度/关键词分类，禁存 PII）
+  ipHash       String?
+  createdAt    DateTime @default(now())
+
+  @@index([eventType, createdAt])
+  @@index([orgCode, eventType, createdAt])
+  @@index([sessionId, createdAt])
+}
+
+// 12. 数据中台与小程序预留表（外部身份映射）
+model ExternalIdentityMap {
+  id            String   @id @default(cuid())
+  sourceSystem  String   // wechat_miniprogram | wecom | h5 | internal
+  externalType  String   // unionid | openid | phone_sha256 | order_no | inquiry_id
+  externalKey   String   // 哈希或外部非敏感业务 ID，严禁直接存内地明文手机/身份证
+  internalType  String   // ConsultationTicket | RightPackageInquiry | PartnerAccount | ReferralPartner
+  internalId    String
+  orgCode       String?
+  createdAt     DateTime @default(now())
+
+  @@unique([sourceSystem, externalType, externalKey])
+  @@index([internalType, internalId])
+}
+
+// 13. 幂等记录表（X-Idempotency-Key）
+model IdempotencyRecord {
+  id           String   @id @default(cuid())
+  key          String   @unique // X-Idempotency-Key
+  scope        String   // webhook:miniprogram | admin:batch | inquiry
+  statusCode   Int
+  responseJson String
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+// 14. 事务发件箱（Outbox）表
+model OutboxEvent {
+  id          String   @id @default(cuid())
+  eventType   String   // SKU_UPDATED | DRUG_UPDATED | INQUIRY_CREATED | TICKET_RESOLVED | ORG_UPDATED
+  aggregateId String
+  payloadJson String   // 仅含脱敏/非 PII 业务载荷
+  status      String   @default("PENDING") // PENDING | SENT | DEAD_LETTER
+  retryCount  Int      @default(0)
+  nextRetryAt DateTime @default(now())
+  lastError   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status, nextRetryAt])
 }
