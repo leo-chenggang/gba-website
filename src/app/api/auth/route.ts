@@ -3,6 +3,8 @@ import { NextResponse } from 'next/server'
 import {
   validatePassword,
   signAdminToken,
+  validateAdminUser,
+  signAdminUserToken,
   SESSION_COOKIE,
   checkLoginRateLimit,
   recordLoginFailure,
@@ -20,6 +22,14 @@ function getClientIp(request: Request): string {
   return 'unknown'
 }
 
+const COOKIE_OPTS = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax' as const,
+  maxAge: 60 * 60 * 24,
+  path: '/',
+}
+
 export async function POST(request: Request) {
   const ip = getClientIp(request)
 
@@ -32,32 +42,47 @@ export async function POST(request: Request) {
     )
   }
 
-  // 解析請求體（格式錯誤時返回 400，避免異常吞掉）
-  let password: string
+  // 解析請求體（email 可选：有 email 走多角色 AdminUser，无则走旧 ADMIN_PASSWORD 过渡 fallback）
+  let email = ''
+  let password = ''
   try {
     const body = await request.json()
+    email = typeof body?.email === 'string' ? body.email.trim() : ''
     password = typeof body?.password === 'string' ? body.password : ''
   } catch {
     return NextResponse.json({ error: '请求格式错误' }, { status: 400 })
   }
 
-  if (!password || !validatePassword(password)) {
+  if (!password) {
+    return NextResponse.json({ error: '登录失败，请检查账号和密码' }, { status: 401 })
+  }
+
+  const cookieStore = await cookies()
+
+  // 多角色 AdminUser 登录（email 存在时）
+  if (email) {
+    const result = await validateAdminUser(email, password)
+    if (!result.ok || !result.user) {
+      recordLoginFailure(ip)
+      // 通用錯誤訊息：不暴露「账号是否存在/密码是否正確/是否被禁用」（防枚舉）
+      return NextResponse.json({ error: '登录失败，请检查账号和密码' }, { status: 401 })
+    }
+    clearLoginFailures(ip)
+    const token = signAdminUserToken(result.user)
+    cookieStore.set(SESSION_COOKIE, token, COOKIE_OPTS)
+    return NextResponse.json({ success: true, role: result.user.role, displayName: undefined })
+  }
+
+  // 旧单一 ADMIN_PASSWORD 登录（过渡期 fallback，单一 ADMIN 角色）
+  if (!validatePassword(password)) {
     recordLoginFailure(ip)
-    // 通用錯誤訊息：不暴露「密碼是否正確」（防枚舉），前端統一提示
     return NextResponse.json({ error: '登录失败，请检查密码' }, { status: 401 })
   }
 
   clearLoginFailures(ip)
   const token = signAdminToken()
-  const cookieStore = await cookies()
-  cookieStore.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    maxAge: 60 * 60 * 24,
-    path: '/',
-  })
-  return NextResponse.json({ success: true })
+  cookieStore.set(SESSION_COOKIE, token, COOKIE_OPTS)
+  return NextResponse.json({ success: true, role: 'ADMIN' })
 }
 
 export async function DELETE() {

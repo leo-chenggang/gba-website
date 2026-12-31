@@ -2,6 +2,7 @@ import { cookies } from 'next/headers'
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
 import { env } from '@/lib/env'
+import prisma from '@/lib/prisma'
 
 // 管理後台鑑權：JWT 簽名（不可偽造）+ bcrypt 密碼哈希 + 24h 短 session
 // 逆向方法論（國際頂級登錄方案）：不可偽造的 session token（簽名）+ 密碼加鹽哈希 + admin 短 session + 安全 cookie
@@ -37,6 +38,69 @@ export function validatePassword(password: string) {
 // 簽發管理員 JWT
 export function signAdminToken(): string {
   return jwt.sign({ role: 'admin' }, ADMIN_JWT_SECRET, { expiresIn: SESSION_TTL })
+}
+
+// ═══ V5.0 T2.2 多角色 AdminUser 会话（tokenVersion 踢下线）═══
+export interface AdminSession {
+  id: string
+  email: string
+  role: string
+  tokenVersion: number
+}
+
+// 校验 AdminUser 会话：JWT 签名 + AdminUser 表 isActive/tokenVersion（改密/禁用/踢下线立即失效）
+export async function getAdminSession(): Promise<AdminSession | null> {
+  const cookieStore = await cookies()
+  const token = cookieStore.get(SESSION_COOKIE)?.value
+  if (!token) return null
+  try {
+    const payload = jwt.verify(token, ADMIN_JWT_SECRET) as {
+      id?: string
+      email?: string
+      role?: string
+      tokenVersion?: number
+      mode?: string
+    }
+    // 兼容旧单一 ADMIN_PASSWORD 登录（无 id，mode='admin'）
+    if (payload.mode === 'admin' && !payload.id) {
+      return { id: 'admin', email: 'admin', role: 'ADMIN', tokenVersion: 0 }
+    }
+    if (!payload.id) return null
+    // 查 AdminUser 表校验 isActive + tokenVersion（踢下线核心）
+    const user = await prisma.adminUser.findUnique({ where: { id: payload.id } })
+    if (!user || !user.isActive || user.tokenVersion !== (payload.tokenVersion ?? 0)) {
+      return null
+    }
+    return { id: user.id, email: user.email, role: user.role, tokenVersion: user.tokenVersion }
+  } catch {
+    return null
+  }
+}
+
+// 签发 AdminUser 多角色 JWT（带 id/email/role/tokenVersion，tokenVersion 用于改密/禁用踢下线）
+export function signAdminUserToken(user: {
+  id: string
+  email: string
+  role: string
+  tokenVersion: number
+}): string {
+  return jwt.sign(
+    { id: user.id, email: user.email, role: user.role, tokenVersion: user.tokenVersion, mode: 'admin-user' },
+    ADMIN_JWT_SECRET,
+    { expiresIn: SESSION_TTL }
+  )
+}
+
+// 校验 AdminUser 密码 + 账号状态（通用错误，不暴露「账号不存在/密码错/已禁用」区分，防枚举）
+export async function validateAdminUser(
+  email: string,
+  password: string
+): Promise<{ ok: boolean; user?: { id: string; email: string; role: string; tokenVersion: number } }> {
+  const user = await prisma.adminUser.findUnique({ where: { email } })
+  if (!user || !user.isActive) return { ok: false }
+  if (user.lockedUntil && user.lockedUntil > new Date()) return { ok: false }
+  if (!bcrypt.compareSync(password, user.passwordHash)) return { ok: false }
+  return { ok: true, user: { id: user.id, email: user.email, role: user.role, tokenVersion: user.tokenVersion } }
 }
 
 export { SESSION_COOKIE }
