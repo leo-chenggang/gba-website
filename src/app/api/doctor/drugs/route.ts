@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
   const q = (req.nextUrl.searchParams.get('q') || '').trim()
   const category = (req.nextUrl.searchParams.get('category') || '').trim()
 
-  const where: Record<string, unknown> = { isActive: true }
+  const where: Record<string, unknown> = { isActive: true, deletedAt: null }
   if (category) where.diseaseCategory = category
   if (q) {
     where.OR = [

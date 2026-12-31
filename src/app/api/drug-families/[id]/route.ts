@@ -7,7 +7,10 @@ import { revalidateFor } from '@/lib/cache'
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const row = await prisma.drugFamily.findUnique({ where: { id: Number(id) }, include: { skus: true } })
+  const row = await prisma.drugFamily.findFirst({
+    where: { id: Number(id), deletedAt: null },
+    include: { skus: { where: { deletedAt: null } } },
+  })
   if (!row) return NextResponse.json({ error: '未找到' }, { status: 404 })
   return NextResponse.json(row)
 }

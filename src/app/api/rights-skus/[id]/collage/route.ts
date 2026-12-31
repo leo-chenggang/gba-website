@@ -51,8 +51,8 @@ async function prep(img: Buffer, w: number, h: number): Promise<Buffer> {
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const sku = await prisma.rightsSku.findUnique({
-    where: { id: Number(id) },
+  const sku = await prisma.rightsSku.findFirst({
+    where: { id: Number(id), deletedAt: null },
     include: { drugFamily: true },
   })
   if (!sku) return new Response('not found', { status: 404 })
