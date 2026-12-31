@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import ImageUploader from '@/components/ui/ImageUploader'
+import BatchActionBar from '@/components/admin/BatchActionBar'
 
 interface DrugFamily {
   id: number
@@ -65,6 +66,8 @@ export default function DrugFamiliesPage() {
   const [editId, setEditId] = useState<number | null>(null)
   const [editForm, setEditForm] = useState<DrugFamily | null>(null)
   const [editSaving, setEditSaving] = useState(false)
+  const [selectedIds, setSelectedIds] = useState<number[]>([])
+  const toggleSelect = (id: number) => setSelectedIds((s) => s.includes(id) ? s.filter((x) => x !== id) : [...s, id])
 
   const load = () => fetch('/api/drug-families').then((r) => r.json()).then((d) => { setList(d); setLoading(false) })
   useEffect(() => { load() }, [])
@@ -104,6 +107,14 @@ export default function DrugFamiliesPage() {
       if (!res.ok) { const d = await res.json().catch(() => ({})); alert(d.error || '保存失败') }
       else { setEditId(null); setEditForm(null); load() }
     } catch { alert('网络错误') } finally { setEditSaving(false) }
+  }
+
+  const handleClone = async (id: number) => {
+    try {
+      const res = await fetch(`/api/drug-families/${id}/clone`, { method: 'POST' })
+      if (!res.ok) { const d = await res.json().catch(() => ({})); alert(d.error || '克隆失败') }
+      else load()
+    } catch { alert('克隆失败') }
   }
 
   const handleDelete = async (id: number) => {
@@ -232,6 +243,7 @@ export default function DrugFamiliesPage() {
               </div>
             ) : (
               <div key={f.id} className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50 transition-colors">
+                <input type="checkbox" checked={selectedIds.includes(f.id)} onChange={() => toggleSelect(f.id)} className="w-4 h-4 shrink-0 accent-brand-navy" />
                 <div className="w-10 h-10 rounded-lg bg-clinical-navy text-white flex items-center justify-center text-xs font-bold shrink-0">{f.diseaseCategory.slice(0, 1)}</div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
@@ -257,6 +269,7 @@ export default function DrugFamiliesPage() {
                 <div className="text-xs text-gray-400 w-10 text-center flex-shrink-0"><span className="block text-gray-500 font-medium">{f.sortOrder}</span>排序</div>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <button onClick={() => { setEditId(f.id); setEditForm({ ...f }) }} className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5 transition-colors">编辑</button>
+                  <button onClick={() => handleClone(f.id)} className="px-3 py-1.5 text-xs font-medium text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">克隆</button>
                   <button onClick={() => handleDelete(f.id)} className="px-3 py-1.5 text-xs font-medium text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-colors">删除</button>
                 </div>
               </div>
@@ -264,6 +277,7 @@ export default function DrugFamiliesPage() {
           </div>
         )}
       </div>
+      <BatchActionBar resourceType="DrugFamily" selectedIds={selectedIds} onClear={() => setSelectedIds([])} />
     </div>
   )
 }

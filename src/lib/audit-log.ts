@@ -19,6 +19,10 @@ export type AuditAction =
   | 'VIEW_PII'
   | 'KNOWLEDGE_REBUILD'
   | 'EVAL_RUN'
+  | 'BATCH_ACTIVATE'
+  | 'BATCH_DEACTIVATE'
+  | 'BATCH_SOFT_DELETE'
+  | 'BATCH_RESTORE'
 
 export async function writeAdminAuditLog(p: {
   requestId: string

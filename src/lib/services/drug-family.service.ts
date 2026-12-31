@@ -77,4 +77,25 @@ export const drugFamilyService = {
     })
     revalidateFor('DrugFamily')
   },
+
+  /** 一键克隆为 DRAFT 副本（04 §3.3）：slug 追加 -copy-{ts}，状态 DRAFT，hkRegNoStatus=PENDING_REVIEW */
+  async clone(id: number, ctx: AuditCtx) {
+    const src = await drugFamilyRepo.findById(id)
+    if (!src) throw new Error('NOT_FOUND')
+    const {
+      id: _id, slug, skus: _skus, createdAt: _createdAt, updatedAt: _updatedAt,
+      workflowStatus: _wfs, deletedAt: _delAt, deletedBy: _delBy, updatedBy: _updBy,
+      reviewStatus: _rev, hkRegNoStatus: _hkrns, isActive: _active,
+      ...data
+    } = src
+    const clone = await this.create({
+      ...data,
+      slug: `${slug}-copy-${Date.now()}`,
+      workflowStatus: 'DRAFT',
+      reviewStatus: 'DRAFT',
+      hkRegNoStatus: 'PENDING_REVIEW',
+      isActive: false,
+    }, ctx)
+    return clone
+  },
 }
