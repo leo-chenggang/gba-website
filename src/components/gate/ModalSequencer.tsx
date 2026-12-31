@@ -33,17 +33,9 @@ export function useCoBrand(): CoBrandState | null {
 
 type Modal = 'none' | 'gate' | 'goat_blessing'
 
-const GOAT_STORAGE_KEY = 'gy_goat_2027_last_shown_v2'
-
 function canShowGoat(): boolean {
-  if (!isCny2027Active()) return false
-  try {
-    const last = window.localStorage.getItem(GOAT_STORAGE_KEY)
-    if (!last) return true
-    return Date.now() - Number(last) >= 86_400_000
-  } catch {
-    return true
-  }
+  // 每次进入首页都弹（时间窗内）；用户要求不设 24h 频控
+  return isCny2027Active()
 }
 
 export function ModalSequencer({
@@ -65,7 +57,6 @@ export function ModalSequencer({
   // 首次挂载：羊年弹窗优先启动（时间窗 + 24h 频控）
   useEffect(() => {
     if (canShowGoat()) {
-      window.localStorage.setItem(GOAT_STORAGE_KEY, String(Date.now()))
       setNeedGateAfterGoat(!initialUnlocked)
       setModal('goat_blessing')
     } else if (!initialUnlocked) {
