@@ -13,7 +13,10 @@ import { isCny2027Active } from '@/lib/config/festivals'
 
 // ════════════════════════════════════════════════════════════════
 // P3_02 全局弹窗时序状态机：activeModal 只允许 'none' | 'gate' | 'goat_blessing'
-// 铁律：严禁 gate 与 goat 双弹窗并存；未验码硬抑制羊年弹窗
+// 铁律：严禁 gate 与 goat 双弹窗并存。
+// 时序（2026-12-31 调整）：羊年弹窗优先启动（P2_01 首页短动画）——
+//   首次访问无论是否已验码，只要时间窗内 + 24h 频控允许，先弹 5.5s 羊年祝福，
+//   羊年弹窗关闭后：未验码 → 机构码准入 gate；已验码 → 直接进入首页。
 // ════════════════════════════════════════════════════════════════
 
 interface CoBrandState {
@@ -54,17 +57,20 @@ export function ModalSequencer({
   officialPhone: string
   children: ReactNode
 }) {
-  const [modal, setModal] = useState<Modal>(initialUnlocked ? 'none' : 'gate')
+  const [modal, setModal] = useState<Modal>('none')
   const [org, setOrg] = useState<CoBrandState | null>(initialOrg)
+  // 羊年弹窗关闭后是否需要接 gate（未验码时）
+  const [needGateAfterGoat, setNeedGateAfterGoat] = useState(false)
 
-  // 已有会话（RETURNING_VERIFIED）：跳过 gate，按频控判断羊年弹窗
+  // 首次挂载：羊年弹窗优先启动（时间窗 + 24h 频控）
   useEffect(() => {
-    if (initialUnlocked && canShowGoat()) {
-      const t = setTimeout(() => {
-        window.localStorage.setItem(GOAT_STORAGE_KEY, String(Date.now()))
-        setModal('goat_blessing')
-      }, 920)
-      return () => clearTimeout(t)
+    if (canShowGoat()) {
+      window.localStorage.setItem(GOAT_STORAGE_KEY, String(Date.now()))
+      setNeedGateAfterGoat(!initialUnlocked)
+      setModal('goat_blessing')
+    } else if (!initialUnlocked) {
+      // 频控已弹过（24h 内），未验码 → 直接 gate
+      setModal('gate')
     }
   }, [initialUnlocked])
 
@@ -77,6 +83,16 @@ export function ModalSequencer({
     return () => window.removeEventListener('gba:replay-cny', onReplay)
   }, [])
 
+  // 羊年弹窗关闭回调：未验码 → 接 gate；已验码 → 进入首页
+  function handleGoatClose() {
+    if (needGateAfterGoat) {
+      setNeedGateAfterGoat(false)
+      setModal('gate')
+    } else {
+      setModal('none')
+    }
+  }
+
   function handleUnlock(payload: {
     orgName: string
     shortName: string
@@ -87,14 +103,8 @@ export function ModalSequencer({
       shortName: payload.shortName,
       coBrandEnabled: payload.coBrandEnabled,
     })
+    setNeedGateAfterGoat(false)
     setModal('none')
-    // T+920ms 判断唤起羊年弹窗
-    setTimeout(() => {
-      if (canShowGoat()) {
-        window.localStorage.setItem(GOAT_STORAGE_KEY, String(Date.now()))
-        setModal('goat_blessing')
-      }
-    }, 920)
   }
 
   return (
@@ -104,7 +114,7 @@ export function ModalSequencer({
         <InstitutionGateModal officialPhone={officialPhone} onUnlock={handleUnlock} />
       )}
       {modal === 'goat_blessing' && (
-        <Cny2027PopupModal initialActive onClose={() => setModal('none')} />
+        <Cny2027PopupModal initialActive onClose={handleGoatClose} />
       )}
     </CoBrandContext.Provider>
   )

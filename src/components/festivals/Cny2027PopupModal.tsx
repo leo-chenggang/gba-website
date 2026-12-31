@@ -32,15 +32,15 @@ export function Cny2027PopupModal({
     }
     setOpen(true)
 
-    const closeTimer = window.setTimeout(() => setOpen(false), AUTO_CLOSE_MS)
+    const closeTimer = window.setTimeout(close, AUTO_CLOSE_MS)
     const remaining = getCny2027RemainingMs()
     const expiryTimer =
       remaining > 0 && remaining <= 86_400_000
-        ? window.setTimeout(() => setOpen(false), remaining)
+        ? window.setTimeout(close, remaining)
         : undefined
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') close()
     }
     window.addEventListener('keydown', onKeyDown)
 
