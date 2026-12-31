@@ -491,6 +491,8 @@ model ProcurementInquiry {
 
 // 推薦機構名單（B2B2C 轉介溯源：預約/採購表單的「推薦機構」下拉選項，後台可維護）
 model ReferralPartner {
+  // @deprecated 2026-12-31 已由 PartnerOrganization + PartnerAccessCode 取代（单一数据源统一机构码准入）。
+  // 本表保留仅作历史数据/转介溯源兼容，不再作为机构码准入的权威数据源。
   id        Int      @id @default(autoincrement())
   name      String                 // 推薦機構名稱（合作藥房/診所/健康管理公司/代理等）
   code      String?  @unique       // 機構代碼（唯一，前台用戶手動填寫溯源，後台管理；前台不顯示下拉）
@@ -1108,6 +1110,13 @@ model PartnerOrganization {
   contractEnd     DateTime?
   coBrandEnabled  Boolean           @default(false)
   coBrandRoleText String?
+  // ═══ 白标换肤字段（LC-ONE V4.0 联名品牌 + org_code 全站主题）═══
+  brandName       String            @default("")
+  primaryColor    String            @default("#0A2647")
+  accentColor     String            @default("#C9A84C")
+  allowedSkuIds   String?
+  welcomeMessage  String?
+  supportPhone    String?
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
   accessCodes     PartnerAccessCode[]

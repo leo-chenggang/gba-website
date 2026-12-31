@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { getOrgByCode } from '@/lib/org-theme'
 
 export async function POST(req: NextRequest) {
   try {
@@ -15,8 +16,8 @@ export async function POST(req: NextRequest) {
     const referralNameS = String(referralName || '').trim()
     if (!referralOrgS) return NextResponse.json({ error: '请填写机构代码' }, { status: 400 })
     if (referralOrgS.length > 30) return NextResponse.json({ error: '机构代码过长' }, { status: 400 })
-    const partner = await prisma.referralPartner.findUnique({ where: { code: referralOrgS } })
-    if (!partner || !partner.isActive) return NextResponse.json({ error: '机构代码无效，请核对后重新填写' }, { status: 400 })
+    const partner = await getOrgByCode(referralOrgS)
+    if (!partner) return NextResponse.json({ error: '机构代码无效，请核对后重新填写' }, { status: 400 })
 
     await prisma.contactMessage.create({
       data: { name, email: fromEmail, message, referralOrg: referralOrgS || null, referralName: referralNameS || null },

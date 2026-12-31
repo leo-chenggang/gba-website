@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { getOrgByCode } from '@/lib/org-theme'
 import { getClientIp, hashIp } from '@/lib/spam-guard'
 
 // 合作方採購詢價 —— B2B 閉環（內地合作方選購醫美產品/保健品/權益包 → 落庫 → 後台報價）
@@ -47,8 +48,8 @@ export async function POST(req: NextRequest) {
     if (!referralOrgS) return NextResponse.json({ error: '請填寫機構代碼' }, { status: 400 })
     if (referralOrgS.length > 30) return NextResponse.json({ error: '機構代碼過長' }, { status: 400 })
     if (referralNameS.length > 50) return NextResponse.json({ error: '推薦人姓名過長' }, { status: 400 })
-    const partner = await prisma.referralPartner.findUnique({ where: { code: referralOrgS } })
-    if (!partner || !partner.isActive) return NextResponse.json({ error: '機構代碼無效，請核對後重新填寫' }, { status: 400 })
+    const partner = await getOrgByCode(referralOrgS)
+    if (!partner) return NextResponse.json({ error: '機構代碼無效，請核對後重新填寫' }, { status: 400 })
 
     // 限流：同 IP 哈希 1 小時內最多 N 次
     const ipHash = hashIp(getClientIp(req))

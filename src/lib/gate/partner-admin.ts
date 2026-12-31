@@ -205,3 +205,106 @@ export async function kickDevice(deviceId: string, actorId: string): Promise<voi
     })
   })
 }
+
+// ════════════════════════════════════════════════════════════════
+// 机构组织 CRUD（单一数据源 PartnerOrganization，统一管理入口）
+// ════════════════════════════════════════════════════════════════
+
+function safeHex(v: string | null | undefined): string {
+  return /^#[0-9A-Fa-f]{6}$/.test(v || '') ? (v as string) : '#0A2647'
+}
+
+function generateSlug(displayName: string): string {
+  const base = displayName.trim().toLowerCase().replace(/[^a-z0-9]/g, '')
+  return base || `org-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+}
+
+export interface OrgInput {
+  displayName: string
+  shortName?: string
+  slug?: string
+  brandName?: string
+  logoUrl?: string | null
+  primaryColor?: string | null
+  accentColor?: string | null
+  allowedSkuIds?: string | null
+  welcomeMessage?: string | null
+  supportPhone?: string | null
+  coBrandEnabled?: boolean
+  coBrandRoleText?: string | null
+  status?: 'PENDING' | 'ACTIVE' | 'SUSPENDED' | 'TERMINATED'
+}
+
+/** 创建机构组织（slug 唯一；无 code 时待后台发码） */
+export async function createOrg(input: OrgInput, actorId: string): Promise<{ id: string; slug: string }> {
+  const slug = input.slug?.trim() || generateSlug(input.displayName)
+  const org = await prisma.partnerOrganization.create({
+    data: {
+      slug,
+      displayName: input.displayName.trim(),
+      shortName: input.shortName?.trim() || input.displayName.trim(),
+      brandName: input.brandName?.trim() || '',
+      logoUrl: input.logoUrl ?? null,
+      primaryColor: safeHex(input.primaryColor),
+      accentColor: safeHex(input.accentColor),
+      allowedSkuIds: input.allowedSkuIds ?? null,
+      welcomeMessage: input.welcomeMessage ?? null,
+      supportPhone: input.supportPhone ?? null,
+      coBrandEnabled: input.coBrandEnabled ?? true,
+      coBrandRoleText: input.coBrandRoleText ?? '合作机构',
+      status: input.status ?? 'ACTIVE',
+      tier: 'STANDARD',
+    },
+  })
+  await prisma.partnerAccessAuditLog.create({
+    data: { orgId: org.id, event: 'ORG_CREATED', actorType: 'ADMIN', actorId },
+  })
+  return { id: org.id, slug: org.slug }
+}
+
+/** 机构组织列表（含码数/设备数） */
+export async function listOrgs() {
+  return prisma.partnerOrganization.findMany({
+    orderBy: { createdAt: 'desc' },
+    include: {
+      _count: { select: { accessCodes: true, deviceSessions: true } },
+    },
+  })
+}
+
+/** 更新机构组织（白标字段 + 状态） */
+export async function updateOrg(id: string, input: Partial<OrgInput>): Promise<void> {
+  const data: Record<string, unknown> = {}
+  if (input.displayName !== undefined) data.displayName = input.displayName.trim()
+  if (input.shortName !== undefined) data.shortName = input.shortName.trim()
+  if (input.brandName !== undefined) data.brandName = input.brandName.trim()
+  if (input.logoUrl !== undefined) data.logoUrl = input.logoUrl
+  if (input.primaryColor !== undefined) data.primaryColor = safeHex(input.primaryColor)
+  if (input.accentColor !== undefined) data.accentColor = safeHex(input.accentColor)
+  if (input.allowedSkuIds !== undefined) data.allowedSkuIds = input.allowedSkuIds
+  if (input.welcomeMessage !== undefined) data.welcomeMessage = input.welcomeMessage
+  if (input.supportPhone !== undefined) data.supportPhone = input.supportPhone
+  if (input.coBrandEnabled !== undefined) data.coBrandEnabled = input.coBrandEnabled
+  if (input.coBrandRoleText !== undefined) data.coBrandRoleText = input.coBrandRoleText
+  if (input.status !== undefined) data.status = input.status
+  await prisma.partnerOrganization.update({ where: { id }, data })
+}
+
+/** 删除机构组织（级联删除码/会话；auditLogs SetNull） */
+export async function deleteOrg(id: string, actorId: string): Promise<void> {
+  await prisma.partnerAccessAuditLog.create({
+    data: { orgId: id, event: 'ORG_DELETED', actorType: 'ADMIN', actorId },
+  })
+  await prisma.partnerOrganization.delete({ where: { id } })
+}
+
+/** 机构码列表（某机构下；脱敏仅 codeLast4/codePrefix/type/status/设备数） */
+export async function listCodes(orgId: string) {
+  return prisma.partnerAccessCode.findMany({
+    where: { orgId },
+    orderBy: { createdAt: 'desc' },
+    include: {
+      _count: { select: { deviceSessions: true } },
+    },
+  })
+}

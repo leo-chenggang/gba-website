@@ -160,7 +160,7 @@ export async function POST(req: NextRequest): Promise<Response> {
     if (!org) {
       return new Response(sse('error', { code: 'ORG_REQUIRED', message: '请先绑定机构管理码后再使用药学协作服务' }), { status: 403, headers: SSE_HEADERS })
     }
-    orgCode = org.code
+    orgCode = cookieStore.get('org_code')?.value ?? null
   }
 
   // 3. 前置确定性熔断（0ms，不调 LLM，直推 120/999）

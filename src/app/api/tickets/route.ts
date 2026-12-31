@@ -41,8 +41,8 @@ export async function POST(req: NextRequest) {
     if (!org) {
       return NextResponse.json({ error: '请先绑定机构管理码' }, { status: 403 })
     }
-    orgCode = org.code
-    orgNameSnapshot = org.name
+    orgCode = cookieStore.get('org_code')?.value ?? null
+    orgNameSnapshot = org.displayName
   } else {
     orgCode = 'DOCTOR_PORTAL'
   }
