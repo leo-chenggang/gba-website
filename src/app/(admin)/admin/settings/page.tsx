@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import ImageUploader from '@/components/ui/ImageUploader'
+import TwoFactorManager from '@/components/admin/TwoFactorManager'
 
 interface Settings {
   siteName: string
@@ -192,6 +193,8 @@ export default function SettingsPage() {
         </div>
 
       </form>
+
+      <TwoFactorManager />
     </div>
   )
 }

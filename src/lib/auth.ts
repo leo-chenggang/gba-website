@@ -96,7 +96,7 @@ export function signAdminUserToken(user: {
 export async function validateAdminUser(
   email: string,
   password: string
-): Promise<{ ok: boolean; user?: { id: string; email: string; role: string; tokenVersion: number } }> {
+): Promise<{ ok: boolean; user?: { id: string; email: string; role: string; tokenVersion: number; totpEnabled: boolean; totpSecretEnc: string | null } }> {
   const user = await prisma.adminUser.findUnique({ where: { email } })
   if (!user || !user.isActive) return { ok: false }
   if (user.lockedUntil && user.lockedUntil > new Date()) return { ok: false }
@@ -109,7 +109,7 @@ export async function validateAdminUser(
   if (user.failedAttempts > 0) {
     await prisma.adminUser.update({ where: { id: user.id }, data: { failedAttempts: 0, lockedUntil: null } })
   }
-  return { ok: true, user: { id: user.id, email: user.email, role: user.role, tokenVersion: user.tokenVersion } }
+  return { ok: true, user: { id: user.id, email: user.email, role: user.role, tokenVersion: user.tokenVersion, totpEnabled: user.totpEnabled, totpSecretEnc: user.totpSecretEnc } }
 }
 
 export { SESSION_COOKIE }

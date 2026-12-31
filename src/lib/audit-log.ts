@@ -23,6 +23,8 @@ export type AuditAction =
   | 'BATCH_DEACTIVATE'
   | 'BATCH_SOFT_DELETE'
   | 'BATCH_RESTORE'
+  | '2FA_ENABLE'
+  | '2FA_DISABLE'
 
 export async function writeAdminAuditLog(p: {
   requestId: string
