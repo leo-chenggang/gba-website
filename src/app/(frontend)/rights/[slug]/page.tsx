@@ -1,8 +1,11 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cookies } from 'next/headers'
+import type { Metadata } from 'next'
 import prisma from '@/lib/prisma'
 import { getOrgByCode, parseAllowedSkuIds } from '@/lib/org-theme'
+import { buildAlternates, excerpt } from '@/lib/seo/metadata'
+import JsonLd from '@/components/seo/JsonLd'
 import ClinicalInfoTabs from '@/components/frontend/ClinicalInfoTabs'
 import LangSwitcher from '@/components/frontend/LangSwitcher'
 import RightsHero from '@/components/frontend/RightsHero'
@@ -15,6 +18,47 @@ import {
 import SkuAskChips from '@/components/pharmacy/SkuAskChips'
 
 export const revalidate = 60
+
+// 06 §一/§五：动态 generateMetadata + Drug/Product JSON-LD（GEO 关键）
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const family = await prisma.drugFamily.findUnique({
+    where: { slug },
+    select: {
+      isActive: true,
+      genericName: true,
+      hkBrandName: true,
+      mainlandBrand: true,
+      diseaseCategory: true,
+      indication: true,
+      hkRegNoStatus: true,
+      regNos: true,
+      legalClass: true,
+      isOriginator: true,
+      imageUrl: true,
+    },
+  })
+  if (!family || !family.isActive) {
+    return { title: '权益包方案 | 港壹医' }
+  }
+
+  const verified = family.hkRegNoStatus === 'VERIFIED'
+  const desc = excerpt(
+    `${family.genericName}（${family.hkBrandName}）跨境慢病权益包。${family.indication ? `适应症：${family.indication}。` : ''}${verified && family.regNos ? `香港注册号 ${family.regNos} 已核验。` : ''}`,
+    155,
+  )
+
+  return {
+    title: `${family.genericName} 权益包方案 - 港版 ${family.hkBrandName} | 港壹医`,
+    description: desc,
+    alternates: buildAlternates(`/rights/${slug}`),
+    openGraph: {
+      title: `${family.hkBrandName} 权益包方案 | 港壹医`,
+      description: desc,
+      images: family.imageUrl ? [family.imageUrl] : undefined,
+    },
+  }
+}
 
 // 乐普 ER1 心口贴固定信息（xmm-015 第四章）
 const er1 = {
