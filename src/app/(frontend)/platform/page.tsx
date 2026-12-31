@@ -85,7 +85,7 @@ export default async function PlatformPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[var(--brand-navy)] via-[#0d3060] to-[#123a6b] text-white py-20 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] via-brand-navy-soft to-[#123a6b] text-white py-20 relative overflow-hidden">
         <div className="absolute right-[-120px] top-[-120px] w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(201,168,76,.25),transparent_70%)]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <p className="text-sm font-bold tracking-[2px] text-[var(--brand-gold)] uppercase mb-3">立足香港 佈局灣區 聯通世界</p>
@@ -263,7 +263,7 @@ export default async function PlatformPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white">
+      <section className="py-16 bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-bold">攜手同行 · 共創大灣區生命科技美好未來</h2>
           <div className="mt-8 flex flex-wrap justify-center gap-4">

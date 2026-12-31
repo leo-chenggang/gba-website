@@ -113,7 +113,7 @@ export default function ProductSearch() {
               onKeyDown={handleKeyDown}
               onFocus={() => query.length >= 1 && results.length > 0 && setOpen(true)}
               placeholder="搜尋產品，例如：膽固醇、益生菌、Panadol..."
-              className="w-full pl-12 pr-12 py-4 rounded-xl border-2 border-gray-200 focus:border-[#1E6FBF] focus:ring-4 focus:ring-[#1E6FBF]/10 outline-none text-gray-800 placeholder-gray-400 bg-white shadow-sm transition-all text-lg"
+              className="w-full pl-12 pr-12 py-4 rounded-xl border-2 border-gray-200 focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 outline-none text-gray-800 placeholder-gray-400 bg-white shadow-sm transition-all text-lg"
             />
             {query && (
               <button
@@ -175,7 +175,7 @@ export default function ProductSearch() {
                     <div
                       key={r.id}
                       className={`px-4 py-3 border-b border-gray-50 last:border-b-0 cursor-pointer transition-colors ${
-                        idx === selectedIdx ? 'bg-[#1E6FBF]/5' : 'hover:bg-gray-50'
+                        idx === selectedIdx ? 'bg-brand-blue/5' : 'hover:bg-gray-50'
                       }`}
                       onMouseEnter={() => setSelectedIdx(idx)}
                       onClick={() => setOpen(false)}

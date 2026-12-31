@@ -41,7 +41,7 @@ export default function AnchorSubNav() {
   }
 
   return (
-    <div className={`sticky top-0 z-40 bg-[#0D2B4E]/95 backdrop-blur border-b border-white/10 transition-all duration-300 ${visible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+    <div className={`sticky top-0 z-40 bg-brand-navy-deep/95 backdrop-blur border-b border-white/10 transition-all duration-300 ${visible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex gap-1.5 overflow-x-auto scrollbar-hide">
         {ANCHORS.map((a) => (
           <button
@@ -49,7 +49,7 @@ export default function AnchorSubNav() {
             onClick={() => scrollTo(a.id)}
             className={`px-4 py-1.5 text-sm rounded-full font-semibold shrink-0 transition-colors ${
               active === a.id
-                ? 'bg-[#00A896] text-white'
+                ? 'bg-clinical-teal-bright text-white'
                 : 'text-white/70 hover:text-white hover:bg-white/10'
             }`}
           >

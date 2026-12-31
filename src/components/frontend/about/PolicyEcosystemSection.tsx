@@ -26,18 +26,18 @@ export default function PolicyEcosystemSection({ policyPoints }: { policyPoints?
     <section className="py-20 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-sm font-bold tracking-[2px] text-[#00A896] uppercase">政策背景与生态合作</p>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#0D2B4E] mt-2">顺应国家战略 · 布局湾区生态</h2>
+          <p className="text-sm font-bold tracking-[2px] text-clinical-teal-bright uppercase">政策背景与生态合作</p>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-brand-navy-deep mt-2">顺应国家战略 · 布局湾区生态</h2>
         </div>
 
         {/* 三大政策支柱 */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           {p.map((item, i) => (
             <div key={i} className="bg-[#F4F9F8] border border-gray-100 rounded-2xl p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
-              <div className="w-10 h-10 rounded-full bg-[#0D2B4E] text-[var(--brand-gold)] font-bold flex items-center justify-center text-sm mb-4">
+              <div className="w-10 h-10 rounded-full bg-brand-navy-deep text-[var(--brand-gold)] font-bold flex items-center justify-center text-sm mb-4">
                 {String(i + 1).padStart(2, '0')}
               </div>
-              <h3 className="font-bold text-[#0D2B4E]">{item.title}</h3>
+              <h3 className="font-bold text-brand-navy-deep">{item.title}</h3>
               <p className="text-sm text-gray-600 mt-2.5 leading-relaxed">{item.desc}</p>
             </div>
           ))}
@@ -45,13 +45,13 @@ export default function PolicyEcosystemSection({ policyPoints }: { policyPoints?
 
         {/* 合作里程碑时间轴 */}
         <div className="max-w-4xl mx-auto">
-          <h3 className="text-center font-bold text-[#0D2B4E] mb-8">合作里程碑</h3>
-          <div className="relative border-l-2 border-[#00A896]/30 pl-8 space-y-10 ml-4">
+          <h3 className="text-center font-bold text-brand-navy-deep mb-8">合作里程碑</h3>
+          <div className="relative border-l-2 border-clinical-teal-bright/30 pl-8 space-y-10 ml-4">
             {MILESTONES.map((m) => (
               <div key={m.date} className="relative">
-                <span className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-[#00A896] border-4 border-[#F4F9F8]" />
-                <p className="text-sm font-bold text-[#00A896]">{m.date}</p>
-                <h4 className="font-bold text-[#0D2B4E] mt-1">{m.title}</h4>
+                <span className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-clinical-teal-bright border-4 border-[#F4F9F8]" />
+                <p className="text-sm font-bold text-clinical-teal-bright">{m.date}</p>
+                <h4 className="font-bold text-brand-navy-deep mt-1">{m.title}</h4>
                 <p className="text-sm text-gray-600 mt-1.5 leading-relaxed">{m.desc}</p>
               </div>
             ))}
@@ -59,7 +59,7 @@ export default function PolicyEcosystemSection({ policyPoints }: { policyPoints?
         </div>
 
         {/* B2B2C 生态合作 */}
-        <div className="mt-14 bg-gradient-to-br from-[#0D2B4E] to-[#144d7c] rounded-2xl p-8 text-center">
+        <div className="mt-14 bg-gradient-to-br from-brand-navy-deep to-[#144d7c] rounded-2xl p-8 text-center">
           <h3 className="text-xl font-bold text-white">B2B2C 生态合作</h3>
           <p className="text-sm text-[#cfe0f2] mt-3 max-w-2xl mx-auto">
             面向保险、健康险、中高端医康养服务机构，提供专属渠道页、权益包兑换码、客户转介跟踪与分润结算。

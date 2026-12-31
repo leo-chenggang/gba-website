@@ -103,10 +103,10 @@ export default function AiEvalAdminPage() {
 
       {/* 操作按钮 */}
       <div className="flex flex-wrap gap-3 mb-6">
-        <button onClick={runEval} disabled={running} className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] disabled:opacity-60">
+        <button onClick={runEval} disabled={running} className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft disabled:opacity-60">
           <Play className="w-4 h-4" />{running ? '评测执行中…' : '一键回归评测'}
         </button>
-        <button onClick={rebuild} disabled={rebuilding} className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#0A2647] border border-[#0A2647]/20 text-sm font-semibold rounded-lg hover:bg-gray-50 disabled:opacity-60">
+        <button onClick={rebuild} disabled={rebuilding} className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-brand-navy border border-brand-navy/20 text-sm font-semibold rounded-lg hover:bg-gray-50 disabled:opacity-60">
           <RefreshCw className="w-4 h-4" />{rebuilding ? '重建中…' : '全量重建索引'}
         </button>
       </div>
@@ -120,7 +120,7 @@ export default function AiEvalAdminPage() {
         <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
           <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
             <h3 className="font-semibold text-gray-800">评测回归结果</h3>
-            <span className="text-sm font-bold text-[#0A2647]">
+            <span className="text-sm font-bold text-brand-navy">
               总通过率 {evalResult.passRate ?? 0}%（{evalResult.totalPassed}/{evalResult.total}）
             </span>
           </div>

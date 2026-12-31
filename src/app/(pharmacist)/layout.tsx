@@ -28,7 +28,7 @@ function PharmacistShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#F8FAFB] flex">
       {/* 深绿侧边栏 */}
-      <aside className="w-60 shrink-0 bg-[#064E3B] text-white flex flex-col">
+      <aside className="w-60 shrink-0 bg-pharmacist-deep text-white flex flex-col">
         <div className="px-5 py-5 border-b border-white/10">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-6 h-6 text-[#34D399]" />

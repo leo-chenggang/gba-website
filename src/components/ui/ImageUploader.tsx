@@ -85,7 +85,7 @@ export default function ImageUploader({
         onClick={() => !uploading && inputRef.current?.click()}
         className={`
           relative w-full rounded-lg border-2 border-dashed transition-colors cursor-pointer
-          ${uploading ? 'border-blue-300 bg-blue-50' : 'border-gray-200 hover:border-[#0A2647] bg-gray-50 hover:bg-gray-100'}
+          ${uploading ? 'border-blue-300 bg-blue-50' : 'border-gray-200 hover:border-brand-navy bg-gray-50 hover:bg-gray-100'}
           ${displayUrl ? 'h-48' : 'h-32'}
         `}
       >
@@ -120,7 +120,7 @@ export default function ImageUploader({
         {/* 上传中遮罩 */}
         {uploading && (
           <div className="absolute inset-0 rounded-lg bg-white/80 flex flex-col items-center justify-center gap-2">
-            <div className="w-6 h-6 border-2 border-[#0A2647] border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-brand-navy border-t-transparent rounded-full animate-spin" />
             <p className="text-sm text-gray-500">上传中...</p>
           </div>
         )}
@@ -133,7 +133,7 @@ export default function ImageUploader({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="或直接粘贴图片 URL"
-          className="flex-1 px-3 py-1.5 border border-gray-200 rounded-lg text-xs text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+          className="flex-1 px-3 py-1.5 border border-gray-200 rounded-lg text-xs text-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-navy"
         />
         {value && (
           <button

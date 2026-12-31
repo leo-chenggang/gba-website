@@ -91,7 +91,7 @@ export default function PairingsAdminPage() {
 
   const input = (v: string, onChange: (s: string) => void, ph?: string) => (
     <input value={v} onChange={(e) => onChange(e.target.value)} placeholder={ph}
-      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
   )
 
   return (
@@ -130,10 +130,10 @@ export default function PairingsAdminPage() {
           <div><label className="block text-xs text-gray-500 mb-1">排序</label>
             <input type="number" min={0} value={addForm.sortOrder}
               onChange={(e) => setAF('sortOrder', parseInt(e.target.value) || 0)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
         </div>
         <button type="submit" disabled={saving}
-          className="px-4 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-50">
+          className="px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-50">
           {saving ? '添加中...' : '+ 添加配对条目'}
         </button>
       </form>
@@ -190,7 +190,7 @@ export default function PairingsAdminPage() {
                           </div>
                           <div className="flex gap-3">
                             <button onClick={handleEditSave} disabled={editSaving}
-                              className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] disabled:opacity-60">
+                              className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft disabled:opacity-60">
                               {editSaving ? '保存中...' : '保存'}</button>
                             <button onClick={() => { setEditId(null); setEditForm(null) }}
                               className="px-5 py-2 bg-gray-100 text-gray-600 text-sm font-semibold rounded-lg hover:bg-gray-200">取消</button>
@@ -201,7 +201,7 @@ export default function PairingsAdminPage() {
                   ) : (
                     <tr key={item.id} className="hover:bg-gray-50 transition-colors">
                       <td className="px-4 py-3">
-                        <span className="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-[#C9A84C]/15 text-[#0A2647]">{item.topic}</span>
+                        <span className="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-brand-gold/15 text-brand-navy">{item.topic}</span>
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-medium text-gray-800">{item.drugBrand}</p>
@@ -216,7 +216,7 @@ export default function PairingsAdminPage() {
                       </td>
                       <td className="px-4 py-3 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <button onClick={() => { setEditId(item.id); setEditForm({ ...item }) }} className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5">编辑</button>
+                          <button onClick={() => { setEditId(item.id); setEditForm({ ...item }) }} className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5">编辑</button>
                           <button onClick={() => handleToggle(item)} className="px-3 py-1.5 text-xs font-medium text-gray-500 border border-gray-200 rounded-lg hover:bg-gray-100">{item.isActive ? '禁用' : '启用'}</button>
                           <button onClick={() => handleDelete(item.id)} className="px-3 py-1.5 text-xs font-medium text-red-500 border border-red-200 rounded-lg hover:bg-red-50">删除</button>
                         </div>

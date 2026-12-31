@@ -22,7 +22,7 @@ export default function VisualPackingList({ items, total }: { items: PackItem[];
   return (
     <div className="bg-white/80 rounded-2xl border border-gray-100 p-4">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs font-bold tracking-[1px] text-[#0E7C7B] uppercase">What's in the bundle</p>
+        <p className="text-xs font-bold tracking-[1px] text-clinical-teal uppercase">What's in the bundle</p>
         <span className="text-xs text-gray-400">共 {total} 款配对产品</span>
       </div>
       <div className="flex flex-wrap gap-3">
@@ -32,7 +32,7 @@ export default function VisualPackingList({ items, total }: { items: PackItem[];
             <a
               key={`${it.name}-${i}`}
               href={it.anchorId ? `#${it.anchorId}` : undefined}
-              className="flex items-center gap-2.5 min-w-[180px] max-w-[240px] bg-[#F6F8FA] rounded-xl border border-gray-100 p-2 hover:border-[#0E7C7B] transition-colors group"
+              className="flex items-center gap-2.5 min-w-[180px] max-w-[240px] bg-[#F6F8FA] rounded-xl border border-gray-100 p-2 hover:border-clinical-teal transition-colors group"
             >
               {/* 64×64 缩略图 */}
               <div className="w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-white border border-gray-100 flex items-center justify-center">
@@ -47,7 +47,7 @@ export default function VisualPackingList({ items, total }: { items: PackItem[];
               </div>
               {/* 名称 + 信息 */}
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#0F2D52] truncate leading-tight">{it.name}</p>
+                <p className="text-xs font-semibold text-clinical-navy truncate leading-tight">{it.name}</p>
                 {it.hkRegNo && <p className="text-[10px] text-gray-400 mt-0.5">{it.hkRegNo}</p>}
                 <div className="flex items-center gap-1.5 mt-1">
                   <span className="text-[9px] px-1.5 py-0.5 rounded font-semibold" style={{ color: meta.color, background: meta.bg }}>{meta.label}</span>

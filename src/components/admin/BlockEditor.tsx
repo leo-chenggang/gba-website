@@ -72,7 +72,7 @@ export default function BlockEditor({ value, onChange }: { value: ContentBlock[]
       {value.map((b, i) => (
         <div key={i} className="border border-gray-200 rounded-xl p-3 bg-white">
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2 py-0.5 bg-[#F4F7FB] text-[#0F2D52] text-xs font-bold rounded">{TYPE_LABEL[b.type] || b.type}</span>
+            <span className="px-2 py-0.5 bg-[#F4F7FB] text-clinical-navy text-xs font-bold rounded">{TYPE_LABEL[b.type] || b.type}</span>
             <div className="ml-auto flex gap-1">
               <button type="button" onClick={() => move(i, -1)} className="px-2 py-1 text-xs text-gray-500 hover:bg-gray-100 rounded" title="上移">↑</button>
               <button type="button" onClick={() => move(i, 1)} className="px-2 py-1 text-xs text-gray-500 hover:bg-gray-100 rounded" title="下移">↓</button>
@@ -94,7 +94,7 @@ export default function BlockEditor({ value, onChange }: { value: ContentBlock[]
 
       {/* 添加块菜单 */}
       <div className="relative">
-        <button type="button" onClick={() => setShowMenu(!showMenu)} className="w-full py-2.5 border-2 border-dashed border-[#0E7C7B]/40 text-[#0E7C7B] text-sm font-semibold rounded-xl hover:bg-[#F0F9F8] transition-colors">
+        <button type="button" onClick={() => setShowMenu(!showMenu)} className="w-full py-2.5 border-2 border-dashed border-clinical-teal/40 text-clinical-teal text-sm font-semibold rounded-xl hover:bg-[#F0F9F8] transition-colors">
           + 添加内容块
         </button>
         {showMenu && (
@@ -120,7 +120,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   )
 }
 
-const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E7C7B]'
+const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-clinical-teal'
 
 // 行分隔文本 → 结构化（用于 gallery/timeline/faq/references）
 function linesToItems(text: string): { [k: string]: string }[] {

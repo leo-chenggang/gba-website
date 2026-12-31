@@ -25,7 +25,7 @@ export default function InlineImageInserter({ onInsert }: { onInsert: (url: stri
   return (
     <div className="flex items-center gap-2">
       <label className={`px-3 py-1.5 text-xs rounded-lg cursor-pointer transition-colors ${
-        uploading ? 'bg-gray-300 text-gray-500' : 'bg-[#0A2647] text-white hover:bg-[#0d3060]'
+        uploading ? 'bg-gray-300 text-gray-500' : 'bg-brand-navy text-white hover:bg-brand-navy-soft'
       }`}>
         {uploading ? '上传中...' : '📤 上传图片'}
         <input ref={fileRef} type="file" accept="image/*,application/pdf" className="hidden" onChange={handleUpload} disabled={uploading} />

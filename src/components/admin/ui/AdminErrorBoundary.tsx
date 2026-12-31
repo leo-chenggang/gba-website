@@ -74,7 +74,7 @@ export class AdminErrorBoundary extends Component<
         <button
           type="button"
           onClick={this.handleRetry}
-          className="rounded-lg bg-[#0A2647] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#C9A84C]"
+          className="rounded-lg bg-brand-navy px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-gold"
         >
           重試
         </button>

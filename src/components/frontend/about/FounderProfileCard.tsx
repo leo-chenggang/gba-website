@@ -25,12 +25,12 @@ export default function FounderProfileCard({
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
           <div className="grid md:grid-cols-5">
             {/* 左：人物 */}
-            <div className="md:col-span-2 bg-gradient-to-br from-[#0D2B4E] to-[#144d7c] text-white p-8 flex flex-col justify-center">
+            <div className="md:col-span-2 bg-gradient-to-br from-brand-navy-deep to-[#144d7c] text-white p-8 flex flex-col justify-center">
               <p className="text-xs font-bold tracking-[2px] text-[var(--brand-gold)] uppercase">创办人 · 医务总监</p>
               <h2 className="text-2xl font-extrabold mt-3">{name || '刘信通医生'}</h2>
               <p className="text-sm text-[#cfe0f2] mt-2">港壹医平台 · 广州南沙信兴互联网医院</p>
               <div className="mt-6 flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-[#00A896]/20 border border-[#00A896]/40 flex items-center justify-center text-[#00A896] font-bold text-lg">
+                <div className="w-12 h-12 rounded-full bg-clinical-teal-bright/20 border border-clinical-teal-bright/40 flex items-center justify-center text-clinical-teal-bright font-bold text-lg">
                   刘
                 </div>
                 <p className="text-xs text-[#cfe0f2] leading-relaxed">双牌照医生<br />香港 + 内地执业</p>
@@ -43,10 +43,10 @@ export default function FounderProfileCard({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {b.map((badge, i) => (
                   <div key={i} className="flex items-start gap-2 bg-[#F4F9F8] rounded-lg px-3 py-2.5">
-                    <span className="w-5 h-5 rounded-full bg-[#00A896] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-clinical-teal-bright text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       {String(i + 1)}
                     </span>
-                    <span className="text-sm text-[#0D2B4E] leading-snug">{badge}</span>
+                    <span className="text-sm text-brand-navy-deep leading-snug">{badge}</span>
                   </div>
                 ))}
               </div>
@@ -54,10 +54,10 @@ export default function FounderProfileCard({
           </div>
           {/* 理念引用块 */}
           <div className="border-t border-gray-100 px-8 py-6 bg-[#F4F9F8]/50">
-            <p className="text-[#0D2B4E] leading-relaxed italic">
-              <span className="text-[#00A896] font-bold not-italic">「</span>
+            <p className="text-brand-navy-deep leading-relaxed italic">
+              <span className="text-clinical-teal-bright font-bold not-italic">「</span>
               {intro || DEFAULT_INTRO}
-              <span className="text-[#00A896] font-bold not-italic">」</span>
+              <span className="text-clinical-teal-bright font-bold not-italic">」</span>
             </p>
           </div>
         </div>

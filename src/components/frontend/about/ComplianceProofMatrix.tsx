@@ -32,25 +32,25 @@ export default function ComplianceProofMatrix() {
     <section id="compliance" className="py-20 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-sm font-bold tracking-[2px] text-[#00A896] uppercase">四层合规资质</p>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#0D2B4E] mt-2">合规基座 · 权威证照</h2>
+          <p className="text-sm font-bold tracking-[2px] text-clinical-teal-bright uppercase">四层合规资质</p>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-brand-navy-deep mt-2">合规基座 · 权威证照</h2>
           <p className="text-gray-500 mt-3 max-w-2xl mx-auto">每一环节都有牌照、可查证、有法条依据，构建可验证的跨境医疗信任。</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {COMPLIANCE.map((c) => (
-            <div key={c.no} className="bg-[#F4F9F8] border border-gray-100 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg hover:border-[#00A896]/40 transition-all duration-300">
+            <div key={c.no} className="bg-[#F4F9F8] border border-gray-100 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg hover:border-clinical-teal-bright/40 transition-all duration-300">
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-2xl">{c.icon}</span>
                 <div>
-                  <p className="text-xs font-bold text-[#00A896]">{c.no}</p>
-                  <h3 className="font-bold text-[#0D2B4E]">{c.title}</h3>
+                  <p className="text-xs font-bold text-clinical-teal-bright">{c.no}</p>
+                  <h3 className="font-bold text-brand-navy-deep">{c.title}</h3>
                 </div>
               </div>
               <ul className="space-y-2">
                 {c.points.map((p) => (
                   <li key={p} className="text-sm text-gray-600 flex gap-2 leading-relaxed">
-                    <span className="text-[#00A896] font-bold shrink-0">✓</span>{p}
+                    <span className="text-clinical-teal-bright font-bold shrink-0">✓</span>{p}
                   </li>
                 ))}
               </ul>
@@ -59,7 +59,7 @@ export default function ComplianceProofMatrix() {
         </div>
 
         {/* 证照画廊入口 */}
-        <div className="mt-10 bg-gradient-to-br from-[#0D2B4E] to-[#144d7c] rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-10 bg-gradient-to-br from-brand-navy-deep to-[#144d7c] rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="text-xl font-bold text-white">权威证照 · 高清脱敏核验</h3>
             <p className="text-sm text-[#cfe0f2] mt-2 max-w-xl">
@@ -68,7 +68,7 @@ export default function ComplianceProofMatrix() {
           </div>
           <Link
             href="/about/compliance-credentials"
-            className="shrink-0 px-6 py-3 bg-[#00A896] text-white font-bold rounded-xl hover:bg-[#009184] transition-colors"
+            className="shrink-0 px-6 py-3 bg-clinical-teal-bright text-white font-bold rounded-xl hover:bg-[#009184] transition-colors"
           >
             查看全部证照
           </Link>

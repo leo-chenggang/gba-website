@@ -1,7 +1,7 @@
 export default function DataSecurityPage() {
   return (
     <div>
-      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white py-16">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold mb-3">数据安全</h1>
           <p className="text-gray-300">您的数据安全是我们的首要任务</p>

@@ -115,7 +115,7 @@ export function FormDrawer({
       >
         {/* 標題列 */}
         <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-5 py-4">
-          <h2 className="text-base font-semibold text-[#0A2647]">{title}</h2>
+          <h2 className="text-base font-semibold text-brand-navy">{title}</h2>
           <button
             type="button"
             onClick={requestClose}

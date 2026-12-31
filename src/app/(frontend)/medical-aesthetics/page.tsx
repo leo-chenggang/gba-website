@@ -61,7 +61,7 @@ export default async function MedicalAestheticsPage() {
   ])
 
   const sectionTitle = 'text-3xl sm:text-4xl font-bold text-[#201A18] mb-3'
-  const sectionSub = 'text-sm text-[#A65A6A] tracking-[0.2em] uppercase mb-1'
+  const sectionSub = 'text-sm text-aesthetics-rose tracking-[0.2em] uppercase mb-1'
 
   return (
     <>
@@ -75,23 +75,23 @@ export default async function MedicalAestheticsPage() {
       {/* ② Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#F3E6E4] via-[#F7F2EC] to-[#F7F2EC]">
         {/* 柔和裝飾光斑 */}
-        <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-[#A65A6A]/10 blur-3xl" />
-        <div className="pointer-events-none absolute top-40 -left-24 w-72 h-72 rounded-full bg-[#C9A84C]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-aesthetics-rose/10 blur-3xl" />
+        <div className="pointer-events-none absolute top-40 -left-24 w-72 h-72 rounded-full bg-brand-gold/15 blur-3xl" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="max-w-2xl">
-            <p className="text-sm tracking-[0.35em] text-[#A65A6A] uppercase mb-5">KEE Medical Center</p>
+            <p className="text-sm tracking-[0.35em] text-aesthetics-rose uppercase mb-5">KEE Medical Center</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#201A18] leading-tight mb-6" style={SERIF}>
-              臻萃醫美<br /><span className="text-[#A65A6A]">全科守護</span>
+              臻萃醫美<br /><span className="text-aesthetics-rose">全科守護</span>
             </h1>
             <p className="text-base sm:text-lg text-[#5C4A44] leading-relaxed mb-8">
               集醫療門診、醫學美容、生活美容及保健養生於一體，於香港上環核心地段，為您打造一站式健康美學據點。
             </p>
             <div className="flex flex-wrap gap-4">
-              <a href="#appointment" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#A65A6A] text-white text-sm font-semibold hover:bg-[#8E4A59] transition-colors shadow-lg shadow-[#A65A6A]/25">
+              <a href="#appointment" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-aesthetics-rose text-white text-sm font-semibold hover:bg-[#8E4A59] transition-colors shadow-lg shadow-aesthetics-rose/25">
                 預約諮詢 <ArrowDown className="w-4 h-4" />
               </a>
-              <a href="#services" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-[#A65A6A]/40 text-[#A65A6A] text-sm font-semibold hover:bg-[#A65A6A]/5 transition-colors">
+              <a href="#services" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-aesthetics-rose/40 text-aesthetics-rose text-sm font-semibold hover:bg-aesthetics-rose/5 transition-colors">
                 探索服務
               </a>
             </div>
@@ -99,9 +99,9 @@ export default async function MedicalAestheticsPage() {
 
           {/* 信任標記 */}
           <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-sm text-[#5C4A44]">
-            <span className="inline-flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#A65A6A]" /> 持牌醫療團隊</span>
-            <span className="inline-flex items-center gap-2"><Gem className="w-4 h-4 text-[#C9A84C]" /> 高端注射及儀器</span>
-            <span className="inline-flex items-center gap-2"><Heart className="w-4 h-4 text-[#A65A6A]" /> 女性專屬美學</span>
+            <span className="inline-flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-aesthetics-rose" /> 持牌醫療團隊</span>
+            <span className="inline-flex items-center gap-2"><Gem className="w-4 h-4 text-brand-gold" /> 高端注射及儀器</span>
+            <span className="inline-flex items-center gap-2"><Heart className="w-4 h-4 text-aesthetics-rose" /> 女性專屬美學</span>
           </div>
         </div>
       </section>
@@ -123,19 +123,19 @@ export default async function MedicalAestheticsPage() {
                   { k: '上環信德', v: '核心地段' },
                 ].map((s) => (
                   <div key={s.k} className="bg-white rounded-2xl p-5 text-center border border-[#E5D8D2]">
-                    <p className="text-xl font-bold text-[#A65A6A]" style={SERIF}>{s.k}</p>
+                    <p className="text-xl font-bold text-aesthetics-rose" style={SERIF}>{s.k}</p>
                     <p className="text-xs text-[#A89B94] mt-1">{s.v}</p>
                   </div>
                 ))}
               </div>
             </div>
             <div className="rounded-3xl bg-gradient-to-br from-[#3A1F26] to-[#5C2E39] p-10 text-[#F5E8DC] shadow-xl">
-              <p className="text-xs tracking-[0.25em] text-[#C9A84C] uppercase mb-4">Coming Soon</p>
+              <p className="text-xs tracking-[0.25em] text-brand-gold uppercase mb-4">Coming Soon</p>
               <h3 className="text-2xl font-bold mb-6" style={SERIF}>旗艦空間即將啟幕</h3>
               <ul className="space-y-4 text-sm">
                 {['醫療門診 · 全科診症', '醫學美容 · 注射及儀器', '生活美容 · 深層護理', '保健養生 · 內在調理'].map((t) => (
                   <li key={t} className="flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-[#C9A84C] shrink-0" />{t}
+                    <span className="w-2 h-2 rounded-full bg-brand-gold shrink-0" />{t}
                   </li>
                 ))}
               </ul>
@@ -155,12 +155,12 @@ export default async function MedicalAestheticsPage() {
             {services.map((s) => {
               const Icon = SERVICE_ICONS[s.icon || ''] || Sparkles
               return (
-                <div key={s.key} className="group bg-[#FBF7F2] rounded-2xl p-7 border border-[#E5D8D2] hover:shadow-lg hover:border-[#A65A6A]/30 transition-all">
-                  <div className="w-14 h-14 rounded-2xl bg-[#A65A6A]/10 flex items-center justify-center mb-5 group-hover:bg-[#A65A6A] transition-colors">
-                    <Icon className="w-7 h-7 text-[#A65A6A] group-hover:text-white transition-colors" />
+                <div key={s.key} className="group bg-[#FBF7F2] rounded-2xl p-7 border border-[#E5D8D2] hover:shadow-lg hover:border-aesthetics-rose/30 transition-all">
+                  <div className="w-14 h-14 rounded-2xl bg-aesthetics-rose/10 flex items-center justify-center mb-5 group-hover:bg-aesthetics-rose transition-colors">
+                    <Icon className="w-7 h-7 text-aesthetics-rose group-hover:text-white transition-colors" />
                   </div>
                   <h3 className="text-lg font-bold text-[#201A18] mb-1">{s.title}</h3>
-                  {s.titleEn && <p className="text-xs text-[#C9A84C] uppercase tracking-wide mb-3">{s.titleEn}</p>}
+                  {s.titleEn && <p className="text-xs text-brand-gold uppercase tracking-wide mb-3">{s.titleEn}</p>}
                   <p className="text-sm text-[#5C4A44] leading-relaxed">{s.description}</p>
                 </div>
               )
@@ -178,14 +178,14 @@ export default async function MedicalAestheticsPage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {products.map((p) => (
-              <div key={p.id} className="bg-white rounded-2xl p-7 border border-[#E5D8D2] hover:shadow-lg hover:border-[#A65A6A]/30 transition-all flex flex-col">
+              <div key={p.id} className="bg-white rounded-2xl p-7 border border-[#E5D8D2] hover:shadow-lg hover:border-aesthetics-rose/30 transition-all flex flex-col">
                 <div className="flex items-start justify-between mb-4">
                   <h3 className="text-xl font-bold text-[#201A18]" style={SERIF}>{p.name}</h3>
                 </div>
                 {p.nickname && (
-                  <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-[#A65A6A] text-white text-xs font-medium mb-4">{p.nickname}</span>
+                  <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-aesthetics-rose text-white text-xs font-medium mb-4">{p.nickname}</span>
                 )}
-                {p.tagline && <p className="text-sm font-semibold text-[#A65A6A] mb-2">{p.tagline}</p>}
+                {p.tagline && <p className="text-sm font-semibold text-aesthetics-rose mb-2">{p.tagline}</p>}
                 <p className="text-sm text-[#5C4A44] leading-relaxed">{p.description}</p>
               </div>
             ))}
@@ -202,9 +202,9 @@ export default async function MedicalAestheticsPage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {supplements.map((sp) => (
-              <div key={sp.id} className="bg-[#FBF7F2] rounded-2xl p-7 border border-[#E5D8D2] hover:shadow-lg hover:border-[#C9A84C]/40 transition-all flex flex-col">
+              <div key={sp.id} className="bg-[#FBF7F2] rounded-2xl p-7 border border-[#E5D8D2] hover:shadow-lg hover:border-brand-gold/40 transition-all flex flex-col">
                 {sp.madeIn && (
-                  <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-[#C9A84C]/15 text-[#8A6B2F] text-xs font-medium mb-4">{sp.madeIn}</span>
+                  <span className="self-start inline-flex items-center px-3 py-1 rounded-full bg-brand-gold/15 text-[#8A6B2F] text-xs font-medium mb-4">{sp.madeIn}</span>
                 )}
                 <h3 className="text-lg font-bold text-[#201A18] mb-3">{sp.name}</h3>
                 {sp.nameEn && <p className="text-xs text-[#A89B94] mb-3">{sp.nameEn}</p>}
@@ -228,7 +228,7 @@ export default async function MedicalAestheticsPage() {
               <ul className="space-y-3 text-sm text-[#5C4A44]">
                 {['香港熱門醫美產品（注射類）批量採購', '台灣／日本製造保健品分銷', '慢病共治權益包（3 專治包 + 4 人群包）代理', '線下報價 · 專人對接 · 合規溯源'].map((t) => (
                   <li key={t} className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#A65A6A] mt-1.5 shrink-0" />{t}
+                    <span className="w-1.5 h-1.5 rounded-full bg-aesthetics-rose mt-1.5 shrink-0" />{t}
                   </li>
                 ))}
               </ul>
@@ -247,23 +247,23 @@ export default async function MedicalAestheticsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
-              <p className="text-xs tracking-[0.25em] text-[#C9A84C] uppercase mb-3">聯絡我們</p>
+              <p className="text-xs tracking-[0.25em] text-brand-gold uppercase mb-3">聯絡我們</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-6" style={SERIF}>蒞臨 KEE 醫美中心</h2>
               <ul className="space-y-5 text-sm leading-relaxed">
                 <li className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#C9A84C] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
                   <span>香港上環干諾道中 168-200 號<br />信德中心西座 28 樓 2810 室</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Train className="w-5 h-5 text-[#C9A84C] shrink-0 mt-0.5" />
+                  <Train className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
                   <span>港鐵上環站 D 出口步行即達，鄰近港澳碼頭及中環核心商貿區</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-[#C9A84C] shrink-0 mt-0.5" />
+                  <Clock className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
                   <span>敬請預約，我們將為您安排專屬時段</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#C9A84C] shrink-0 mt-0.5" />
+                  <Phone className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
                   <span>預約諮詢請填寫右方表單</span>
                 </li>
               </ul>

@@ -129,8 +129,8 @@ export default function AboutManagePage() {
     setCredentials(credentials.filter((c) => c.id !== id))
   }
 
-  const field = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y'
-  const jsonField = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y font-mono text-xs'
+  const field = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy resize-y'
+  const jsonField = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy resize-y font-mono text-xs'
 
   return (
     <div>
@@ -154,11 +154,11 @@ export default function AboutManagePage() {
             <h3 className="text-sm font-semibold text-gray-700">公司简介 9 区块配置</h3>
             <div>
               <label className="text-xs text-gray-500 block mb-1">Hero 主标题</label>
-              <input value={aboutHeroTitle} onChange={(e) => setAboutHeroTitle(e.target.value)} placeholder="把香港医疗资源，合规接到内地" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              <input value={aboutHeroTitle} onChange={(e) => setAboutHeroTitle(e.target.value)} placeholder="把香港医疗资源，合规接到内地" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
             </div>
             <div>
               <label className="text-xs text-gray-500 block mb-1">Hero 副标语</label>
-              <input value={aboutHeroSubtitle} onChange={(e) => setAboutHeroSubtitle(e.target.value)} placeholder="线上复诊 → 凭方购药 → 合规直邮 → 到港就医" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              <input value={aboutHeroSubtitle} onChange={(e) => setAboutHeroSubtitle(e.target.value)} placeholder="线上复诊 → 凭方购药 → 合规直邮 → 到港就医" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
             </div>
             <div>
               <label className="text-xs text-gray-500 block mb-1">Hero 数据徽章（JSON）</label>
@@ -189,7 +189,7 @@ export default function AboutManagePage() {
           {/* ===== 创办人 ===== */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 space-y-3">
             <h3 className="text-sm font-semibold text-gray-700">企业创办人</h3>
-            <input value={aboutFounderName} onChange={(e) => setAboutFounderName(e.target.value)} placeholder="姓名（如：劉信通醫生）" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+            <input value={aboutFounderName} onChange={(e) => setAboutFounderName(e.target.value)} placeholder="姓名（如：劉信通醫生）" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
             <textarea value={aboutFounderTitles} onChange={(e) => setAboutFounderTitles(e.target.value)} placeholder="头衔（换行分隔）" rows={5} className={field} />
             <textarea value={aboutFounderIntro} onChange={(e) => setAboutFounderIntro(e.target.value)} placeholder="创办人简介" rows={4} className={field} />
           </div>
@@ -262,7 +262,7 @@ export default function AboutManagePage() {
               <h3 className="text-sm font-semibold text-gray-700">资质证书
                 <span className="text-xs text-gray-400 ml-2 font-normal">{credentials.length} 张证书</span>
               </h3>
-              <button onClick={addCred} className="px-4 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors">+ 添加证书</button>
+              <button onClick={addCred} className="px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors">+ 添加证书</button>
             </div>
             {credentials.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -270,7 +270,7 @@ export default function AboutManagePage() {
                   <div key={cred.id} className="bg-gray-50 rounded-lg p-4 border border-gray-200">
                     <ImageUploader value={cred.imageUrl} onChange={(url) => updateCred(cred.id, 'imageUrl', url)} folder="credentials" label={cred.imageUrl ? `证书 ${i + 1}` : `证书 ${i + 1} — 点击或拖拽上传`} aspectRatio="4:3" />
                     <div className="flex items-center gap-2 mt-3">
-                      <input value={cred.name} onChange={(e) => updateCred(cred.id, 'name', e.target.value)} placeholder="输入证书名称（如：互联网医院牌照）" className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                      <input value={cred.name} onChange={(e) => updateCred(cred.id, 'name', e.target.value)} placeholder="输入证书名称（如：互联网医院牌照）" className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                       <button onClick={() => removeCred(cred.id)} className="px-3 py-2 text-xs text-red-500 border border-red-200 rounded-lg hover:bg-red-50 shrink-0">删除</button>
                     </div>
                   </div>
@@ -292,7 +292,7 @@ export default function AboutManagePage() {
 
           {/* ===== 保存 ===== */}
           <div className="flex justify-end">
-            <button onClick={handleSave} disabled={saving} className="px-6 py-2.5 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-50">
+            <button onClick={handleSave} disabled={saving} className="px-6 py-2.5 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-50">
               {saving ? '保存中...' : '保存全部设置'}
             </button>
           </div>

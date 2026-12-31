@@ -38,7 +38,7 @@ export default function RichTextEditor({ value, onChange, placeholder, minHeight
 
   const btn = (active: boolean) =>
     `p-1.5 rounded-md transition-colors ${
-      active ? 'bg-[#0A2647] text-white' : 'text-gray-500 hover:bg-gray-200'
+      active ? 'bg-brand-navy text-white' : 'text-gray-500 hover:bg-gray-200'
     }`
 
   const addImage = () => {

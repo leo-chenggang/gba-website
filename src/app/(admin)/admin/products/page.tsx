@@ -93,12 +93,12 @@ export default function ProductsPage() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="搜索药名，例如：Panadol / 膽固醇 / 益生菌..."
-            className="w-full pl-9 pr-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+            className="w-full pl-9 pr-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-2.5 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors shrink-0"
+          className="px-5 py-2.5 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors shrink-0"
         >
           搜索
         </button>
@@ -146,7 +146,7 @@ export default function ProductsPage() {
                             <input
                               value={editForm.name}
                               onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                             />
                           </div>
                           <div>
@@ -156,7 +156,7 @@ export default function ProductsPage() {
                               onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
                               rows={2}
                               placeholder="药品功能、适应症、用法等说明"
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y"
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy resize-y"
                             />
                           </div>
                           <div className="md:col-span-2">
@@ -171,7 +171,7 @@ export default function ProductsPage() {
                         </div>
                         <div className="flex gap-3">
                           <button onClick={handleEditSave} disabled={editSaving}
-                            className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] disabled:opacity-60"
+                            className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft disabled:opacity-60"
                           >
                             {editSaving ? '保存中...' : '保存'}
                           </button>
@@ -200,7 +200,7 @@ export default function ProductsPage() {
                       <span className="font-medium text-gray-800">{p.name}</span>
                     </td>
                     <td className="px-5 py-3">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#0A2647]/5 text-[#0A2647]">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-brand-navy/5 text-brand-navy">
                         {p.source}
                       </span>
                     </td>
@@ -211,7 +211,7 @@ export default function ProductsPage() {
                     </td>
                     <td className="px-5 py-3 text-right">
                       <button onClick={() => startEdit(p)}
-                        className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5"
+                        className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5"
                       >
                         编辑
                       </button>

@@ -33,7 +33,7 @@ const DEFAULT_STATUS_OPTIONS: FilterOption[] = [
 ]
 
 const inputClass =
-  'h-10 rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-700 outline-none transition-colors focus:border-[#C9A84C] focus:ring-2 focus:ring-[#C9A84C]/30'
+  'h-10 rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-700 outline-none transition-colors focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30'
 
 export function FilterBar({
   onFilter,

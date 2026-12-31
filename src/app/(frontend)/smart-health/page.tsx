@@ -27,7 +27,7 @@ export default function SmartHealthPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[var(--brand-navy)] via-[#0d3060] to-[#123a6b] text-white py-20 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] via-brand-navy-soft to-[#123a6b] text-white py-20 relative overflow-hidden">
         <div className="absolute right-[-120px] top-[-120px] w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(201,168,76,.25),transparent_70%)]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <p className="text-sm font-bold tracking-[2px] text-[var(--brand-gold)] uppercase mb-3">數智家醫 · SMART HOME CARE</p>
@@ -114,7 +114,7 @@ export default function SmartHealthPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white">
+      <section className="py-16 bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-bold">數智家醫 · 讓健康監測成為日常</h2>
           <p className="text-[#cfe0f2] mt-3">作為權益包以外的增值服務，按次或按年另行報價。</p>

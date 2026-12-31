@@ -154,7 +154,7 @@ function BannerCard({ banner }: { banner: Banner }) {
             className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060]" />
+          <div className="w-full h-full bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft" />
         )}
       </div>
       {/* 文字区：图片下方分开显示（不遮挡图片） */}

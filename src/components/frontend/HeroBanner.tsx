@@ -11,7 +11,7 @@ export default async function HeroBanner() {
 
   if (banners.length === 0) {
     return (
-      <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white">
+      <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="max-w-3xl">
             <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-tight mb-6">
@@ -37,7 +37,7 @@ export default async function HeroBanner() {
     const [hero, ...rest] = banners
     return (
       <>
-        <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white overflow-hidden">
+        <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft text-white overflow-hidden">
           {hero.imageUrl && (
             <div className="absolute inset-0 opacity-25">
               <img loading="lazy" decoding="async" src={hero.imageUrl} alt="" className="w-full h-full object-cover" />
@@ -81,7 +81,7 @@ export default async function HeroBanner() {
   // 单张 → 全屏 hero（選第一張有圖的 Banner，都沒圖則選第一張）
   const b = banners.find((b) => b.imageUrl) || banners[0]
   return (
-    <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white overflow-hidden">
+    <section className="relative bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft text-white overflow-hidden">
       {/* 背景图片 */}
       {b.imageUrl && (
         <div className="absolute inset-0 opacity-30">

@@ -34,7 +34,7 @@ export default function ComplianceLogsPage() {
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-[#0A2647] text-white text-left">
+            <tr className="bg-brand-navy text-white text-left">
               <th className="px-4 py-2.5 font-semibold">时间</th>
               <th className="px-4 py-2.5 font-semibold">公司</th>
               <th className="px-4 py-2.5 font-semibold">邮箱</th>

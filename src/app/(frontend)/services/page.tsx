@@ -54,7 +54,7 @@ export default async function ServicesPage() {
                     <p className="text-sm text-gray-500 line-clamp-2">
                       {s.description || meta?.desc}
                     </p>
-                    <span className="inline-block mt-3 text-xs text-[#1E6FBF] opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="inline-block mt-3 text-xs text-brand-blue opacity-0 group-hover:opacity-100 transition-opacity">
                       了解详情 →
                     </span>
                   </div>

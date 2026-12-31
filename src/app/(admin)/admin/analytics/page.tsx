@@ -48,7 +48,7 @@ export default function AnalyticsPage() {
         <div className="flex gap-2">
           {[7, 30].map((d) => (
             <button key={d} onClick={() => setDays(d)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${days === d ? 'bg-[#0A2647] text-white' : 'bg-white text-gray-600 border border-gray-200'}`}>
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${days === d ? 'bg-brand-navy text-white' : 'bg-white text-gray-600 border border-gray-200'}`}>
               近 {d} 天
             </button>
           ))}
@@ -57,10 +57,10 @@ export default function AnalyticsPage() {
 
       {/* 核心指标卡片（对标 Plausible） */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        {card('总浏览量 (PV)', data.totalPv, `近 ${days} 天`, 'text-[#0A2647]')}
-        {card('独立访客 (UV)', data.totalUv, `近 ${days} 天`, 'text-[#0A2647]')}
-        {card('今日浏览量', data.todayPv, '今日 00:00 起', 'text-[#C9A84C]')}
-        {card('今日访客', data.todayUv, '今日独立访客', 'text-[#C9A84C]')}
+        {card('总浏览量 (PV)', data.totalPv, `近 ${days} 天`, 'text-brand-navy')}
+        {card('独立访客 (UV)', data.totalUv, `近 ${days} 天`, 'text-brand-navy')}
+        {card('今日浏览量', data.todayPv, '今日 00:00 起', 'text-brand-gold')}
+        {card('今日访客', data.todayUv, '今日独立访客', 'text-brand-gold')}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -74,7 +74,7 @@ export default function AnalyticsPage() {
               {data.trend.map((t) => (
                 <div key={t.date} className="flex-1 flex flex-col items-center gap-1" title={`${t.date}: ${t.pv}`}>
                   <span className="text-[10px] text-gray-400">{t.pv}</span>
-                  <div className="w-full bg-[#0A2647] rounded-t" style={{ height: `${(t.pv / maxTrend) * 140}px`, minHeight: '2px' }} />
+                  <div className="w-full bg-brand-navy rounded-t" style={{ height: `${(t.pv / maxTrend) * 140}px`, minHeight: '2px' }} />
                   <span className="text-[10px] text-gray-400">{t.date.slice(5)}</span>
                 </div>
               ))}
@@ -96,7 +96,7 @@ export default function AnalyticsPage() {
                     <span className="text-gray-400 text-xs">{p.pv}</span>
                   </div>
                   <div className="h-1.5 bg-gray-50 rounded-full">
-                    <div className="h-full bg-[#C9A84C] rounded-full" style={{ width: `${(p.pv / maxPage) * 100}%` }} />
+                    <div className="h-full bg-brand-gold rounded-full" style={{ width: `${(p.pv / maxPage) * 100}%` }} />
                   </div>
                 </li>
               ))}
@@ -120,7 +120,7 @@ export default function AnalyticsPage() {
                     <span className="text-gray-400 text-xs">{c.pv}</span>
                   </div>
                   <div className="h-1.5 bg-gray-50 rounded-full">
-                    <div className="h-full bg-[#0A2647] rounded-full" style={{ width: `${(c.pv / maxCountry) * 100}%` }} />
+                    <div className="h-full bg-brand-navy rounded-full" style={{ width: `${(c.pv / maxCountry) * 100}%` }} />
                   </div>
                 </li>
               ))}

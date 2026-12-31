@@ -45,7 +45,7 @@ export default function NewsCard({ title, summary, coverImageUrl, category, publ
       </div>
       <div className="p-5">
         <div className="flex items-center gap-2 mb-2">
-          <span className="px-2 py-0.5 bg-[#F4F7FB] text-[#1E6FBF] text-xs rounded-full">{category}</span>
+          <span className="px-2 py-0.5 bg-[#F4F7FB] text-brand-blue text-xs rounded-full">{category}</span>
           {publishedAt && (
             <span className="text-xs text-gray-400">
               {new Date(publishedAt).toLocaleDateString('zh-CN')}
@@ -62,7 +62,7 @@ export default function NewsCard({ title, summary, coverImageUrl, category, publ
         <div className="flex items-center gap-2 mt-3 text-[11px] text-gray-400">
           {readingMinutes && <span>预计 {readingMinutes} 分钟</span>}
           {medicalReviewer && (
-            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#F0F9F8] text-[#0E7C7B] rounded">
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-[#F0F9F8] text-clinical-teal rounded">
               <span className="text-[9px]">🩺</span> {medicalReviewer} 审校
             </span>
           )}

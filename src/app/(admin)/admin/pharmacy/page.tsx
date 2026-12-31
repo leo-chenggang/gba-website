@@ -141,7 +141,7 @@ export default function PharmacyManagePage() {
               value={addForm.name}
               onChange={(e) => setAF('name', e.target.value)}
               placeholder="药品中文名称"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
             />
           </div>
           <div>
@@ -150,7 +150,7 @@ export default function PharmacyManagePage() {
               value={addForm.nameEn}
               onChange={(e) => setAF('nameEn', e.target.value)}
               placeholder="English name (optional)"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
             />
           </div>
           <div>
@@ -158,7 +158,7 @@ export default function PharmacyManagePage() {
             <select
               value={addForm.category}
               onChange={(e) => setAF('category', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
             >
               {CATEGORIES.map((c) => (<option key={c} value={c}>{c}</option>))}
             </select>
@@ -168,7 +168,7 @@ export default function PharmacyManagePage() {
             <input
               type="number" min={0} value={addForm.sortOrder}
               onChange={(e) => setAF('sortOrder', parseInt(e.target.value) || 0)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
             />
           </div>
           <div className="md:col-span-2">
@@ -177,7 +177,7 @@ export default function PharmacyManagePage() {
               value={addForm.description}
               onChange={(e) => setAF('description', e.target.value)}
               rows={2}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy resize-y"
             />
           </div>
           <div className="md:col-span-2">
@@ -185,7 +185,7 @@ export default function PharmacyManagePage() {
           </div>
         </div>
         <button type="submit" disabled={saving}
-          className="px-4 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-50"
+          className="px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-50"
         >
           {saving ? '添加中...' : '+ 添加药品'}
         </button>
@@ -224,21 +224,21 @@ export default function PharmacyManagePage() {
                             <label className="block text-xs font-medium text-gray-600 mb-1">名称 *</label>
                             <input required value={editForm.name}
                               onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                             />
                           </div>
                           <div>
                             <label className="block text-xs font-medium text-gray-600 mb-1">英文名称</label>
                             <input value={editForm.nameEn || ''}
                               onChange={(e) => setEditForm({ ...editForm, nameEn: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                             />
                           </div>
                           <div>
                             <label className="block text-xs font-medium text-gray-600 mb-1">分类</label>
                             <select value={editForm.category}
                               onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                             >
                               {CATEGORIES.map((c) => (<option key={c} value={c}>{c}</option>))}
                             </select>
@@ -247,7 +247,7 @@ export default function PharmacyManagePage() {
                             <label className="block text-xs font-medium text-gray-600 mb-1">排序</label>
                             <input type="number" min={0} value={editForm.sortOrder}
                               onChange={(e) => setEditForm({ ...editForm, sortOrder: parseInt(e.target.value) || 0 })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                             />
                           </div>
                           <div className="md:col-span-2">
@@ -255,7 +255,7 @@ export default function PharmacyManagePage() {
                             <textarea value={editForm.description || ''}
                               onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
                               rows={2}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y"
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy resize-y"
                             />
                           </div>
                           <div className="md:col-span-2">
@@ -267,7 +267,7 @@ export default function PharmacyManagePage() {
                         </div>
                         <div className="flex gap-3">
                           <button onClick={handleEditSave} disabled={editSaving}
-                            className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] disabled:opacity-60"
+                            className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft disabled:opacity-60"
                           >
                             {editSaving ? '保存中...' : '保存'}
                           </button>
@@ -310,7 +310,7 @@ export default function PharmacyManagePage() {
                     <td className="px-5 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <button onClick={() => startEdit(p)}
-                          className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5"
+                          className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5"
                         >
                           编辑
                         </button>

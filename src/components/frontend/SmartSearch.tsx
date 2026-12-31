@@ -45,7 +45,7 @@ export default function SmartSearch({ drugs }: { drugs: SearchDrug[] }) {
   return (
     <div className="relative max-w-xl mx-auto">
       <div className="flex items-center gap-2 bg-white rounded-2xl shadow-lg border border-white/40 px-4 py-3">
-        <svg className="w-5 h-5 text-[#0E7C7B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg className="w-5 h-5 text-clinical-teal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
@@ -71,18 +71,18 @@ export default function SmartSearch({ drugs }: { drugs: SearchDrug[] }) {
                 className="w-full flex items-center justify-between px-4 py-3 hover:bg-[#F6F8FA] text-left transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${d.isOriginator ? 'bg-[#0E7C7B] text-white' : 'border border-[#0F2D52] text-[#0F2D52]'}`}>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${d.isOriginator ? 'bg-clinical-teal text-white' : 'border border-clinical-navy text-clinical-navy'}`}>
                     {d.isOriginator ? '原研' : '品牌仿制'}
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-[#0F2D52]">
+                    <p className="text-sm font-semibold text-clinical-navy">
                       {d.hkBrandName}
                       {d.mainlandBrand && <span className="text-gray-400 font-normal ml-1.5">内地：{d.mainlandBrand}</span>}
                     </p>
                     <p className="text-xs text-gray-500">{d.genericName} · {d.diseaseCategory}</p>
                   </div>
                 </div>
-                <span className="text-xs text-[#0E7C7B] font-semibold whitespace-nowrap">RMB {d.minPrice} 起</span>
+                <span className="text-xs text-clinical-teal font-semibold whitespace-nowrap">RMB {d.minPrice} 起</span>
               </button>
             ))
           )}

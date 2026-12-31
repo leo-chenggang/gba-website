@@ -22,7 +22,7 @@ const TABS: { key: Tab; label: string; icon: React.ComponentType<{ className?: s
   { key: 'procurement', label: '合作採購', icon: Handshake },
 ]
 
-const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#A65A6A]'
+const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-aesthetics-rose'
 
 export default function AestheticsAdminPage() {
   const [tab, setTab] = useState<Tab>('services')
@@ -94,7 +94,7 @@ export default function AestheticsAdminPage() {
           const active = tab === t.key
           return (
             <button key={t.key} onClick={() => setTab(t.key)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-[#A65A6A] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}>
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-aesthetics-rose text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}>
               <Icon className="w-4 h-4" />{t.label}
             </button>
           )
@@ -143,7 +143,7 @@ function ServiceTab({ rows, reload, onDel, onToggle }: { rows: AestheticService[
         <input className={inputCls} placeholder="英文標題" value={form.titleEn} onChange={(e) => setForm({ ...form, titleEn: e.target.value })} />
         <input className={inputCls} placeholder="icon(Sparkles等)" value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} />
         <input className={inputCls} placeholder="描述" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-[#A65A6A] text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59]"><Plus className="w-4 h-4" />新增</button>
+        <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-aesthetics-rose text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59]"><Plus className="w-4 h-4" />新增</button>
       </div>
       <table className="w-full text-sm">
         <thead className="bg-gray-50 border-b border-gray-100">
@@ -161,7 +161,7 @@ function ServiceTab({ rows, reload, onDel, onToggle }: { rows: AestheticService[
                 <input className={inputCls} value={edit.icon || ''} onChange={(e) => setEdit({ ...edit, icon: e.target.value })} />
                 <textarea className={`${inputCls} col-span-2 md:col-span-3`} rows={2} value={edit.description || ''} onChange={(e) => setEdit({ ...edit, description: e.target.value })} />
                 <div className="flex items-center gap-2">
-                  <button onClick={saveEdit} className="px-4 py-2 bg-[#A65A6A] text-white text-sm rounded-lg">保存</button>
+                  <button onClick={saveEdit} className="px-4 py-2 bg-aesthetics-rose text-white text-sm rounded-lg">保存</button>
                   <button onClick={() => setEditId(null)} className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg">取消</button>
                 </div>
               </div>
@@ -175,7 +175,7 @@ function ServiceTab({ rows, reload, onDel, onToggle }: { rows: AestheticService[
                 <button onClick={() => onToggle(r.id, r.isActive)} className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${r.isActive ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-gray-200 text-gray-500 hover:bg-gray-300'}`} title={r.isActive ? '點擊下架' : '點擊上架'}>
                   {r.isActive ? '已上架' : '已下架'}
                 </button>
-                <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-[#A65A6A] hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>
+                <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-aesthetics-rose hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>
                 <button onClick={() => onDel(r.id)} className="p-1.5 text-red-500 hover:bg-red-50 rounded"><Trash2 className="w-4 h-4" /></button>
               </td>
             </tr>
@@ -210,7 +210,7 @@ function ProductTab({ rows, reload, onDel, onToggle }: { rows: AestheticProduct[
         <input className={inputCls} placeholder="定位(tagline)" value={form.tagline} onChange={(e) => setForm({ ...form, tagline: e.target.value })} />
         <input className={inputCls} placeholder="產地/廠商" value={form.madeIn} onChange={(e) => setForm({ ...form, madeIn: e.target.value })} />
         <input className={inputCls} placeholder="描述" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-[#A65A6A] text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59]"><Plus className="w-4 h-4" />新增</button>
+        <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-aesthetics-rose text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59]"><Plus className="w-4 h-4" />新增</button>
       </div>
       <table className="w-full text-sm">
         <thead className="bg-gray-50 border-b border-gray-100">
@@ -228,7 +228,7 @@ function ProductTab({ rows, reload, onDel, onToggle }: { rows: AestheticProduct[
                 <input className={inputCls} value={edit.madeIn || ''} onChange={(e) => setEdit({ ...edit, madeIn: e.target.value })} />
                 <textarea className={`${inputCls} col-span-2 md:col-span-3`} rows={2} value={edit.description || ''} onChange={(e) => setEdit({ ...edit, description: e.target.value })} />
                 <div className="flex items-center gap-2">
-                  <button onClick={saveEdit} className="px-4 py-2 bg-[#A65A6A] text-white text-sm rounded-lg">保存</button>
+                  <button onClick={saveEdit} className="px-4 py-2 bg-aesthetics-rose text-white text-sm rounded-lg">保存</button>
                   <button onClick={() => setEditId(null)} className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg">取消</button>
                 </div>
               </div>
@@ -236,14 +236,14 @@ function ProductTab({ rows, reload, onDel, onToggle }: { rows: AestheticProduct[
           ) : (
             <tr key={r.id} className="hover:bg-gray-50">
               <td className="px-5 py-3 font-medium text-gray-800">{r.name}</td>
-              <td className="px-5 py-3">{r.nickname ? <span className="px-2 py-0.5 rounded-full text-xs bg-[#A65A6A]/10 text-[#A65A6A]">{r.nickname}</span> : '-'}</td>
+              <td className="px-5 py-3">{r.nickname ? <span className="px-2 py-0.5 rounded-full text-xs bg-aesthetics-rose/10 text-aesthetics-rose">{r.nickname}</span> : '-'}</td>
               <td className="px-5 py-3 text-gray-500">{r.tagline || '-'}</td>
               <td className="px-5 py-3 text-gray-500 line-clamp-1 max-w-xs">{r.description}</td>
               <td className="px-5 py-3 text-right space-x-2">
                 <button onClick={() => onToggle(r.id, r.isActive)} className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${r.isActive ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-gray-200 text-gray-500 hover:bg-gray-300'}`} title={r.isActive ? '點擊下架' : '點擊上架'}>
                   {r.isActive ? '已上架' : '已下架'}
                 </button>
-                <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-[#A65A6A] hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>
+                <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-aesthetics-rose hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>
                 <button onClick={() => onDel(r.id)} className="p-1.5 text-red-500 hover:bg-red-50 rounded"><Trash2 className="w-4 h-4" /></button>
               </td>
             </tr>
@@ -277,7 +277,7 @@ function SupplementTab({ rows, reload, onDel, onToggle }: { rows: WellnessSupple
         <input className={inputCls} placeholder="英文名" value={form.nameEn} onChange={(e) => setForm({ ...form, nameEn: e.target.value })} />
         <input className={inputCls} placeholder="產地(台灣/日本)" value={form.madeIn} onChange={(e) => setForm({ ...form, madeIn: e.target.value })} />
         <input className={inputCls} placeholder="描述" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-[#A65A6A] text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59]"><Plus className="w-4 h-4" />新增</button>
+        <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-aesthetics-rose text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59]"><Plus className="w-4 h-4" />新增</button>
       </div>
       <table className="w-full text-sm">
         <thead className="bg-gray-50 border-b border-gray-100">
@@ -294,7 +294,7 @@ function SupplementTab({ rows, reload, onDel, onToggle }: { rows: WellnessSupple
                 <input className={inputCls} value={edit.madeIn || ''} onChange={(e) => setEdit({ ...edit, madeIn: e.target.value })} />
                 <textarea className={`${inputCls} col-span-2 md:col-span-3`} rows={2} value={edit.description || ''} onChange={(e) => setEdit({ ...edit, description: e.target.value })} />
                 <div className="flex items-center gap-2">
-                  <button onClick={saveEdit} className="px-4 py-2 bg-[#A65A6A] text-white text-sm rounded-lg">保存</button>
+                  <button onClick={saveEdit} className="px-4 py-2 bg-aesthetics-rose text-white text-sm rounded-lg">保存</button>
                   <button onClick={() => setEditId(null)} className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg">取消</button>
                 </div>
               </div>
@@ -302,13 +302,13 @@ function SupplementTab({ rows, reload, onDel, onToggle }: { rows: WellnessSupple
           ) : (
             <tr key={r.id} className="hover:bg-gray-50">
               <td className="px-5 py-3 font-medium text-gray-800">{r.name}</td>
-              <td className="px-5 py-3">{r.madeIn ? <span className="px-2 py-0.5 rounded-full text-xs bg-[#C9A84C]/15 text-[#8A6B2F]">{r.madeIn}</span> : '-'}</td>
+              <td className="px-5 py-3">{r.madeIn ? <span className="px-2 py-0.5 rounded-full text-xs bg-brand-gold/15 text-[#8A6B2F]">{r.madeIn}</span> : '-'}</td>
               <td className="px-5 py-3 text-gray-500 line-clamp-1 max-w-xs">{r.description}</td>
               <td className="px-5 py-3 text-right space-x-2">
                 <button onClick={() => onToggle(r.id, r.isActive)} className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${r.isActive ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-gray-200 text-gray-500 hover:bg-gray-300'}`} title={r.isActive ? '點擊下架' : '點擊上架'}>
                   {r.isActive ? '已上架' : '已下架'}
                 </button>
-                <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-[#A65A6A] hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>
+                <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-aesthetics-rose hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>
                 <button onClick={() => onDel(r.id)} className="p-1.5 text-red-500 hover:bg-red-50 rounded"><Trash2 className="w-4 h-4" /></button>
               </td>
             </tr>
@@ -343,7 +343,7 @@ function AppointmentTab({ rows, onStatus }: { rows: AestheticAppointment[]; onSt
                 <td className="px-5 py-3 font-medium text-gray-800">{r.name}</td>
                 <td className="px-5 py-3 text-gray-500">{r.phone || '-'}</td>
                 <td className="px-5 py-3 text-gray-500">{r.service || '-'}</td>
-                <td className="px-5 py-3 text-gray-500">{r.referralOrg || '-'}{r.referralName ? <span className="text-[#A65A6A]"> · {r.referralName}</span> : null}</td>
+                <td className="px-5 py-3 text-gray-500">{r.referralOrg || '-'}{r.referralName ? <span className="text-aesthetics-rose"> · {r.referralName}</span> : null}</td>
                 <td className="px-5 py-3 text-gray-500 line-clamp-1 max-w-xs">{r.interest || r.message || '-'}</td>
                 <td className="px-5 py-3 text-gray-400">{new Date(r.createdAt).toLocaleString('zh-HK')}</td>
                 <td className="px-5 py-3">
@@ -388,8 +388,8 @@ function ProcurementTab({ rows, onStatus }: { rows: ProcurementInquiry[]; onStat
               <tr key={r.id} className="hover:bg-gray-50">
                 <td className="px-5 py-3 font-medium text-gray-800">{r.companyName}</td>
                 <td className="px-5 py-3 text-gray-500">{r.contactName}{r.phone ? <span className="block text-xs text-gray-400">{r.phone}</span> : ''}</td>
-                <td className="px-5 py-3"><span className="px-2 py-0.5 rounded-full text-xs bg-[#A65A6A]/10 text-[#A65A6A]">{CAT[r.category] || r.category}</span></td>
-                <td className="px-5 py-3 text-gray-500">{r.referralOrg || '-'}{r.referralName ? <span className="text-[#A65A6A]"> · {r.referralName}</span> : null}</td>
+                <td className="px-5 py-3"><span className="px-2 py-0.5 rounded-full text-xs bg-aesthetics-rose/10 text-aesthetics-rose">{CAT[r.category] || r.category}</span></td>
+                <td className="px-5 py-3 text-gray-500">{r.referralOrg || '-'}{r.referralName ? <span className="text-aesthetics-rose"> · {r.referralName}</span> : null}</td>
                 <td className="px-5 py-3 text-gray-500 line-clamp-2 max-w-sm">{r.items}{r.quantity ? <span className="text-xs text-gray-400">（{r.quantity}）</span> : ''}</td>
                 <td className="px-5 py-3 text-gray-400">{new Date(r.createdAt).toLocaleString('zh-HK')}</td>
                 <td className="px-5 py-3">

@@ -18,7 +18,7 @@ export default async function TeamDetailPage({
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white py-16">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold mb-3">{member.name}</h1>
           <p className="text-gray-300">{member.title}</p>
@@ -48,7 +48,7 @@ export default async function TeamDetailPage({
                   <h3 className="text-sm font-semibold text-gray-700 mb-2">专长</h3>
                   <div className="flex flex-wrap gap-2">
                     {member.specialties.split(',').map((s) => (
-                      <span key={s} className="px-3 py-1 bg-[#F4F7FB] text-[#1E6FBF] text-sm rounded-full">{s.trim()}</span>
+                      <span key={s} className="px-3 py-1 bg-[#F4F7FB] text-brand-blue text-sm rounded-full">{s.trim()}</span>
                     ))}
                   </div>
                 </div>

@@ -125,21 +125,21 @@ export default function PartnersPage() {
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">机构名称 *</label>
             <input required value={form.name} onChange={(e) => setF('name', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="机构名称"
             />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">官网链接</label>
             <input value={form.websiteUrl} onChange={(e) => setF('websiteUrl', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="https://..."
             />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">分类</label>
             <select value={form.category} onChange={(e) => setF('category', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
             >
               <option value="医疗机构">医疗机构</option>
               <option value="行业机构">行业机构</option>
@@ -149,7 +149,7 @@ export default function PartnersPage() {
             <label className="block text-xs font-medium text-gray-600 mb-1">排序权重（越小越靠前）</label>
             <input type="number" min={0} value={form.sortOrder}
               onChange={(e) => setF('sortOrder', parseInt(e.target.value) || 0)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
             />
           </div>
         </div>
@@ -166,7 +166,7 @@ export default function PartnersPage() {
         </div>
 
         <button type="submit" disabled={saving}
-          className="mt-4 px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60"
+          className="mt-4 px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60"
         >
           {saving ? '添加中...' : '+ 添加'}
         </button>
@@ -192,14 +192,14 @@ export default function PartnersPage() {
                       <label className="block text-xs font-medium text-gray-600 mb-1">机构名称 *</label>
                       <input required value={editForm.name}
                         onChange={(e) => setE('name', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">官网链接</label>
                       <input value={editForm.websiteUrl || ''}
                         onChange={(e) => setE('websiteUrl', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                         placeholder="https://..."
                       />
                     </div>
@@ -207,7 +207,7 @@ export default function PartnersPage() {
                       <label className="block text-xs font-medium text-gray-600 mb-1">分类</label>
                       <select value={editForm.category || '医疗机构'}
                         onChange={(e) => setE('category', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                       >
                         <option value="医疗机构">医疗机构</option>
                         <option value="行业机构">行业机构</option>
@@ -217,7 +217,7 @@ export default function PartnersPage() {
                       <label className="block text-xs font-medium text-gray-600 mb-1">排序权重</label>
                       <input type="number" min={0} value={editForm.sortOrder}
                         onChange={(e) => setE('sortOrder', parseInt(e.target.value) || 0)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                       />
                     </div>
                   </div>
@@ -230,7 +230,7 @@ export default function PartnersPage() {
                   />
                   <div className="flex gap-3 mt-4">
                     <button onClick={handleEditSave} disabled={editSaving}
-                      className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60"
+                      className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60"
                     >
                       {editSaving ? '保存中...' : '保存'}
                     </button>
@@ -262,7 +262,7 @@ export default function PartnersPage() {
                       </span>
                       {p.websiteUrl && (
                         <a href={normalizeUrl(p.websiteUrl)} target="_blank" rel="noreferrer"
-                          className="text-xs text-[#1E6FBF] hover:underline truncate max-w-xs"
+                          className="text-xs text-brand-blue hover:underline truncate max-w-xs"
                         >
                           {p.websiteUrl}
                         </a>
@@ -279,7 +279,7 @@ export default function PartnersPage() {
                   {/* 操作 */}
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <button onClick={() => startEdit(p)}
-                      className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5 transition-colors"
+                      className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5 transition-colors"
                     >
                       编辑
                     </button>

@@ -25,7 +25,7 @@ export default function TeamCard({ name, title, category, photoUrl, specialties,
         )}
       </div>
       <h3 className="font-semibold text-gray-800 group-hover:text-[var(--brand-navy)] transition-colors">{name}</h3>
-      <p className="text-sm text-[#1E6FBF] mb-2">{title}</p>
+      <p className="text-sm text-brand-blue mb-2">{title}</p>
       {specialties && (
         <div className="flex flex-wrap justify-center gap-1">
           {specialties.split(',').slice(0, 3).map((s) => (

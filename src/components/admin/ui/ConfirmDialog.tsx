@@ -65,7 +65,7 @@ export function ConfirmDialog({
 
   const confirmBtnClass = danger
     ? 'bg-red-500 hover:bg-red-600 focus:ring-red-500/30'
-    : 'bg-[#0A2647] hover:bg-[#0F2D52] focus:ring-[#0A2647]/30'
+    : 'bg-brand-navy hover:bg-clinical-navy focus:ring-brand-navy/30'
 
   return (
     <div
@@ -115,7 +115,7 @@ export function ConfirmDialog({
               onChange={(e) => setInput(e.target.value)}
               placeholder={requireConfirmText}
               autoFocus
-              className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]/30"
+              className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy/30"
             />
           </div>
         )}

@@ -124,8 +124,8 @@ export default function SafetyCheckDrawer({ slug, tier, supplement, onClose, onP
         {/* 头 */}
         <div className="px-6 pt-6 pb-4 border-b border-gray-100 flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold tracking-[2px] text-[#0E7C7B] uppercase">Clinical Safety Guardrail</p>
-            <h3 className="text-lg font-bold text-[#0F2D52] mt-1">30 秒智能用药安全自测</h3>
+            <p className="text-xs font-bold tracking-[2px] text-clinical-teal uppercase">Clinical Safety Guardrail</p>
+            <h3 className="text-lg font-bold text-clinical-navy mt-1">30 秒智能用药安全自测</h3>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-2xl leading-none">×</button>
         </div>
@@ -138,7 +138,7 @@ export default function SafetyCheckDrawer({ slug, tier, supplement, onClose, onP
               <span>仅需 30 秒</span>
             </div>
             <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
-              <div className="h-full bg-[#0E7C7B] transition-all" style={{ width: `${((idx) / Math.max(checks.length, 1)) * 100}%` }} />
+              <div className="h-full bg-clinical-teal transition-all" style={{ width: `${((idx) / Math.max(checks.length, 1)) * 100}%` }} />
             </div>
           </div>
         )}
@@ -157,14 +157,14 @@ export default function SafetyCheckDrawer({ slug, tier, supplement, onClose, onP
                 <p className="text-gray-800 font-semibold">安全自测完成</p>
                 <p className="text-sm text-gray-500 mt-1">未命中高危禁忌，可进入预约香港处方申领。</p>
                 {results.some((r) => r.action === 'review' || r.action === 'warn') && (
-                  <div className="mt-4 bg-[#FEF3C7] border border-[#B45309]/20 rounded-xl p-4 text-left">
-                    <p className="text-sm font-semibold text-[#B45309] mb-1">⚠️ 需医生/药师审方关注</p>
+                  <div className="mt-4 bg-[#FEF3C7] border border-status-warn/20 rounded-xl p-4 text-left">
+                    <p className="text-sm font-semibold text-status-warn mb-1">⚠️ 需医生/药师审方关注</p>
                     {results.filter((r) => r.action === 'review' || r.action === 'warn').map((r) => (
-                      <p key={r.id} className="text-xs text-[#B45309] leading-relaxed mt-1">· {r.note}</p>
+                      <p key={r.id} className="text-xs text-status-warn leading-relaxed mt-1">· {r.note}</p>
                     ))}
                   </div>
                 )}
-                <button onClick={onPass} className="mt-6 px-8 py-3 bg-[#0E7C7B] text-white font-semibold rounded-xl hover:bg-[#0b6362] transition-colors">
+                <button onClick={onPass} className="mt-6 px-8 py-3 bg-clinical-teal text-white font-semibold rounded-xl hover:bg-[#0b6362] transition-colors">
                   继续预约香港处方申领
                 </button>
               </div>
@@ -172,22 +172,22 @@ export default function SafetyCheckDrawer({ slug, tier, supplement, onClose, onP
               <div className="text-center py-6">
                 <p className="text-4xl mb-3">🚨</p>
                 <p className="text-gray-800 font-semibold text-lg">检测到高危禁忌</p>
-                <div className="mt-4 bg-[#FDECEA] border border-[#C62828]/20 rounded-xl p-4 text-left">
-                  <p className="text-sm font-semibold text-[#C62828] mb-2">阻断原因</p>
+                <div className="mt-4 bg-[#FDECEA] border border-status-danger/20 rounded-xl p-4 text-left">
+                  <p className="text-sm font-semibold text-status-danger mb-2">阻断原因</p>
                   {results.filter((r) => r.action === 'block').map((r) => (
-                    <p key={r.id} className="text-xs text-[#C62828] leading-relaxed">{r.note}</p>
+                    <p key={r.id} className="text-xs text-status-danger leading-relaxed">{r.note}</p>
                   ))}
                 </div>
                 <p className="text-sm text-gray-600 mt-4">为保障用药安全，当前组合不可直接申领。请咨询香港医生更换安全方案。</p>
                 <div className="flex gap-3 justify-center mt-6">
                   <button onClick={onClose} className="px-6 py-2.5 border border-gray-200 text-gray-600 rounded-xl hover:bg-gray-50 transition-colors">返回查看</button>
-                  <a href="/contact" className="px-6 py-2.5 bg-[#0F2D52] text-white rounded-xl hover:bg-[#123a66] transition-colors">联系医生</a>
+                  <a href="/contact" className="px-6 py-2.5 bg-clinical-navy text-white rounded-xl hover:bg-[#123a66] transition-colors">联系医生</a>
                 </div>
               </div>
             )
           ) : current && (
             <div>
-              <p className="text-sm font-bold text-[#0F2D52] mb-1">{current.title}</p>
+              <p className="text-sm font-bold text-clinical-navy mb-1">{current.title}</p>
               <p className="text-base text-gray-800 font-medium mb-4">{current.question}</p>
               <div className="space-y-2">
                 {current.options.map((opt, i) => (
@@ -196,9 +196,9 @@ export default function SafetyCheckDrawer({ slug, tier, supplement, onClose, onP
                     onClick={() => answer(opt.action)}
                     className={`w-full text-left px-4 py-3 rounded-xl border transition-colors text-sm ${
                       opt.action === 'block'
-                        ? 'border-[#C62828]/30 hover:bg-[#FDECEA] hover:border-[#C62828]/50 text-gray-700'
+                        ? 'border-status-danger/30 hover:bg-[#FDECEA] hover:border-status-danger/50 text-gray-700'
                         : opt.action === 'warn'
-                        ? 'border-[#B45309]/30 hover:bg-[#FEF3C7] hover:border-[#B45309]/50 text-gray-700'
+                        ? 'border-status-warn/30 hover:bg-[#FEF3C7] hover:border-status-warn/50 text-gray-700'
                         : 'border-gray-200 hover:bg-gray-50 text-gray-700'
                     }`}
                   >

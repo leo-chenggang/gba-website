@@ -17,11 +17,11 @@ export default function CookieBanner() {
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-sm text-gray-600">
           🍪 本网站使用 Cookie 以改善用户体验。继续使用即表示您同意我们的
-          <Link href="/compliance/cookie-policy" className="text-[#1E6FBF] underline mx-1">Cookie 政策</Link>。
+          <Link href="/compliance/cookie-policy" className="text-brand-blue underline mx-1">Cookie 政策</Link>。
         </p>
         <button
           onClick={() => { localStorage.setItem('cookie-consent', 'true'); setShow(false) }}
-          className="px-6 py-2 bg-[var(--brand-navy)] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] shrink-0"
+          className="px-6 py-2 bg-[var(--brand-navy)] text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft shrink-0"
         >
           接受
         </button>

@@ -85,7 +85,7 @@ export default function SettingsPage() {
             <input
               value={form.siteName}
               onChange={(e) => set('siteName', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="广州南沙信兴互联网医院"
             />
           </div>
@@ -109,7 +109,7 @@ export default function SettingsPage() {
               type="email"
               value={form.email}
               onChange={(e) => set('email', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="contact@gbalifescience.com"
             />
           </div>
@@ -119,7 +119,7 @@ export default function SettingsPage() {
             <input
               value={form.phone}
               onChange={(e) => set('phone', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="+852 xxxx xxxx"
             />
           </div>
@@ -130,7 +130,7 @@ export default function SettingsPage() {
               value={form.address}
               onChange={(e) => set('address', e.target.value)}
               rows={2}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-none"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy resize-none"
               placeholder="香港..."
             />
           </div>
@@ -145,7 +145,7 @@ export default function SettingsPage() {
             <input
               value={form.weChat}
               onChange={(e) => set('weChat', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="微信号或公众号名称"
             />
           </div>
@@ -155,7 +155,7 @@ export default function SettingsPage() {
             <input
               value={form.linkedIn}
               onChange={(e) => set('linkedIn', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="https://linkedin.com/company/..."
             />
           </div>
@@ -170,7 +170,7 @@ export default function SettingsPage() {
             <input
               value={form.icpNumber}
               onChange={(e) => set('icpNumber', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="例如：粤ICP备XXXXXXXX号"
             />
             <p className="text-xs text-gray-400 mt-1">内地网站备案号，将显示在网站底部并链接至工信部备案系统</p>
@@ -182,7 +182,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60"
+            className="px-6 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60"
           >
             {saving ? '保存中...' : '保存设置'}
           </button>

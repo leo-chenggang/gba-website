@@ -54,7 +54,7 @@ export function Pagination({
       {/* 總數展示 */}
       <div className="text-sm text-gray-500" aria-live="polite">
         共{' '}
-        <span className="font-semibold text-[#0A2647]">{total}</span>{' '}
+        <span className="font-semibold text-brand-navy">{total}</span>{' '}
         筆資料
         {total > 0 && (
           <span className="ml-2 text-gray-400">
@@ -74,7 +74,7 @@ export function Pagination({
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
             aria-label="每頁筆數"
-            className="h-8 rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-700 outline-none focus:border-[#C9A84C]"
+            className="h-8 rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-700 outline-none focus:border-brand-gold"
           >
             {pageSizeOptions.map((size) => (
               <option key={size} value={size}>
@@ -108,7 +108,7 @@ export function Pagination({
                 aria-current={p === current ? 'page' : undefined}
                 className={`h-8 min-w-[2rem] rounded-lg px-2 text-sm transition-colors ${
                   p === current
-                    ? 'bg-[#0A2647] text-white'
+                    ? 'bg-brand-navy text-white'
                     : 'text-gray-600 hover:bg-gray-50'
                 }`}
               >

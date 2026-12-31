@@ -37,7 +37,7 @@ export default async function RelatedSites() {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-lg font-bold text-[var(--brand-navy)] group-hover:text-[#0d3060] transition-colors leading-snug">
+                  <h3 className="text-lg font-bold text-[var(--brand-navy)] group-hover:text-brand-navy-soft transition-colors leading-snug">
                     {site.name}
                   </h3>
                   {site.nameEn && (

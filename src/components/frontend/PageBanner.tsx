@@ -1,7 +1,7 @@
 export default function PageBanner({
   title,
   subtitle,
-  bgColor = 'from-[var(--brand-navy)] via-[#0d3060] to-[#1E6FBF]',
+  bgColor = 'from-[var(--brand-navy)] via-brand-navy-soft to-brand-blue',
 }: {
   title: string
   subtitle?: string

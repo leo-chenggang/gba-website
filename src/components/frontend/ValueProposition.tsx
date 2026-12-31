@@ -44,7 +44,7 @@ export default function ValueProposition() {
 
           {/* 右图：深蓝渐变视觉卡片 */}
           <div className="relative">
-            <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] flex items-center justify-center text-center p-8 shadow-xl">
+            <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft flex items-center justify-center text-center p-8 shadow-xl">
               <div>
                 <p className="text-5xl sm:text-6xl font-bold text-[var(--brand-gold)] mb-4">港壹醫</p>
                 <p className="text-white/80 text-lg">香港优质医疗 · 直达大湾区</p>

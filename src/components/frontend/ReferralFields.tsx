@@ -17,7 +17,7 @@ export default function ReferralFields({ code, name, onCode, onName, labelCls, i
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
       <div>
-        <label className={labelCls}>機構代碼 <span className="text-[#A65A6A]">*</span></label>
+        <label className={labelCls}>機構代碼 <span className="text-aesthetics-rose">*</span></label>
         <input
           className={`${inputCls} font-mono ${error ? 'border-[#B0444A] ring-2 ring-[#B0444A]/30' : ''}`}
           value={code}

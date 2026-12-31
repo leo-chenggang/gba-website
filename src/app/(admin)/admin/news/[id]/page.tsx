@@ -162,7 +162,7 @@ export default function EditNewsPage() {
         </div>
         <div className="flex gap-2">
           <button onClick={handleDelete} disabled={deleting} className="px-4 py-2 bg-red-50 text-red-600 text-sm font-semibold rounded-lg hover:bg-red-100 disabled:opacity-60">🗑 删除</button>
-          <button onClick={handleSave} disabled={saving} className="px-6 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] disabled:opacity-60">{saving ? '保存中...' : '保存修改'}</button>
+          <button onClick={handleSave} disabled={saving} className="px-6 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft disabled:opacity-60">{saving ? '保存中...' : '保存修改'}</button>
         </div>
       </div>
 
@@ -211,7 +211,7 @@ export default function EditNewsPage() {
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4 mb-4">
         <div className="flex items-center justify-between">
           <p className="text-sm font-bold text-gray-800">医疗元数据</p>
-          <button onClick={handleConvertTc} disabled={saving} className="px-3 py-1.5 text-xs font-semibold text-[#0E7C7B] border border-[#0E7C7B] rounded-lg hover:bg-[#F0F9F8] disabled:opacity-60">
+          <button onClick={handleConvertTc} disabled={saving} className="px-3 py-1.5 text-xs font-semibold text-clinical-teal border border-clinical-teal rounded-lg hover:bg-[#F0F9F8] disabled:opacity-60">
             {form.contentJsonTc ? '✓ 已转换繁体' : '简体 → 繁体一键转换'}
           </button>
         </div>
@@ -219,7 +219,7 @@ export default function EditNewsPage() {
           <label className="block text-sm font-medium text-gray-700 mb-1.5">慢病标签</label>
           <div className="flex flex-wrap gap-2">
             {DISEASE_TAGS.map((t) => (
-              <button key={t} onClick={() => toggleTag(t)} className={`px-3 py-1.5 text-sm rounded-full border ${tags.includes(t) ? 'bg-[#0F2D52] text-white border-[#0F2D52]' : 'bg-white text-gray-600 border-gray-200'}`}>{t}</button>
+              <button key={t} onClick={() => toggleTag(t)} className={`px-3 py-1.5 text-sm rounded-full border ${tags.includes(t) ? 'bg-clinical-navy text-white border-clinical-navy' : 'bg-white text-gray-600 border-gray-200'}`}>{t}</button>
             ))}
           </div>
         </div>
@@ -249,13 +249,13 @@ export default function EditNewsPage() {
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-4">
         <div className="flex items-center justify-between mb-3">
           <p className="text-sm font-bold text-gray-800">发布状态机</p>
-          <button onClick={() => { setShowRevisions(!showRevisions); if (!showRevisions) loadRevisions() }} className="text-xs text-[#0E7C7B] font-semibold hover:underline">
+          <button onClick={() => { setShowRevisions(!showRevisions); if (!showRevisions) loadRevisions() }} className="text-xs text-clinical-teal font-semibold hover:underline">
             版本历史（{revisions.length}）
           </button>
         </div>
         <div className="flex flex-wrap gap-2 mb-3">
           {STATUS_OPTIONS.map((s) => (
-            <button key={s.value} onClick={() => set('status', s.value)} className={`px-3 py-1.5 text-sm rounded-full border ${(form.status || 'PUBLISHED') === s.value ? 'bg-[#0F2D52] text-white border-[#0F2D52]' : 'bg-white text-gray-600 border-gray-200'}`}>
+            <button key={s.value} onClick={() => set('status', s.value)} className={`px-3 py-1.5 text-sm rounded-full border ${(form.status || 'PUBLISHED') === s.value ? 'bg-clinical-navy text-white border-clinical-navy' : 'bg-white text-gray-600 border-gray-200'}`}>
               {s.label}
             </button>
           ))}
@@ -277,7 +277,7 @@ export default function EditNewsPage() {
                     <span className="text-gray-500">{new Date(r.createdAt).toLocaleString('zh-CN')}</span>
                     {r.reviewComment && <span className="text-gray-400 ml-2">· {r.reviewComment}</span>}
                   </div>
-                  <button onClick={() => rollback(r.id)} className="text-[#0E7C7B] font-semibold hover:underline shrink-0 ml-3">回滚</button>
+                  <button onClick={() => rollback(r.id)} className="text-clinical-teal font-semibold hover:underline shrink-0 ml-3">回滚</button>
                 </div>
               ))
             )}
@@ -286,7 +286,7 @@ export default function EditNewsPage() {
       </div>
 
       <div className="flex gap-3">
-        <button onClick={handleSave} disabled={saving} className="px-6 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] disabled:opacity-60">{saving ? '保存中...' : '保存修改'}</button>
+        <button onClick={handleSave} disabled={saving} className="px-6 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft disabled:opacity-60">{saving ? '保存中...' : '保存修改'}</button>
         <button onClick={() => router.back()} className="px-6 py-2 bg-gray-100 text-gray-600 text-sm font-semibold rounded-lg hover:bg-gray-200">取消</button>
       </div>
     </div>

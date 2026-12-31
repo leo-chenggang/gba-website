@@ -43,10 +43,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0A2647] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-brand-navy flex items-center justify-center px-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-8">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-[#C9A84C] rounded-2xl flex items-center justify-center text-[#0A2647] font-bold text-2xl mx-auto mb-4">
+          <div className="w-14 h-14 bg-brand-gold rounded-2xl flex items-center justify-center text-brand-navy font-bold text-2xl mx-auto mb-4">
             G
           </div>
           <h1 className="text-xl font-bold text-gray-800">GBA Life Science</h1>
@@ -65,7 +65,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="请输入密码"
                 required
-                className="w-full px-4 py-2.5 pr-10 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] focus:border-transparent"
+                className="w-full px-4 py-2.5 pr-10 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent"
               />
               <button
                 type="button"
@@ -85,7 +85,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-[#0A2647] text-white rounded-lg text-sm font-semibold hover:bg-[#0d3060] transition-colors disabled:opacity-60"
+            className="w-full py-2.5 bg-brand-navy text-white rounded-lg text-sm font-semibold hover:bg-brand-navy-soft transition-colors disabled:opacity-60"
           >
             {loading ? '登录中...' : '登 录'}
           </button>

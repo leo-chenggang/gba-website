@@ -20,7 +20,7 @@ export default function ServiceCard({ title, titleEn, description, imageUrl, hre
           <img loading="lazy" decoding="async" src={imageUrl} alt={title} className="w-8 h-8 object-contain" />
         </div>
       )}
-      <h3 className="text-lg font-bold text-[var(--brand-navy)] mb-1 group-hover:text-[#0d3060] transition-colors">
+      <h3 className="text-lg font-bold text-[var(--brand-navy)] mb-1 group-hover:text-brand-navy-soft transition-colors">
         {title}
       </h3>
       {titleEn && <p className="text-xs text-gray-400 mb-2 tracking-wide uppercase">{titleEn}</p>}

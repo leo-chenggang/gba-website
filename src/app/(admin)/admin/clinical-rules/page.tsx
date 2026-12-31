@@ -8,7 +8,7 @@ import { Plus, Trash2, ShieldAlert, FlaskConical } from 'lucide-react'
 // DDI 规则 CRUD + 词库 CRUD + 沙箱试跑器（实时高亮命中规则）
 // ════════════════════════════════════════════════════════════════
 
-const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]/20'
+const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy/20'
 
 interface DdiRule {
   id: string
@@ -98,16 +98,16 @@ export default function ClinicalRulesAdminPage() {
       </div>
 
       <div className="flex gap-2 mb-5">
-        <button onClick={() => { setTab('ddi'); setEditId(null) }} className={`px-4 py-2 rounded-lg text-sm font-semibold ${tab === 'ddi' ? 'bg-[#0A2647] text-white' : 'bg-gray-100 text-gray-600'}`}>DDI 规则（{ddi.length}）</button>
-        <button onClick={() => { setTab('lexicon'); setEditId(null) }} className={`px-4 py-2 rounded-lg text-sm font-semibold ${tab === 'lexicon' ? 'bg-[#0A2647] text-white' : 'bg-gray-100 text-gray-600'}`}>合规词库（{lexicon.length}）</button>
+        <button onClick={() => { setTab('ddi'); setEditId(null) }} className={`px-4 py-2 rounded-lg text-sm font-semibold ${tab === 'ddi' ? 'bg-brand-navy text-white' : 'bg-gray-100 text-gray-600'}`}>DDI 规则（{ddi.length}）</button>
+        <button onClick={() => { setTab('lexicon'); setEditId(null) }} className={`px-4 py-2 rounded-lg text-sm font-semibold ${tab === 'lexicon' ? 'bg-brand-navy text-white' : 'bg-gray-100 text-gray-600'}`}>合规词库（{lexicon.length}）</button>
       </div>
 
       {/* 沙箱试跑器 */}
       <div className="bg-white rounded-xl border border-gray-100 p-4 mb-6">
-        <div className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2"><FlaskConical className="w-4 h-4 text-[#0A2647]" />规则沙箱试跑器</div>
+        <div className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2"><FlaskConical className="w-4 h-4 text-brand-navy" />规则沙箱试跑器</div>
         <div className="flex gap-2">
           <input className={inputCls} placeholder="输入一段测试话术（如：利伐沙班和山楂果能一起吃吗？）" value={sandbox} onChange={(e) => setSandbox(e.target.value)} />
-          <button onClick={runSandbox} className="px-4 py-2 bg-[#0A2647] text-white text-sm rounded-lg shrink-0">试跑</button>
+          <button onClick={runSandbox} className="px-4 py-2 bg-brand-navy text-white text-sm rounded-lg shrink-0">试跑</button>
         </div>
         {sandboxResult && (
           <div className="mt-3">
@@ -151,7 +151,7 @@ export default function ClinicalRulesAdminPage() {
                     <input className={inputCls} placeholder="ingredientKeywordB（竖线分隔）" value={String(edit.ingredientKeywordB ?? r.ingredientKeywordB)} onChange={(e) => setEdit({ ...edit, ingredientKeywordB: e.target.value })} />
                     <input className={inputCls} placeholder="warningMessage" value={String(edit.warningMessage ?? r.warningMessage)} onChange={(e) => setEdit({ ...edit, warningMessage: e.target.value })} />
                     <div className="md:col-span-2 flex gap-2">
-                      <button onClick={save} className="px-4 py-2 bg-[#0A2647] text-white text-sm rounded-lg">保存</button>
+                      <button onClick={save} className="px-4 py-2 bg-brand-navy text-white text-sm rounded-lg">保存</button>
                       <button onClick={() => setEditId(null)} className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg">取消</button>
                     </div>
                   </div>
@@ -166,7 +166,7 @@ export default function ClinicalRulesAdminPage() {
                     </select>
                     <input className={inputCls} placeholder="replacementText" value={String(edit.replacementText ?? r.replacementText ?? '')} onChange={(e) => setEdit({ ...edit, replacementText: e.target.value })} />
                     <div className="md:col-span-2 flex gap-2">
-                      <button onClick={save} className="px-4 py-2 bg-[#0A2647] text-white text-sm rounded-lg">保存</button>
+                      <button onClick={save} className="px-4 py-2 bg-brand-navy text-white text-sm rounded-lg">保存</button>
                       <button onClick={() => setEditId(null)} className="px-4 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg">取消</button>
                     </div>
                   </div>
@@ -183,7 +183,7 @@ export default function ClinicalRulesAdminPage() {
                   <button onClick={() => toggle(r.id, r.isActive)} className={`px-2.5 py-1 rounded-full text-xs font-medium ${r.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-500'}`}>{r.isActive ? '生效' : '停用'}</button>
                 </td>
                 <td className="px-4 py-3 text-right space-x-2">
-                  <button onClick={() => { setEditId(r.id); setEdit(r) }} className="text-[#0A2647] hover:underline text-xs">编辑</button>
+                  <button onClick={() => { setEditId(r.id); setEdit(r) }} className="text-brand-navy hover:underline text-xs">编辑</button>
                   <button onClick={() => del(r.id)} className="text-red-500 hover:underline text-xs">删除</button>
                 </td>
               </tr>

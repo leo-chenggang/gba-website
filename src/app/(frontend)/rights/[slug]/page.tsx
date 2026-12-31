@@ -80,7 +80,7 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
   return (
     <div>
       {/* Hero + 三阶配置器 */}
-      <section className="bg-gradient-to-br from-[#0F2D52] via-[#123a66] to-[#0E7C7B]/70 text-white py-14">
+      <section className="bg-gradient-to-br from-clinical-navy via-[#123a66] to-clinical-teal/70 text-white py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <Link href="/rights" className="text-sm text-[#a9c0d8] hover:text-white transition-colors">← 返回权益包频道</Link>
@@ -130,7 +130,7 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
       {/* 上下文快捷提问芯片（不跳转，唤起 AI 协作抽屉） */}
       <section className="py-6 bg-white border-t border-gray-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold text-[#0F2D52] mb-3">还想了解？直接问港壹医药学协作</p>
+          <p className="text-xs font-bold text-clinical-navy mb-3">还想了解？直接问港壹医药学协作</p>
           <SkuAskChips
             drugFamilyId={family.id}
             hkBrandName={family.hkBrandName}
@@ -145,8 +145,8 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
         <section className="py-12 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
-              <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">QUALITY & MATERIALS</p>
-              <h2 className="text-2xl font-bold text-[#0F2D52] mt-2">资质与工艺素材</h2>
+              <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">QUALITY & MATERIALS</p>
+              <h2 className="text-2xl font-bold text-clinical-navy mt-2">资质与工艺素材</h2>
             </div>
             <div className="grid md:grid-cols-2 gap-5">
               {family.processImageUrl && (
@@ -158,19 +158,19 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
               <div className="space-y-3">
                 {family.specDetail && (
                   <div className="bg-[#F6F8FA] border border-gray-100 rounded-xl p-4">
-                    <p className="text-xs font-bold text-[#0F2D52] mb-1">每粒毫克数 / 全成分标签</p>
+                    <p className="text-xs font-bold text-clinical-navy mb-1">每粒毫克数 / 全成分标签</p>
                     <p className="text-sm text-gray-600 leading-relaxed">{family.specDetail}</p>
                   </div>
                 )}
                 {family.coaNote && (
                   <div className="bg-[#F6F8FA] border border-gray-100 rounded-xl p-4">
-                    <p className="text-xs font-bold text-[#0F2D52] mb-1">批次 COA 资质</p>
+                    <p className="text-xs font-bold text-clinical-navy mb-1">批次 COA 资质</p>
                     <p className="text-sm text-gray-600 leading-relaxed">{family.coaNote}</p>
                   </div>
                 )}
                 {family.slaNote && (
                   <div className="bg-[#F6F8FA] border border-gray-100 rounded-xl p-4">
-                    <p className="text-xs font-bold text-[#0F2D52] mb-1">服务时效 SLA</p>
+                    <p className="text-xs font-bold text-clinical-navy mb-1">服务时效 SLA</p>
                     <p className="text-sm text-gray-600 leading-relaxed">{family.slaNote}</p>
                   </div>
                 )}
@@ -184,8 +184,8 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
       <section className="py-14 bg-[#F6F8FA]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">CLINICAL KNOWLEDGE HUB</p>
-            <h2 className="text-2xl font-bold text-[#0F2D52] mt-2">六大标准化医学信息</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">CLINICAL KNOWLEDGE HUB</p>
+            <h2 className="text-2xl font-bold text-clinical-navy mt-2">六大标准化医学信息</h2>
           </div>
           <ClinicalInfoTabs
             info={{
@@ -209,18 +209,18 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
         <section className="py-14 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
-              <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">BUNDLED PRODUCTS</p>
-              <h2 className="text-2xl font-bold text-[#0F2D52] mt-2">配套硬件与膳食补充剂</h2>
+              <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">BUNDLED PRODUCTS</p>
+              <h2 className="text-2xl font-bold text-clinical-navy mt-2">配套硬件与膳食补充剂</h2>
             </div>
             <div className="grid md:grid-cols-2 gap-5">
               {hasEr1 && (
-                <div className="bg-[#0F2D52]/3 border border-[#0E7C7B]/20 rounded-2xl p-6">
+                <div className="bg-clinical-navy/3 border border-clinical-teal/20 rounded-2xl p-6">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="text-2xl">🩺</span>
-                    <h3 className="text-lg font-extrabold text-[#0F2D52]">{er1.name}</h3>
+                    <h3 className="text-lg font-extrabold text-clinical-navy">{er1.name}</h3>
                   </div>
                   <div className="flex flex-wrap gap-2 mb-3">
-                    <span className="text-xs font-bold text-[#0E7C7B] bg-[#0E7C7B]/10 px-2 py-1 rounded">{er1.regNo}</span>
+                    <span className="text-xs font-bold text-clinical-teal bg-clinical-teal/10 px-2 py-1 rounded">{er1.regNo}</span>
                     {er1.params.map((p) => (
                       <span key={p} className="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded tabular-nums">{p}</span>
                     ))}
@@ -232,12 +232,12 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
                       { n: '3', t: '专家解读', d: '人工复核 + 专家终审解读报告' },
                     ].map((s) => (
                       <div key={s.n} className="flex items-start gap-2">
-                        <span className="w-5 h-5 rounded-full bg-[#0E7C7B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">{s.n}</span>
-                        <p className="text-sm text-gray-600 leading-relaxed"><span className="font-semibold text-[#0F2D52]">{s.t}：</span>{s.d}</p>
+                        <span className="w-5 h-5 rounded-full bg-clinical-teal text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">{s.n}</span>
+                        <p className="text-sm text-gray-600 leading-relaxed"><span className="font-semibold text-clinical-navy">{s.t}：</span>{s.d}</p>
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs text-[#B45309] mt-3">⚠ {er1.note}</p>
+                  <p className="text-xs text-status-warn mt-3">⚠ {er1.note}</p>
                 </div>
               )}
 
@@ -245,16 +245,16 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
                 const key = s.replace('×12瓶', '').replace('×', '')
                 const info = supplementInfo[s] || supplementInfo[s.split('×')[0]] || { brand: s, comp: '膳食补充剂（详见说明书）' }
                 return (
-                  <div key={s} className={`border rounded-2xl p-6 ${info.warn ? 'border-[#B45309]/40 bg-[#FEF3C7]/30' : 'border-gray-100 bg-[#F6F8FA]'}`}>
+                  <div key={s} className={`border rounded-2xl p-6 ${info.warn ? 'border-status-warn/40 bg-[#FEF3C7]/30' : 'border-gray-100 bg-[#F6F8FA]'}`}>
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-2xl">🌿</span>
-                      <h3 className="text-lg font-extrabold text-[#0F2D52]">{s}</h3>
+                      <h3 className="text-lg font-extrabold text-clinical-navy">{s}</h3>
                     </div>
                     <p className="text-xs text-gray-500 mb-1">{info.brand}</p>
                     <p className="text-xs text-gray-400 mb-2 tabular-nums">{info.spec}</p>
                     <p className="text-sm text-gray-600 leading-relaxed">{info.comp}</p>
                     {info.note && (
-                      <p className={`text-xs mt-3 ${info.warn ? 'text-[#B45309] font-semibold' : 'text-gray-400'}`}>
+                      <p className={`text-xs mt-3 ${info.warn ? 'text-status-warn font-semibold' : 'text-gray-400'}`}>
                         {info.warn ? '⚠ ' : '· '}{info.note}
                       </p>
                     )}
@@ -269,13 +269,13 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
                   <div key={o} className="border border-gray-100 bg-[#EFF6FF] rounded-2xl p-6">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-2xl">💊</span>
-                      <h3 className="text-lg font-extrabold text-[#0F2D52]">{o}</h3>
+                      <h3 className="text-lg font-extrabold text-clinical-navy">{o}</h3>
                     </div>
                     {info && (
                       <>
-                        <span className="inline-block text-xs font-bold text-[#1D4ED8] bg-white px-2 py-1 rounded mb-2 tabular-nums">香港注册号 {info.regNo}</span>
+                        <span className="inline-block text-xs font-bold text-status-info bg-white px-2 py-1 rounded mb-2 tabular-nums">香港注册号 {info.regNo}</span>
                         <p className="text-sm text-gray-600 leading-relaxed">{info.comp}</p>
-                        <p className="text-xs text-[#B45309] mt-3">⚠ {info.note}</p>
+                        <p className="text-xs text-status-warn mt-3">⚠ {info.note}</p>
                       </>
                     )}
                   </div>
@@ -290,12 +290,12 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
       {related.length > 0 && (
         <section className="py-14 bg-[#F6F8FA]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xl font-bold text-[#0F2D52] mb-6">同病症 · 其他药品家族</h2>
+            <h2 className="text-xl font-bold text-clinical-navy mb-6">同病症 · 其他药品家族</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {related.map((r) => (
-                <Link key={r.id} href={`/rights/${r.slug}`} className="bg-white border border-gray-100 rounded-xl p-5 hover:border-[#0E7C7B] transition-colors">
+                <Link key={r.id} href={`/rights/${r.slug}`} className="bg-white border border-gray-100 rounded-xl p-5 hover:border-clinical-teal transition-colors">
                   <OriginatorBadge isOriginator={r.isOriginator} className="mb-2" />
-                  <h3 className="font-bold text-[#0F2D52]">{r.hkBrandName}</h3>
+                  <h3 className="font-bold text-clinical-navy">{r.hkBrandName}</h3>
                   <p className="text-sm text-gray-500">{r.genericName}</p>
                 </Link>
               ))}
@@ -305,12 +305,12 @@ export default async function DrugFamilyDetailPage({ params }: { params: Promise
       )}
 
       {/* CTA */}
-      <section className="py-14 bg-gradient-to-br from-[#0F2D52] to-[#0E7C7B] text-white">
+      <section className="py-14 bg-gradient-to-br from-clinical-navy to-clinical-teal text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-bold">预约香港处方申领</h2>
           <p className="text-[#cfe0f2] mt-3">选定权益包后，留下服务意向，香港医生视频复诊评估后凭方配药。</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/rights#inquiry" className="inline-block px-8 py-3 bg-white text-[#0F2D52] font-bold rounded-xl hover:bg-[#F6F8FA] transition-colors">
+            <Link href="/rights#inquiry" className="inline-block px-8 py-3 bg-white text-clinical-navy font-bold rounded-xl hover:bg-[#F6F8FA] transition-colors">
               预约申领
             </Link>
             <Link href="/rights/b2b" className="inline-block px-8 py-3 border border-white/40 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors">

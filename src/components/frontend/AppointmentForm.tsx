@@ -46,13 +46,13 @@ export default function AppointmentForm() {
     }
   }
 
-  const inputCls = 'w-full px-4 py-3 rounded-xl border border-[#E5D8D2] bg-white text-[#201A18] text-sm placeholder:text-[#A89B94] focus:outline-none focus:ring-2 focus:ring-[#A65A6A]/40 focus:border-[#A65A6A] transition'
+  const inputCls = 'w-full px-4 py-3 rounded-xl border border-[#E5D8D2] bg-white text-[#201A18] text-sm placeholder:text-[#A89B94] focus:outline-none focus:ring-2 focus:ring-aesthetics-rose/40 focus:border-aesthetics-rose transition'
   const labelCls = 'block text-sm font-medium text-[#5C4A44] mb-1.5'
 
   if (done) {
     return (
       <div className="text-center py-10">
-        <CheckCircle2 className="w-12 h-12 text-[#A65A6A] mx-auto mb-4" />
+        <CheckCircle2 className="w-12 h-12 text-aesthetics-rose mx-auto mb-4" />
         <h3 className="text-2xl font-bold text-[#201A18] mb-2" style={{ fontFamily: "'Noto Serif SC','Songti SC',serif" }}>預約已收到</h3>
         <p className="text-sm text-[#5C4A44]">感謝您的查詢，我們會盡快與您聯絡。期待在信德中心與您相見。</p>
       </div>
@@ -66,7 +66,7 @@ export default function AppointmentForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className={labelCls}>稱呼 <span className="text-[#A65A6A]">*</span></label>
+          <label className={labelCls}>稱呼 <span className="text-aesthetics-rose">*</span></label>
           <input className={inputCls} value={form.name} onChange={(e) => set('name', e.target.value)} maxLength={50} placeholder="您的姓名" />
         </div>
         <div>
@@ -100,13 +100,13 @@ export default function AppointmentForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#A65A6A] text-white text-sm font-semibold hover:bg-[#8E4A59] transition-colors disabled:opacity-60 shadow-lg shadow-[#A65A6A]/25"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-aesthetics-rose text-white text-sm font-semibold hover:bg-[#8E4A59] transition-colors disabled:opacity-60 shadow-lg shadow-aesthetics-rose/25"
       >
         {submitting ? '提交中...' : '預約諮詢'} <Send className="w-4 h-4" />
       </button>
 
       <p className="text-xs text-[#A89B94] leading-relaxed">
-        提交即表示您同意我們按<a href="/compliance/privacy-policy" className="text-[#A65A6A] underline">私隱政策</a>處理您的聯絡資料。
+        提交即表示您同意我們按<a href="/compliance/privacy-policy" className="text-aesthetics-rose underline">私隱政策</a>處理您的聯絡資料。
       </p>
     </form>
   )

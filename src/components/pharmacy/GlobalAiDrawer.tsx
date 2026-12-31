@@ -254,13 +254,13 @@ export default function GlobalAiDrawer() {
 
                 {/* DDI 转药剂师提示 */}
                 {msg.triageNote && (
-                  <div className="mt-2 bg-[#FEF3C7] border border-[#B45309]/20 rounded-lg p-2.5 text-xs text-[#B45309]">
+                  <div className="mt-2 bg-[#FEF3C7] border border-status-warn/20 rounded-lg p-2.5 text-xs text-status-warn">
                     ⚠️ {msg.triageNote}
                   </div>
                 )}
 
                 {/* 降级/错误提示 */}
-                {msg.error && <div className="mt-2 text-xs text-[#B45309]">ℹ️ {msg.error}</div>}
+                {msg.error && <div className="mt-2 text-xs text-status-warn">ℹ️ {msg.error}</div>}
 
                 {/* 来源角标 */}
                 {msg.citations && msg.citations.length > 0 && (

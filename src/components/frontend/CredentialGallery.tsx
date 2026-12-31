@@ -34,7 +34,7 @@ export default function CredentialGallery({ credentials }: { credentials: Creden
                 </div>
                 <div className="p-4">
                   <h3 className="font-semibold text-gray-800 text-sm text-center">{c.name}</h3>
-                  <p className="text-xs text-[#1E6FBF] text-center mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <p className="text-xs text-brand-blue text-center mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     点击查看大图
                   </p>
                 </div>

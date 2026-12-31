@@ -100,14 +100,14 @@ export default function TierConfigurator({ skus, slug, onDosageChange }: { skus:
       {/* 第一阶：规格 */}
       {dosageOptions.length > 1 && (
         <div>
-          <p className="text-xs font-bold text-[#0F2D52] uppercase tracking-wide mb-2">第一步 · 选择剂量规格</p>
+          <p className="text-xs font-bold text-clinical-navy uppercase tracking-wide mb-2">第一步 · 选择剂量规格</p>
           <div className="flex flex-wrap gap-2">
             {dosageOptions.map((d) => (
               <button
                 key={d}
                 onClick={() => pickDosage(d)}
                 className={`px-4 py-2 rounded-lg border text-sm font-semibold tabular-nums transition-colors ${
-                  dosage === d ? 'bg-[#0F2D52] text-white border-[#0F2D52]' : 'border-gray-200 text-gray-600 hover:border-[#0E7C7B]'
+                  dosage === d ? 'bg-clinical-navy text-white border-clinical-navy' : 'border-gray-200 text-gray-600 hover:border-clinical-teal'
                 }`}
               >
                 {d}
@@ -119,14 +119,14 @@ export default function TierConfigurator({ skus, slug, onDosageChange }: { skus:
 
       {/* 第二阶：周期 */}
       <div>
-        <p className="text-xs font-bold text-[#0F2D52] uppercase tracking-wide mb-2">第二步 · 选择服务周期</p>
+        <p className="text-xs font-bold text-clinical-navy uppercase tracking-wide mb-2">第二步 · 选择服务周期</p>
         <div className="flex flex-wrap gap-2">
           {periodOptions.map((p) => (
             <button
               key={p}
               onClick={() => pickPeriod(p)}
               className={`px-4 py-2 rounded-lg border text-sm font-semibold transition-colors text-left ${
-                effectivePeriod === p ? 'bg-[#0F2D52] text-white border-[#0F2D52]' : 'border-gray-200 text-gray-600 hover:border-[#0E7C7B]'
+                effectivePeriod === p ? 'bg-clinical-navy text-white border-clinical-navy' : 'border-gray-200 text-gray-600 hover:border-clinical-teal'
               }`}
             >
               {periodLabel[p] || p}
@@ -137,7 +137,7 @@ export default function TierConfigurator({ skus, slug, onDosageChange }: { skus:
 
       {/* 第三阶：层级 */}
       <div>
-        <p className="text-xs font-bold text-[#0F2D52] uppercase tracking-wide mb-2">第三步 · 选择权益层级</p>
+        <p className="text-xs font-bold text-clinical-navy uppercase tracking-wide mb-2">第三步 · 选择权益层级</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {tierOptions.map((t) => {
             const s = skus.find((x) => (x.dosage || '') === dosage && x.period === effectivePeriod && x.tier === t)
@@ -146,15 +146,15 @@ export default function TierConfigurator({ skus, slug, onDosageChange }: { skus:
                 key={t}
                 onClick={() => pickTier(t)}
                 className={`text-left p-4 rounded-xl border transition-colors ${
-                  effectiveTier === t ? 'border-[#0E7C7B] bg-[#0E7C7B]/5 ring-2 ring-[#0E7C7B]/20' : 'border-gray-200 hover:border-[#0E7C7B]'
+                  effectiveTier === t ? 'border-clinical-teal bg-clinical-teal/5 ring-2 ring-clinical-teal/20' : 'border-gray-200 hover:border-clinical-teal'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-bold text-[#0F2D52]">{tierLabel[t]}</span>
-                  {s?.hasEr1 && <span className="text-[10px] bg-[#0E7C7B]/10 text-[#0E7C7B] font-bold px-1.5 py-0.5 rounded">含心口贴</span>}
+                  <span className="text-sm font-bold text-clinical-navy">{tierLabel[t]}</span>
+                  {s?.hasEr1 && <span className="text-[10px] bg-clinical-teal/10 text-clinical-teal font-bold px-1.5 py-0.5 rounded">含心口贴</span>}
                 </div>
                 <p className="text-xs text-gray-500 mb-1.5">{tierDesc[t]}</p>
-                {s && <p className="text-sm font-extrabold text-[#0E7C7B] tabular-nums">RMB {s.price.toLocaleString()}</p>}
+                {s && <p className="text-sm font-extrabold text-clinical-teal tabular-nums">RMB {s.price.toLocaleString()}</p>}
               </button>
             )
           })}
@@ -164,7 +164,7 @@ export default function TierConfigurator({ skus, slug, onDosageChange }: { skus:
       {/* 实时报价汇总 */}
       {sel && (
         <div className="bg-[#F6F8FA] rounded-xl p-5 border border-gray-100">
-          <p className="text-xs font-bold text-[#0F2D52] uppercase tracking-wide mb-3">已选权益包清单</p>
+          <p className="text-xs font-bold text-clinical-navy uppercase tracking-wide mb-3">已选权益包清单</p>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
               <span className="text-gray-500">核心药品</span>
@@ -194,11 +194,11 @@ export default function TierConfigurator({ skus, slug, onDosageChange }: { skus:
             </div>
             <div className="border-t border-gray-200 pt-3 flex items-baseline justify-between">
               <span className="text-gray-700 font-semibold">套装售价</span>
-              <span className="text-2xl font-extrabold text-[#0F2D52] tabular-nums">RMB {sel.price.toLocaleString()}</span>
+              <span className="text-2xl font-extrabold text-clinical-navy tabular-nums">RMB {sel.price.toLocaleString()}</span>
             </div>
             <button
               onClick={() => setShowSafety(true)}
-              className="mt-4 w-full px-6 py-3 bg-[#0E7C7B] text-white font-semibold rounded-xl hover:bg-[#0b6362] transition-colors"
+              className="mt-4 w-full px-6 py-3 bg-clinical-teal text-white font-semibold rounded-xl hover:bg-[#0b6362] transition-colors"
             >
               预约香港处方申领
             </button>

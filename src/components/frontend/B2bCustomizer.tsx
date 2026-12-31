@@ -82,7 +82,7 @@ export default function B2bCustomizer({ skus }: { skus: CustomSku[] }) {
     <div className="bg-white border border-gray-100 rounded-2xl p-6">
       <div className="flex items-center gap-2 mb-1">
         <span className="text-xl">🧬</span>
-        <h3 className="text-lg font-extrabold text-[#0F2D52]">B 端定制权益包配置器</h3>
+        <h3 className="text-lg font-extrabold text-clinical-navy">B 端定制权益包配置器</h3>
       </div>
       <p className="text-sm text-gray-500 mb-5">识别含红曲 / 山楂果 / 纳豆的高危组合，支持从 30 款备选膳食补充剂池一键替换为更契合机构风控偏好的安全组合。</p>
 
@@ -101,15 +101,15 @@ export default function B2bCustomizer({ skus }: { skus: CustomSku[] }) {
 
       {/* 高危识别 */}
       {selected && risk && (
-        <div className="bg-[#FDECEA] border border-[#C62828]/20 rounded-xl p-4 mb-4">
-          <p className="text-sm font-bold text-[#C62828] mb-1">⚠ 检测到高危组合</p>
-          <p className="text-sm text-[#C62828] leading-relaxed">{risk.risk}</p>
+        <div className="bg-[#FDECEA] border border-status-danger/20 rounded-xl p-4 mb-4">
+          <p className="text-sm font-bold text-status-danger mb-1">⚠ 检测到高危组合</p>
+          <p className="text-sm text-status-danger leading-relaxed">{risk.risk}</p>
           {suggested && (
             <div className="mt-3 flex items-center gap-2 flex-wrap">
               <span className="text-sm text-gray-600">安全替代建议：</span>
               <button
                 onClick={() => setCustomSupp(suggested.name)}
-                className="px-3 py-1.5 bg-[#0E7C7B] text-white text-xs font-bold rounded-lg hover:bg-[#0b6362] transition-colors"
+                className="px-3 py-1.5 bg-clinical-teal text-white text-xs font-bold rounded-lg hover:bg-[#0b6362] transition-colors"
               >
                 一键替换为 {suggested.name}
               </button>
@@ -125,20 +125,20 @@ export default function B2bCustomizer({ skus }: { skus: CustomSku[] }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-56 overflow-y-auto">
             <button
               onClick={() => setCustomSupp('')}
-              className={`text-left px-3 py-2 rounded-lg border text-xs transition-colors ${customSupp === '' ? 'border-[#0E7C7B] bg-[#0E7C7B]/5 ring-2 ring-[#0E7C7B]/20' : 'border-gray-200 hover:border-[#0E7C7B]'}`}
+              className={`text-left px-3 py-2 rounded-lg border text-xs transition-colors ${customSupp === '' ? 'border-clinical-teal bg-clinical-teal/5 ring-2 ring-clinical-teal/20' : 'border-gray-200 hover:border-clinical-teal'}`}
             >
-              <span className="font-semibold text-[#0F2D52]">保持原组合</span>
+              <span className="font-semibold text-clinical-navy">保持原组合</span>
               <span className="block text-gray-400">{selected.supplement}</span>
             </button>
             {pool.map((p) => (
               <button
                 key={p.name}
                 onClick={() => setCustomSupp(p.name)}
-                className={`text-left px-3 py-2 rounded-lg border text-xs transition-colors ${customSupp === p.name ? 'border-[#0E7C7B] bg-[#0E7C7B]/5 ring-2 ring-[#0E7C7B]/20' : 'border-gray-200 hover:border-[#0E7C7B]'}`}
+                className={`text-left px-3 py-2 rounded-lg border text-xs transition-colors ${customSupp === p.name ? 'border-clinical-teal bg-clinical-teal/5 ring-2 ring-clinical-teal/20' : 'border-gray-200 hover:border-clinical-teal'}`}
               >
-                <span className="font-semibold text-[#0F2D52] block">{p.name}</span>
+                <span className="font-semibold text-clinical-navy block">{p.name}</span>
                 <span className="text-gray-400">{p.comp} · ¥{p.price}</span>
-                {p.tag && <span className="text-[10px] text-[#0E7C7B] font-semibold">{p.tag}</span>}
+                {p.tag && <span className="text-[10px] text-clinical-teal font-semibold">{p.tag}</span>}
               </button>
             ))}
           </div>
@@ -148,7 +148,7 @@ export default function B2bCustomizer({ skus }: { skus: CustomSku[] }) {
       {/* 定制方案预览 */}
       {selected && (
         <div className="bg-[#F6F8FA] rounded-xl p-5 border border-gray-100">
-          <p className="text-xs font-bold text-[#0F2D52] uppercase tracking-wide mb-3">定制方案预览</p>
+          <p className="text-xs font-bold text-clinical-navy uppercase tracking-wide mb-3">定制方案预览</p>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
               <span className="text-gray-500">核心药品</span>
@@ -160,7 +160,7 @@ export default function B2bCustomizer({ skus }: { skus: CustomSku[] }) {
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">膳食补充剂</span>
-              <span className={`font-medium ${customSupp === '' ? 'text-gray-800' : 'text-[#0E7C7B]'}`}>
+              <span className={`font-medium ${customSupp === '' ? 'text-gray-800' : 'text-clinical-teal'}`}>
                 {customSupp === '' ? selected.supplement : customSupp}
                 {customSupp !== '' && <span className="text-xs text-gray-400">（已替换）</span>}
               </span>
@@ -173,13 +173,13 @@ export default function B2bCustomizer({ skus }: { skus: CustomSku[] }) {
             )}
             <div className="border-t border-gray-200 pt-3 flex items-baseline justify-between">
               <span className="text-gray-700 font-semibold">定制方案售价</span>
-              <span className="text-xl font-extrabold text-[#0F2D52] tabular-nums">RMB {selected.price.toLocaleString()}</span>
+              <span className="text-xl font-extrabold text-clinical-navy tabular-nums">RMB {selected.price.toLocaleString()}</span>
             </div>
             <p className="text-xs text-gray-400">定制替换仅调整膳食补充剂品类，零售指导价以商务合同最终核价为准；不含任何内部结算或分成条款。</p>
           </div>
           <div className="flex gap-2 mt-4">
             <button onClick={reset} className="px-4 py-2 text-sm font-semibold border border-gray-200 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">重置</button>
-            <a href="/contact" className="px-5 py-2 text-sm font-bold bg-[#0F2D52] text-white rounded-lg hover:bg-[#123a66] transition-colors">提交定制需求 →</a>
+            <a href="/contact" className="px-5 py-2 text-sm font-bold bg-clinical-navy text-white rounded-lg hover:bg-[#123a66] transition-colors">提交定制需求 →</a>
           </div>
         </div>
       )}

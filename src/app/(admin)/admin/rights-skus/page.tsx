@@ -33,7 +33,7 @@ const B2B_TAGS = ['', '高频获客', '中高端', '高净值']
 
 const EMPTY = { code: '', drugFamilyId: 0, dosage: '', period: '3月', tier: '基础', drugCount: '', supplement: '', otc: '', hasEr1: false, price: 0, b2bTag: '', sortOrder: 0, imageDisplayMode: 'AUTO_COLLAGE', customCoverUrl: '', customBannerUrl: '', appendItemGallery: true, collageItemOrder: '' }
 
-const FIELD = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]'
+const FIELD = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy'
 const LABEL = 'block text-xs font-medium text-gray-600 mb-1'
 
 export default function RightsSkusPage() {
@@ -155,7 +155,7 @@ export default function RightsSkusPage() {
           <div><label className={LABEL}>排序权重</label><input type="number" min={0} value={form.sortOrder} onChange={(e) => setF('sortOrder', parseInt(e.target.value) || 0)} className={FIELD} /></div>
           <div className="flex items-end"><label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={form.hasEr1} onChange={(e) => setF('hasEr1', e.target.checked)} />含乐普 ER1 心口贴</label></div>
         </div>
-        <button type="submit" disabled={saving} className="mt-4 px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">{saving ? '添加中...' : '+ 添加'}</button>
+        <button type="submit" disabled={saving} className="mt-4 px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60">{saving ? '添加中...' : '+ 添加'}</button>
       </form>
 
       {/* 列表 */}
@@ -185,7 +185,7 @@ export default function RightsSkusPage() {
                 </div>
                 {/* 视觉展示与图片配置 */}
                 <div className="border-t border-blue-100 pt-3 mt-1">
-                  <p className="text-xs font-semibold text-[#0A2647] mb-2">视觉展示与图片配置</p>
+                  <p className="text-xs font-semibold text-brand-navy mb-2">视觉展示与图片配置</p>
                   <div className="flex gap-4 mb-3">
                     <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
                       <input type="radio" name="imgMode" checked={editForm.imageDisplayMode !== 'CUSTOM_OVERRIDE'} onChange={() => setE('imageDisplayMode', 'AUTO_COLLAGE')} />
@@ -210,7 +210,7 @@ export default function RightsSkusPage() {
                   )}
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={handleEditSave} disabled={editSaving} className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">{editSaving ? '保存中...' : '保存'}</button>
+                  <button onClick={handleEditSave} disabled={editSaving} className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60">{editSaving ? '保存中...' : '保存'}</button>
                   <button onClick={() => { setEditId(null); setEditForm(null) }} className="px-5 py-2 bg-gray-100 text-gray-600 text-sm font-semibold rounded-lg hover:bg-gray-200 transition-colors">取消</button>
                 </div>
               </div>
@@ -221,15 +221,15 @@ export default function RightsSkusPage() {
                     <span className="font-medium text-gray-800">{s.drugFamily?.hkBrandName || `#${s.drugFamilyId}`}</span>
                     {s.dosage && <span className="text-xs text-gray-500">{s.dosage}</span>}
                     <span className="text-xs text-gray-500">{s.period}</span>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#0F2D52]/10 text-[#0F2D52]">{s.tier}包</span>
-                    {s.hasEr1 && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[#0E7C7B]/10 text-[#0E7C7B]">ER1</span>}
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-clinical-navy/10 text-clinical-navy">{s.tier}包</span>
+                    {s.hasEr1 && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-clinical-teal/10 text-clinical-teal">ER1</span>}
                     {s.b2bTag && <span className="text-xs text-gray-400">· {s.b2bTag}</span>}
                   </div>
                   <p className="text-xs text-gray-400 mt-0.5 truncate">{[s.drugCount, s.supplement, s.otc].filter(Boolean).join(' · ') || '—'}</p>
                 </div>
-                <div className="text-sm font-bold text-[#0E7C7B] w-20 text-right flex-shrink-0">¥{s.price.toLocaleString()}</div>
+                <div className="text-sm font-bold text-clinical-teal w-20 text-right flex-shrink-0">¥{s.price.toLocaleString()}</div>
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <button onClick={() => { setEditId(s.id); setEditForm({ ...s }) }} className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5 transition-colors">编辑</button>
+                  <button onClick={() => { setEditId(s.id); setEditForm({ ...s }) }} className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5 transition-colors">编辑</button>
                   <button onClick={() => handleDelete(s.id)} className="px-3 py-1.5 text-xs font-medium text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-colors">删除</button>
                 </div>
               </div>

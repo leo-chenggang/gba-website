@@ -43,7 +43,7 @@ export default function BundleGallery({ frames, caption }: { frames: GalleryFram
         )}
         {/* 帧类型标签 */}
         {frame.badge && (
-          <span className="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-[#0F2D52]/85 text-white">
+          <span className="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-clinical-navy/85 text-white">
             {frame.badge}
           </span>
         )}
@@ -57,7 +57,7 @@ export default function BundleGallery({ frames, caption }: { frames: GalleryFram
               key={f.key}
               onClick={() => setActive(i)}
               className={`shrink-0 w-14 h-14 rounded-lg overflow-hidden border-2 transition-colors ${
-                i === active ? 'border-[#0E7C7B]' : 'border-white/15 hover:border-white/40'
+                i === active ? 'border-clinical-teal' : 'border-white/15 hover:border-white/40'
               }`}
             >
               {f.isCollage ? (

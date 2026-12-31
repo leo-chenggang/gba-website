@@ -49,7 +49,7 @@ export function PiiField({ value, masked = true, onUnlock }: PiiFieldProps) {
         <button
           type="button"
           onClick={handleUnlock}
-          className="text-xs text-[#0A2647] underline underline-offset-2 transition-colors hover:text-[#C9A84C]"
+          className="text-xs text-brand-navy underline underline-offset-2 transition-colors hover:text-brand-gold"
         >
           查看
         </button>

@@ -89,26 +89,26 @@ export default function PartnerAccountsPage() {
 
       {/* 新增表单 */}
       <form onSubmit={handleAdd} className="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-        <h3 className="font-semibold text-[#0A2647] mb-4">新建授权账号</h3>
+        <h3 className="font-semibold text-brand-navy mb-4">新建授权账号</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">公司名 *</label>
             <input value={form.companyName} onChange={(e) => setForm({ ...form, companyName: e.target.value })} required
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">邮箱 *</label>
             <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">初始密码 *</label>
             <input type="text" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
         </div>
         <button type="submit" disabled={saving}
-          className="mt-4 px-5 py-2 bg-[#0A2647] text-white rounded-lg text-sm font-semibold hover:bg-[#0d3060] disabled:opacity-60">
+          className="mt-4 px-5 py-2 bg-brand-navy text-white rounded-lg text-sm font-semibold hover:bg-brand-navy-soft disabled:opacity-60">
           {saving ? '创建中...' : '创建账号'}
         </button>
       </form>
@@ -117,7 +117,7 @@ export default function PartnerAccountsPage() {
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-[#0A2647] text-white text-left">
+            <tr className="bg-brand-navy text-white text-left">
               <th className="px-4 py-2.5 font-semibold">公司名</th>
               <th className="px-4 py-2.5 font-semibold">邮箱</th>
               <th className="px-4 py-2.5 font-semibold">授权码</th>
@@ -152,7 +152,7 @@ export default function PartnerAccountsPage() {
       {editId !== null && editForm && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md space-y-4">
-            <h3 className="font-semibold text-[#0A2647]">编辑账号</h3>
+            <h3 className="font-semibold text-brand-navy">编辑账号</h3>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">公司名</label>
               <input value={editForm.companyName} onChange={(e) => setEditForm({ ...editForm, companyName: e.target.value })}
@@ -168,7 +168,7 @@ export default function PartnerAccountsPage() {
               账号启用
             </label>
             <div className="flex gap-2 pt-2">
-              <button onClick={handleEditSave} className="px-4 py-2 bg-[#0A2647] text-white rounded-lg text-sm">保存</button>
+              <button onClick={handleEditSave} className="px-4 py-2 bg-brand-navy text-white rounded-lg text-sm">保存</button>
               <button onClick={() => { setEditId(null); setEditForm(null) }} className="px-4 py-2 border border-gray-200 rounded-lg text-sm">取消</button>
             </div>
           </div>

@@ -69,8 +69,8 @@ export default function ComplianceSectionsPage() {
         {sections.map((s) => (
           <div key={s.key} className="bg-white rounded-xl border border-gray-200 p-5">
             <div className="flex items-center gap-3">
-              <span className="w-8 h-8 rounded-lg bg-[#0A2647] text-[#C9A84C] font-bold flex items-center justify-center text-sm shrink-0">{s.sortOrder <= 13 ? s.sortOrder : '附'}</span>
-              <h3 className="font-semibold text-[#0A2647] flex-1">{s.title}</h3>
+              <span className="w-8 h-8 rounded-lg bg-brand-navy text-brand-gold font-bold flex items-center justify-center text-sm shrink-0">{s.sortOrder <= 13 ? s.sortOrder : '附'}</span>
+              <h3 className="font-semibold text-brand-navy flex-1">{s.title}</h3>
               <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${
                 s.riskLevel === 'ok' ? 'bg-green-100 text-green-700' : s.riskLevel === 'warn' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'
               }`}>
@@ -85,28 +85,28 @@ export default function ComplianceSectionsPage() {
                   <label className="block text-sm font-medium text-gray-700 mb-1">章节标题</label>
                   <input value={editForm.title}
                     onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">结论横幅文案</label>
                   <textarea value={editForm.conclusion}
                     onChange={(e) => setEditForm({ ...editForm, conclusion: e.target.value })}
                     rows={2}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">风险等级</label>
                   <div className="flex gap-2">
                     {RISK_OPTIONS.map((o) => (
                       <button key={o.value} onClick={() => setEditForm({ ...editForm, riskLevel: o.value })}
-                        className={`px-4 py-2 rounded-lg text-sm border ${editForm.riskLevel === o.value ? 'border-[#0A2647] bg-[#0A2647] text-white font-semibold' : 'border-gray-200 hover:bg-gray-50'}`}>
+                        className={`px-4 py-2 rounded-lg text-sm border ${editForm.riskLevel === o.value ? 'border-brand-navy bg-brand-navy text-white font-semibold' : 'border-gray-200 hover:bg-gray-50'}`}>
                         {o.label}
                       </button>
                     ))}
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-[#0A2647] text-white rounded-lg text-sm font-semibold disabled:opacity-60">保存</button>
+                  <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-brand-navy text-white rounded-lg text-sm font-semibold disabled:opacity-60">保存</button>
                   <button onClick={() => { setEditKey(null); setEditForm(null) }} className="px-4 py-2 border border-gray-200 rounded-lg text-sm">取消</button>
                 </div>
               </div>

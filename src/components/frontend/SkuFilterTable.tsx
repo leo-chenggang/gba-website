@@ -239,17 +239,17 @@ export default function SkuFilterTable({ skus }: { skus: B2bSku[] }) {
           <option value="">全部价位段</option>
           {priceBands.map((b, i) => <option key={i} value={i}>{b.label}</option>)}
         </select>
-        <button onClick={reset} className="text-sm text-[#0E7C7B] font-semibold hover:underline ml-auto">重置筛选</button>
+        <button onClick={reset} className="text-sm text-clinical-teal font-semibold hover:underline ml-auto">重置筛选</button>
       </div>
 
       {/* 结果计数 */}
-      <p className="text-sm text-gray-500 mb-3">共 <span className="font-bold text-[#0F2D52]">{filtered.length}</span> 款权益包（全量 57 款）</p>
+      <p className="text-sm text-gray-500 mb-3">共 <span className="font-bold text-clinical-navy">{filtered.length}</span> 款权益包（全量 57 款）</p>
 
       {/* 数据表格 */}
       <div className="bg-white border border-gray-100 rounded-xl overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-[#0F2D52] text-white text-left">
+            <tr className="bg-clinical-navy text-white text-left">
               <th className="px-3 py-3 font-semibold whitespace-nowrap text-center">选</th>
               <th className="px-4 py-3 font-semibold whitespace-nowrap">权益包名称</th>
               <th className="px-4 py-3 font-semibold whitespace-nowrap">病症</th>
@@ -264,11 +264,11 @@ export default function SkuFilterTable({ skus }: { skus: B2bSku[] }) {
           </thead>
           <tbody>
             {filtered.map((s, i) => (
-              <tr key={s.id} className={`border-t border-gray-100 ${inBasket(s.id) ? 'bg-[#0E7C7B]/5' : i % 2 === 0 ? 'bg-white' : 'bg-[#F6F8FA]'}`}>
+              <tr key={s.id} className={`border-t border-gray-100 ${inBasket(s.id) ? 'bg-clinical-teal/5' : i % 2 === 0 ? 'bg-white' : 'bg-[#F6F8FA]'}`}>
                 <td className="px-3 py-3 text-center">
-                  <input type="checkbox" checked={inBasket(s.id)} onChange={() => toggleBasket(s)} className="w-4 h-4 accent-[#0E7C7B] cursor-pointer" />
+                  <input type="checkbox" checked={inBasket(s.id)} onChange={() => toggleBasket(s)} className="w-4 h-4 accent-clinical-teal cursor-pointer" />
                 </td>
-                <td className="px-4 py-3 font-semibold text-[#0F2D52] whitespace-nowrap">
+                <td className="px-4 py-3 font-semibold text-clinical-navy whitespace-nowrap">
                   <div className="flex items-center gap-2.5">
                     {/* 48×48 复合缩略图 + Hover 320px 预览卡 */}
                     <div className="relative group shrink-0">
@@ -284,7 +284,7 @@ export default function SkuFilterTable({ skus }: { skus: B2bSku[] }) {
                       </div>
                       {/* Hover 预览卡 */}
                       <div className="absolute left-0 top-full mt-1 z-30 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity pointer-events-none">
-                        <p className="text-xs font-bold text-[#0F2D52] mb-3">{s.family.hkBrandName} · {tierLabel[s.tier]}{s.dosage ? ' ' + s.dosage : ''}</p>
+                        <p className="text-xs font-bold text-clinical-navy mb-3">{s.family.hkBrandName} · {tierLabel[s.tier]}{s.dosage ? ' ' + s.dosage : ''}</p>
                         <div className="space-y-2">
                           {items(s).map((it, i) => (
                             <div key={i} className="flex items-center gap-2.5">
@@ -296,7 +296,7 @@ export default function SkuFilterTable({ skus }: { skus: B2bSku[] }) {
                                 )}
                               </div>
                               <div className="min-w-0">
-                                <p className="text-xs font-semibold text-[#0F2D52] truncate">{it.name}</p>
+                                <p className="text-xs font-semibold text-clinical-navy truncate">{it.name}</p>
                                 <p className="text-[10px] text-gray-400 font-mono truncate">{it.reg || it.cat}</p>
                               </div>
                             </div>
@@ -316,16 +316,16 @@ export default function SkuFilterTable({ skus }: { skus: B2bSku[] }) {
                   {s.family.mainlandBrand && <span className="text-gray-400 text-xs ml-1">（{s.family.mainlandBrand}）</span>}
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap">
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${s.family.isOriginator ? 'bg-[#0E7C7B] text-white' : 'border border-[#0F2D52] text-[#0F2D52]'}`}>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${s.family.isOriginator ? 'bg-clinical-teal text-white' : 'border border-clinical-navy text-clinical-navy'}`}>
                     {s.family.isOriginator ? '原研' : '品牌仿制'}
                   </span>
                 </td>
                 <td className="px-4 py-3 text-gray-500 whitespace-nowrap tabular-nums">{s.family.regNos}</td>
                 <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{s.period}</td>
                 <td className="px-4 py-3 text-gray-600 text-xs max-w-[180px]">{supportText(s)}</td>
-                <td className="px-4 py-3 text-right font-extrabold text-[#0E7C7B] whitespace-nowrap tabular-nums">{s.price.toLocaleString()}</td>
+                <td className="px-4 py-3 text-right font-extrabold text-clinical-teal whitespace-nowrap tabular-nums">{s.price.toLocaleString()}</td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">
-                  <Link href={`/rights/${s.family.slug}`} className="text-xs font-semibold text-[#1D4ED8] hover:underline">医学档案</Link>
+                  <Link href={`/rights/${s.family.slug}`} className="text-xs font-semibold text-status-info hover:underline">医学档案</Link>
                 </td>
               </tr>
             ))}
@@ -335,7 +335,7 @@ export default function SkuFilterTable({ skus }: { skus: B2bSku[] }) {
 
       {/* 方案篮固定栏 */}
       <div className="sticky bottom-4 mt-6">
-        <div className="bg-[#0F2D52] text-white rounded-2xl shadow-2xl px-5 py-4 flex flex-wrap items-center gap-4">
+        <div className="bg-clinical-navy text-white rounded-2xl shadow-2xl px-5 py-4 flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
             <span className="text-xl">🧺</span>
             <div>
@@ -346,7 +346,7 @@ export default function SkuFilterTable({ skus }: { skus: B2bSku[] }) {
           <div className="flex gap-2 ml-auto">
             <button onClick={clearBasket} disabled={basket.length === 0} className="px-4 py-2 text-sm font-semibold border border-white/30 rounded-lg hover:bg-white/10 transition-colors disabled:opacity-40">清空</button>
             <button onClick={exportPdf} disabled={basket.length === 0} className="px-4 py-2 text-sm font-semibold bg-white/10 border border-white/30 rounded-lg hover:bg-white/20 transition-colors disabled:opacity-40">导出 PDF</button>
-            <button onClick={exportExcel} disabled={basket.length === 0 || exporting} className="px-5 py-2 text-sm font-bold bg-[#0E7C7B] rounded-lg hover:bg-[#0b6362] transition-colors disabled:opacity-60">
+            <button onClick={exportExcel} disabled={basket.length === 0 || exporting} className="px-5 py-2 text-sm font-bold bg-clinical-teal rounded-lg hover:bg-[#0b6362] transition-colors disabled:opacity-60">
               {exporting ? '导出中...' : '导出 Excel 立项清单'}
             </button>
           </div>

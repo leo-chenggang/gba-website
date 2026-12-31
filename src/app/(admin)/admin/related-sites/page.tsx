@@ -134,25 +134,25 @@ export default function RelatedSitesPage() {
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">名称 *</label>
             <input required value={form.name} onChange={(e) => setF('name', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="立康臻選品" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">英文名称</label>
             <input value={form.nameEn} onChange={(e) => setF('nameEn', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="LCONE Selection" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">域名</label>
             <input value={form.domain} onChange={(e) => setF('domain', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="lcone.hk" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">链接地址 *</label>
             <input required value={form.url} onChange={(e) => setF('url', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="https://www.lcone.hk" />
           </div>
           <div className="sm:col-span-2">
@@ -167,18 +167,18 @@ export default function RelatedSitesPage() {
           <div className="sm:col-span-2">
             <label className="block text-xs font-medium text-gray-600 mb-1">一句话定位</label>
             <input value={form.description} onChange={(e) => setF('description', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
               placeholder="港壹醫 B 端選品網 — 香港註冊處方藥與保健品目錄配對" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">排序权重（越小越靠前）</label>
             <input type="number" min={0} value={form.sortOrder}
               onChange={(e) => setF('sortOrder', parseInt(e.target.value) || 0)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
         </div>
         <button type="submit" disabled={saving}
-          className="mt-4 px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">
+          className="mt-4 px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60">
           {saving ? '添加中...' : '+ 添加'}
         </button>
       </form>
@@ -200,22 +200,22 @@ export default function RelatedSitesPage() {
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">名称 *</label>
                       <input required value={editForm.name} onChange={(e) => setE('name', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">英文名称</label>
                       <input value={editForm.nameEn || ''} onChange={(e) => setE('nameEn', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">域名</label>
                       <input value={editForm.domain} onChange={(e) => setE('domain', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">链接地址 *</label>
                       <input required value={editForm.url} onChange={(e) => setE('url', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                     </div>
                     <div className="sm:col-span-2">
                       <ImageUploader
@@ -229,13 +229,13 @@ export default function RelatedSitesPage() {
                     <div className="sm:col-span-2">
                       <label className="block text-xs font-medium text-gray-600 mb-1">一句话定位</label>
                       <input value={editForm.description || ''} onChange={(e) => setE('description', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-gray-600 mb-1">排序权重</label>
                       <input type="number" min={0} value={editForm.sortOrder}
                         onChange={(e) => setE('sortOrder', parseInt(e.target.value) || 0)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                     </div>
                     <div className="flex items-end">
                       <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
@@ -246,7 +246,7 @@ export default function RelatedSitesPage() {
                   </div>
                   <div className="flex gap-3">
                     <button onClick={handleEditSave} disabled={editSaving}
-                      className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">
+                      className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60">
                       {editSaving ? '保存中...' : '保存'}
                     </button>
                     <button onClick={() => { setEditId(null); setEditForm(null) }}
@@ -257,7 +257,7 @@ export default function RelatedSitesPage() {
                 </div>
               ) : (
                 <div key={s.id} className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50 transition-colors">
-                  <div className="w-10 h-10 shrink-0 rounded-lg overflow-hidden bg-[#0A2647] flex items-center justify-center">
+                  <div className="w-10 h-10 shrink-0 rounded-lg overflow-hidden bg-brand-navy flex items-center justify-center">
                     {s.logoUrl ? (
                       <img src={s.logoUrl} alt={s.name} className="w-full h-full object-contain" />
                     ) : (
@@ -267,7 +267,7 @@ export default function RelatedSitesPage() {
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-gray-800 truncate">{s.name}</p>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-xs text-[#0A2647] font-semibold">{s.domain}</span>
+                      <span className="text-xs text-brand-navy font-semibold">{s.domain}</span>
                       <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${s.isActive ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
                         {s.isActive ? '显示中' : '已隐藏'}
                       </span>
@@ -276,18 +276,18 @@ export default function RelatedSitesPage() {
                   </div>
                   <div className="flex flex-col items-center gap-0.5 shrink-0">
                     <button onClick={() => move(index, -1)} disabled={index === 0}
-                      aria-label="上移" className="p-0.5 text-gray-400 hover:text-[#0A2647] disabled:opacity-30 disabled:cursor-not-allowed">
+                      aria-label="上移" className="p-0.5 text-gray-400 hover:text-brand-navy disabled:opacity-30 disabled:cursor-not-allowed">
                       <ChevronUp className="w-4 h-4" />
                     </button>
                     <span className="text-xs text-gray-500 font-medium w-6 text-center">{index + 1}</span>
                     <button onClick={() => move(index, 1)} disabled={index === sites.length - 1}
-                      aria-label="下移" className="p-0.5 text-gray-400 hover:text-[#0A2647] disabled:opacity-30 disabled:cursor-not-allowed">
+                      aria-label="下移" className="p-0.5 text-gray-400 hover:text-brand-navy disabled:opacity-30 disabled:cursor-not-allowed">
                       <ChevronDown className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <button onClick={() => startEdit(s)}
-                      className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5 transition-colors">
+                      className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5 transition-colors">
                       编辑
                     </button>
                     <button onClick={() => handleDelete(s.id)}

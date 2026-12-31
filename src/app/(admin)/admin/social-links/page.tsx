@@ -64,7 +64,7 @@ export default function SocialLinksPage() {
           <p className="text-sm text-gray-500 mt-1">管理公众号、LinkedIn（支持团队个人多个）等社交链接，显示在页脚</p>
         </div>
         <button onClick={() => { setEditing({ ...EMPTY }); setShowForm(true) }}
-          className="flex items-center gap-1.5 px-4 py-2 bg-[#0A2647] text-white text-sm rounded-lg hover:bg-[#0d3060]">
+          className="flex items-center gap-1.5 px-4 py-2 bg-brand-navy text-white text-sm rounded-lg hover:bg-brand-navy-soft">
           <Plus className="w-4 h-4" /> 添加链接
         </button>
       </div>
@@ -100,7 +100,7 @@ export default function SocialLinksPage() {
                       </button>
                     </td>
                     <td className="px-4 py-3 text-right space-x-2">
-                      <button onClick={() => { setEditing({ ...l }); setShowForm(true) }} className="text-gray-400 hover:text-[#0A2647]"><Pencil className="w-4 h-4 inline" /></button>
+                      <button onClick={() => { setEditing({ ...l }); setShowForm(true) }} className="text-gray-400 hover:text-brand-navy"><Pencil className="w-4 h-4 inline" /></button>
                       <button onClick={() => remove(l.id)} className="text-gray-400 hover:text-red-500"><Trash2 className="w-4 h-4 inline" /></button>
                     </td>
                   </tr>
@@ -145,7 +145,7 @@ export default function SocialLinksPage() {
             </div>
             <div className="flex justify-end gap-3 pt-2">
               <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-gray-500 hover:text-gray-700">取消</button>
-              <button type="submit" className="px-5 py-2 bg-[#0A2647] text-white text-sm rounded-lg">保存</button>
+              <button type="submit" className="px-5 py-2 bg-brand-navy text-white text-sm rounded-lg">保存</button>
             </div>
           </form>
         </div>

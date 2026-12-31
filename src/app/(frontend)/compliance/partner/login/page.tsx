@@ -88,7 +88,7 @@ export default function PartnerLoginPage() {
           {error && <p className="text-sm text-red-500 text-center">{error}</p>}
 
           <button type="submit" disabled={loading}
-            className="w-full py-2.5 bg-[var(--brand-navy)] text-white rounded-lg text-sm font-semibold hover:bg-[#0d3060] transition-colors disabled:opacity-60">
+            className="w-full py-2.5 bg-[var(--brand-navy)] text-white rounded-lg text-sm font-semibold hover:bg-brand-navy-soft transition-colors disabled:opacity-60">
             {loading ? '登录中...' : '登 录'}
           </button>
         </form>

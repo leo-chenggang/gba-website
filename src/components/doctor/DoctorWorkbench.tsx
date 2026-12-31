@@ -139,7 +139,7 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center gap-2.5">
-            <Stethoscope className="w-6 h-6 text-[#0A2647]" />
+            <Stethoscope className="w-6 h-6 text-brand-navy" />
             <h1 className="text-xl font-bold text-[#0F172A]">医生学术协作工作台</h1>
           </div>
           <p className="text-xs text-gray-500 mt-1">
@@ -157,13 +157,13 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="检索 INN / 内地商品名 / 港版商品名 / HK 注册号 / 盐基"
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#0A2647]/40 focus:ring-2 focus:ring-[#0A2647]/10"
+              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-navy/40 focus:ring-2 focus:ring-brand-navy/10"
             />
           </div>
           <div className="flex gap-2 flex-wrap">
             <button
               onClick={() => setCategory('')}
-              className={`px-3 py-1.5 text-xs rounded-lg transition-colors ${!category ? 'bg-[#0A2647] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
+              className={`px-3 py-1.5 text-xs rounded-lg transition-colors ${!category ? 'bg-brand-navy text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
             >
               全部
             </button>
@@ -171,7 +171,7 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
               <button
                 key={c}
                 onClick={() => setCategory(c)}
-                className={`px-3 py-1.5 text-xs rounded-lg transition-colors ${category === c ? 'bg-[#0A2647] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
+                className={`px-3 py-1.5 text-xs rounded-lg transition-colors ${category === c ? 'bg-brand-navy text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
               >
                 {c}
               </button>
@@ -191,11 +191,11 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
                   <button
                     key={d.id}
                     onClick={() => setSelectedId(d.id)}
-                    className={`w-full text-left px-4 py-3 border-b border-gray-50 transition-colors ${selectedId === d.id ? 'bg-[#0A2647]/5 border-l-2 border-l-[#0A2647]' : 'hover:bg-gray-50'}`}
+                    className={`w-full text-left px-4 py-3 border-b border-gray-50 transition-colors ${selectedId === d.id ? 'bg-brand-navy/5 border-l-2 border-l-brand-navy' : 'hover:bg-gray-50'}`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold text-[#0F172A]">{d.hkBrandName}</span>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded ${d.isOriginator ? 'bg-[#0A2647]/10 text-[#0A2647]' : 'bg-gray-100 text-gray-500'}`}>
+                      <span className={`text-[10px] px-1.5 py-0.5 rounded ${d.isOriginator ? 'bg-brand-navy/10 text-brand-navy' : 'bg-gray-100 text-gray-500'}`}>
                         {d.isOriginator ? '原研' : '品牌仿制'}
                       </span>
                     </div>
@@ -214,14 +214,14 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
             <div className="bg-white rounded-xl border border-gray-200 p-5">
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <h2 className="text-lg font-bold text-[#0F172A]">{selected.hkBrandName}</h2>
-                <span className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${selected.isOriginator ? 'bg-[#0A2647] text-white' : 'bg-gray-200 text-gray-600'}`}>
+                <span className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${selected.isOriginator ? 'bg-brand-navy text-white' : 'bg-gray-200 text-gray-600'}`}>
                   {selected.isOriginator ? '原研药 Originator' : '国际大厂品牌仿制药 Branded Generic'}
                 </span>
                 <span className="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 font-semibold">
                   HK {selected.legalClass || 'POM'}
                 </span>
                 {selected.hkRegNoStatus && selected.hkRegNoStatus !== 'FROZEN' && (
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] border border-dashed border-[#B45309]/40">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FEF3C7] text-status-warn border border-dashed border-status-warn/40">
                     注册号待药剂师实盒复核
                   </span>
                 )}
@@ -238,20 +238,20 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
 
               {/* 规格差异强警示 */}
               {selected.specWarning && (
-                <div className="mt-3 bg-[#FEF3C7] border border-[#B45309]/20 rounded-lg p-3 text-sm text-[#B45309]">
+                <div className="mt-3 bg-[#FEF3C7] border border-status-warn/20 rounded-lg p-3 text-sm text-status-warn">
                   ⚠️ {selected.specWarning}
                 </div>
               )}
 
               {/* 操作按钮 */}
               <div className="mt-4 flex flex-wrap gap-2">
-                <button onClick={askAi} className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#0A2647] rounded-lg hover:bg-[#123a66] transition-colors">
+                <button onClick={askAi} className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-brand-navy rounded-lg hover:bg-[#123a66] transition-colors">
                   <Stethoscope className="w-4 h-4" /> AI 学术副驾
                 </button>
-                <button onClick={() => setShowBrief(true)} className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-[#0A2647] border border-[#0A2647] rounded-lg hover:bg-[#0A2647]/5 transition-colors">
+                <button onClick={() => setShowBrief(true)} className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-brand-navy border border-brand-navy rounded-lg hover:bg-brand-navy/5 transition-colors">
                   <FileText className="w-4 h-4" /> 生成评估简报
                 </button>
-                <button onClick={() => setShowTicket(true)} className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-[#0A2647] border border-[#0A2647] rounded-lg hover:bg-[#0A2647]/5 transition-colors">
+                <button onClick={() => setShowTicket(true)} className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-brand-navy border border-brand-navy rounded-lg hover:bg-brand-navy/5 transition-colors">
                   <MessageSquare className="w-4 h-4" /> 发起药剂师病例探讨
                 </button>
               </div>
@@ -262,7 +262,7 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
               {moduleSections.map((sec, i) =>
                 sec.content ? (
                   <div key={i} className="p-4">
-                    <h3 className="text-sm font-bold text-[#0A2647] mb-1.5">{sec.label}</h3>
+                    <h3 className="text-sm font-bold text-brand-navy mb-1.5">{sec.label}</h3>
                     <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{sec.content}</p>
                   </div>
                 ) : null
@@ -311,22 +311,22 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
             </div>
             <div className="px-6 py-5 space-y-4 text-sm text-gray-700">
               <div>
-                <p className="font-bold text-[#0A2647] mb-1">药品注册身份与两地规格核对</p>
+                <p className="font-bold text-brand-navy mb-1">药品注册身份与两地规格核对</p>
                 <p>{selected.hkBrandName}（{selected.genericName}）· {selected.isOriginator ? '原研药' : '国际品牌仿制药'} · HK {selected.regNos} · {selected.legalClass}</p>
                 {selected.mainlandBrand && <p>内地对照：{selected.mainlandBrand}</p>}
-                {selected.specWarning && <p className="text-[#B45309] mt-1">⚠️ {selected.specWarning}</p>}
+                {selected.specWarning && <p className="text-status-warn mt-1">⚠️ {selected.specWarning}</p>}
               </div>
               <div>
-                <p className="font-bold text-[#0A2647] mb-1">高危/中危 DDI 与同包冲突扫描</p>
+                <p className="font-bold text-brand-navy mb-1">高危/中危 DDI 与同包冲突扫描</p>
                 {relatedDdi.length === 0 ? <p>未命中已录入规则</p> : relatedDdi.map((r) => <p key={r.ruleCode} className="mb-1">· {r.ruleCode}：{r.clinicalMechanism}</p>)}
               </div>
               <div>
-                <p className="font-bold text-[#0A2647] mb-1">关键监测指标与随访建议</p>
+                <p className="font-bold text-brand-navy mb-1">关键监测指标与随访建议</p>
                 <p className="whitespace-pre-wrap">{selected.adverse || '—'}</p>
                 {selected.dindNotes && <p className="text-[#059669] mt-1">DIND：{selected.dindNotes}</p>}
               </div>
               <div>
-                <p className="font-bold text-[#0A2647] mb-1">官方文献来源</p>
+                <p className="font-bold text-brand-navy mb-1">官方文献来源</p>
                 <p className="text-xs text-gray-500">HK Drug Office {selected.regNos}；FDA/EMA 原厂 SmPC；中国血脂/高血压管理指南</p>
               </div>
               <p className="text-xs text-gray-400 border-t border-gray-100 pt-3">
@@ -355,7 +355,7 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
               <button
                 onClick={submitTicket}
                 disabled={ticketSubmitting}
-                className="w-full py-2.5 bg-[#0A2647] text-white font-semibold rounded-xl hover:bg-[#123a66] transition-colors disabled:opacity-50"
+                className="w-full py-2.5 bg-brand-navy text-white font-semibold rounded-xl hover:bg-[#123a66] transition-colors disabled:opacity-50"
               >
                 {ticketSubmitting ? '提交中…' : '确认发起病例探讨'}
               </button>

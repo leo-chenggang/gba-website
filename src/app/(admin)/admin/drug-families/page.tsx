@@ -54,7 +54,7 @@ const EMPTY = {
   blackBox: '', specWarning: '', storageTemp: '', sortOrder: 0,
 }
 
-const FIELD = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]'
+const FIELD = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy'
 const LABEL = 'block text-xs font-medium text-gray-600 mb-1'
 
 export default function DrugFamiliesPage() {
@@ -153,7 +153,7 @@ export default function DrugFamiliesPage() {
           <div className="sm:col-span-3"><label className={LABEL}>剂型工艺核心卖点</label><input value={form.techSelling} onChange={(e) => setF('techSelling', e.target.value)} className={FIELD} placeholder="缓慢释放、血药浓度更平稳" /></div>
           <div><label className={LABEL}>排序权重</label><input type="number" min={0} value={form.sortOrder} onChange={(e) => setF('sortOrder', parseInt(e.target.value) || 0)} className={FIELD} /></div>
         </div>
-        <button type="submit" disabled={saving} className="mt-4 px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">{saving ? '添加中...' : '+ 添加'}</button>
+        <button type="submit" disabled={saving} className="mt-4 px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60">{saving ? '添加中...' : '+ 添加'}</button>
         <p className="text-xs text-gray-400 mt-2">6 大医学信息模块在下方「编辑」中填写。</p>
       </form>
 
@@ -183,7 +183,7 @@ export default function DrugFamiliesPage() {
                   <div><label className={LABEL}>剂量规格</label><input value={editForm.dosageOptions || ''} onChange={(e) => setE('dosageOptions', e.target.value)} className={FIELD} /></div>
                   <div className="sm:col-span-3"><label className={LABEL}>剂型工艺核心卖点</label><input value={editForm.techSelling || ''} onChange={(e) => setE('techSelling', e.target.value)} className={FIELD} /></div>
 
-                  <div className="sm:col-span-3 border-t border-blue-100 pt-3"><p className="text-xs font-semibold text-[#0A2647] mb-2">6 大医学信息模块</p></div>
+                  <div className="sm:col-span-3 border-t border-blue-100 pt-3"><p className="text-xs font-semibold text-brand-navy mb-2">6 大医学信息模块</p></div>
                   <div className="sm:col-span-3"><label className={LABEL}>① 身份与注册资质</label><textarea value={editForm.identity || ''} onChange={(e) => setE('identity', e.target.value)} rows={2} className={FIELD} /></div>
                   <div className="sm:col-span-3"><label className={LABEL}>② 剂型工艺与临床优势</label><textarea value={editForm.formulation || ''} onChange={(e) => setE('formulation', e.target.value)} rows={2} className={FIELD} /></div>
                   <div className="sm:col-span-3"><label className={LABEL}>③ 权威适应症与循证</label><textarea value={editForm.indication || ''} onChange={(e) => setE('indication', e.target.value)} rows={2} className={FIELD} /></div>
@@ -191,12 +191,12 @@ export default function DrugFamiliesPage() {
                   <div className="sm:col-span-3"><label className={LABEL}>⑤ 不良反应与复查建议</label><textarea value={editForm.adverse || ''} onChange={(e) => setE('adverse', e.target.value)} rows={2} className={FIELD} /></div>
                   <div className="sm:col-span-3"><label className={LABEL}>⑥ 联用提示与储存管理</label><textarea value={editForm.interaction || ''} onChange={(e) => setE('interaction', e.target.value)} rows={2} className={FIELD} /></div>
 
-                  <div className="sm:col-span-3 border-t border-blue-100 pt-3"><p className="text-xs font-semibold text-[#0A2647] mb-2">安全警示</p></div>
+                  <div className="sm:col-span-3 border-t border-blue-100 pt-3"><p className="text-xs font-semibold text-brand-navy mb-2">安全警示</p></div>
                   <div className="sm:col-span-3"><label className={LABEL}>FDA 黑框警示</label><textarea value={editForm.blackBox || ''} onChange={(e) => setE('blackBox', e.target.value)} rows={2} className={FIELD} /></div>
                   <div className="sm:col-span-3"><label className={LABEL}>规格/人群差异警示（琥珀色）</label><textarea value={editForm.specWarning || ''} onChange={(e) => setE('specWarning', e.target.value)} rows={2} className={FIELD} /></div>
                   <div><label className={LABEL}>储存温控</label><input value={editForm.storageTemp || ''} onChange={(e) => setE('storageTemp', e.target.value)} className={FIELD} /></div>
 
-                  <div className="sm:col-span-3 border-t border-blue-100 pt-3"><p className="text-xs font-semibold text-[#0A2647] mb-2">资质与素材（§7.2 内容校准）</p></div>
+                  <div className="sm:col-span-3 border-t border-blue-100 pt-3"><p className="text-xs font-semibold text-brand-navy mb-2">资质与素材（§7.2 内容校准）</p></div>
                   <div className="sm:col-span-3"><label className={LABEL}>每粒毫克数 / 全成分标签</label><textarea value={editForm.specDetail || ''} onChange={(e) => setE('specDetail', e.target.value)} rows={2} className={FIELD} placeholder="如：每粒含 XX 成分 XXmg" /></div>
                   <div className="sm:col-span-3"><label className={LABEL}>批次 COA 资质说明</label><textarea value={editForm.coaNote || ''} onChange={(e) => setE('coaNote', e.target.value)} rows={2} className={FIELD} placeholder="如：原厂批次 COA 已归档" /></div>
                   <div className="sm:col-span-3"><label className={LABEL}>服务时效 SLA</label><textarea value={editForm.slaNote || ''} onChange={(e) => setE('slaNote', e.target.value)} rows={2} className={FIELD} placeholder="如：乐普 ER1 专家解读 X 小时内出具" /></div>
@@ -214,7 +214,7 @@ export default function DrugFamiliesPage() {
                   </div>
                   {variantList(editForm).length > 0 && (
                     <div className="sm:col-span-3 border-t border-blue-100 pt-3">
-                      <p className="text-xs font-semibold text-[#0A2647] mb-2">剂量规格级实盒图（Variant Image Binding）</p>
+                      <p className="text-xs font-semibold text-brand-navy mb-2">剂量规格级实盒图（Variant Image Binding）</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {variantList(editForm).map((v) => (
                           <ImageUploader key={v.dosage} value={v.imageUrl} onChange={(url) => setVariantImage(v.dosage, url)} folder="drug-families" label={`${v.dosage} 规格实盒图（未上传则继承默认主图）`} aspectRatio="1:1" />
@@ -226,17 +226,17 @@ export default function DrugFamiliesPage() {
                   <div className="flex items-end"><label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={editForm.isActive} onChange={(e) => setE('isActive', e.target.checked)} />前台显示</label></div>
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={handleEditSave} disabled={editSaving} className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">{editSaving ? '保存中...' : '保存'}</button>
+                  <button onClick={handleEditSave} disabled={editSaving} className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60">{editSaving ? '保存中...' : '保存'}</button>
                   <button onClick={() => { setEditId(null); setEditForm(null) }} className="px-5 py-2 bg-gray-100 text-gray-600 text-sm font-semibold rounded-lg hover:bg-gray-200 transition-colors">取消</button>
                 </div>
               </div>
             ) : (
               <div key={f.id} className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50 transition-colors">
-                <div className="w-10 h-10 rounded-lg bg-[#0F2D52] text-white flex items-center justify-center text-xs font-bold shrink-0">{f.diseaseCategory.slice(0, 1)}</div>
+                <div className="w-10 h-10 rounded-lg bg-clinical-navy text-white flex items-center justify-center text-xs font-bold shrink-0">{f.diseaseCategory.slice(0, 1)}</div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="font-medium text-gray-800 truncate">{f.hkBrandName}</p>
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${f.isOriginator ? 'bg-[#0E7C7B]/10 text-[#0E7C7B]' : 'bg-[#0F2D52]/10 text-[#0F2D52]'}`}>{f.isOriginator ? '原研' : '仿制'}</span>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${f.isOriginator ? 'bg-clinical-teal/10 text-clinical-teal' : 'bg-clinical-navy/10 text-clinical-navy'}`}>{f.isOriginator ? '原研' : '仿制'}</span>
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700">{f.diseaseCategory}</span>
                     <span className="text-xs text-gray-400">{f.genericName}{f.mainlandBrand ? ` · ${f.mainlandBrand}` : ''}</span>
                   </div>
@@ -256,7 +256,7 @@ export default function DrugFamiliesPage() {
                 <div className="text-xs text-gray-400 w-16 text-center flex-shrink-0"><span className="block text-gray-600 font-medium text-lg">{f._count?.skus ?? 0}</span>SKU</div>
                 <div className="text-xs text-gray-400 w-10 text-center flex-shrink-0"><span className="block text-gray-500 font-medium">{f.sortOrder}</span>排序</div>
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <button onClick={() => { setEditId(f.id); setEditForm({ ...f }) }} className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5 transition-colors">编辑</button>
+                  <button onClick={() => { setEditId(f.id); setEditForm({ ...f }) }} className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5 transition-colors">编辑</button>
                   <button onClick={() => handleDelete(f.id)} className="px-3 py-1.5 text-xs font-medium text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-colors">删除</button>
                 </div>
               </div>

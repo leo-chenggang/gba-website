@@ -69,7 +69,7 @@ export default function ApiDocsPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0F2D52] via-[#123a66] to-[#0E7C7B] text-white py-14">
+      <section className="bg-gradient-to-br from-clinical-navy via-[#123a66] to-clinical-teal text-white py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <Link href="/rights/b2b" className="text-sm text-[#a9c0d8] hover:text-white transition-colors">← 返回 B 端选品中心</Link>
@@ -88,22 +88,22 @@ export default function ApiDocsPage() {
       <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">INTEGRATION METHODS</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">三种对接方式</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">INTEGRATION METHODS</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">三种对接方式</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {methods.map((m) => (
               <div key={m.en} className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
                 <div className="text-3xl mb-3">{m.icon}</div>
                 <div className="flex items-center gap-2 mb-2">
-                  <h3 className="text-lg font-extrabold text-[#0F2D52]">{m.title}</h3>
-                  <span className="text-[10px] text-[#0E7C7B] font-bold tracking-wider">{m.en}</span>
+                  <h3 className="text-lg font-extrabold text-clinical-navy">{m.title}</h3>
+                  <span className="text-[10px] text-clinical-teal font-bold tracking-wider">{m.en}</span>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed mb-4">{m.desc}</p>
                 <ol className="space-y-1.5">
                   {m.steps.map((s, i) => (
                     <li key={i} className="text-xs text-gray-500 flex gap-2">
-                      <span className="w-4 h-4 rounded-full bg-[#0E7C7B]/10 text-[#0E7C7B] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
+                      <span className="w-4 h-4 rounded-full bg-clinical-teal/10 text-clinical-teal text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">{i + 1}</span>
                       {s}
                     </li>
                   ))}
@@ -118,16 +118,16 @@ export default function ApiDocsPage() {
       <section className="py-16 bg-[#F6F8FA]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">API REFERENCE</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">核心接口文档</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">API REFERENCE</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">核心接口文档</h2>
             <p className="text-gray-500 mt-3">以下为示例接口，实际以正式商务签约与联调文档为准。</p>
           </div>
           <div className="space-y-5">
             {apiDocs.map((a) => (
               <div key={a.path} className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-3">
-                  <span className={`text-xs font-bold px-2.5 py-1 rounded ${a.method === 'POST' ? 'bg-[#0E7C7B] text-white' : 'bg-[#1D4ED8] text-white'}`}>{a.method}</span>
-                  <code className="text-sm font-mono text-[#0F2D52] font-semibold">{a.path}</code>
+                  <span className={`text-xs font-bold px-2.5 py-1 rounded ${a.method === 'POST' ? 'bg-clinical-teal text-white' : 'bg-status-info text-white'}`}>{a.method}</span>
+                  <code className="text-sm font-mono text-clinical-navy font-semibold">{a.path}</code>
                   <span className="text-sm text-gray-500 ml-auto">{a.name}</span>
                 </div>
                 <div className="px-6 py-4">
@@ -144,7 +144,7 @@ export default function ApiDocsPage() {
                     <tbody>
                       {a.params.map((p) => (
                         <tr key={p.key} className="border-b border-gray-50">
-                          <td className="py-2 pr-3 font-mono text-xs text-[#0E7C7B]">{p.key}</td>
+                          <td className="py-2 pr-3 font-mono text-xs text-clinical-teal">{p.key}</td>
                           <td className="py-2 pr-3 text-xs text-gray-500">{p.type}</td>
                           <td className="py-2 pr-3 text-xs text-gray-500">{p.req}</td>
                           <td className="py-2 text-xs text-gray-600">{p.desc}</td>
@@ -153,7 +153,7 @@ export default function ApiDocsPage() {
                     </tbody>
                   </table>
                   <p className="text-xs text-gray-400 mb-1">响应示例：</p>
-                  <pre className="bg-[#0F2D52] text-[#cfe0f2] text-xs rounded-lg p-4 overflow-x-auto">{a.resp}</pre>
+                  <pre className="bg-clinical-navy text-[#cfe0f2] text-xs rounded-lg p-4 overflow-x-auto">{a.resp}</pre>
                 </div>
               </div>
             ))}
@@ -162,12 +162,12 @@ export default function ApiDocsPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-14 bg-gradient-to-br from-[#0F2D52] to-[#0E7C7B] text-white">
+      <section className="py-14 bg-gradient-to-br from-clinical-navy to-clinical-teal text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-bold">申请 API 对接凭证</h2>
           <p className="text-[#cfe0f2] mt-3">提供机构类型、预估规模与对接方式，香港商务团队提供 AppId / AppSecret 与联调支持。</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className="inline-block px-8 py-3 bg-white text-[#0F2D52] font-bold rounded-xl hover:bg-[#F6F8FA] transition-colors">预约 API 对接</Link>
+            <Link href="/contact" className="inline-block px-8 py-3 bg-white text-clinical-navy font-bold rounded-xl hover:bg-[#F6F8FA] transition-colors">预约 API 对接</Link>
             <Link href="/rights/redeem" className="inline-block px-8 py-3 border border-white/40 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors">体验兑换通道 →</Link>
           </div>
         </div>

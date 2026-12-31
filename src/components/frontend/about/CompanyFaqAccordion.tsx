@@ -21,8 +21,8 @@ export default function CompanyFaqAccordion({ faq }: { faq?: FaqItem[] | null })
     <section id="faq" className="py-20 bg-[#F4F9F8] scroll-mt-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <p className="text-sm font-bold tracking-[2px] text-[#00A896] uppercase">常见问题</p>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#0D2B4E] mt-2">高频问答</h2>
+          <p className="text-sm font-bold tracking-[2px] text-clinical-teal-bright uppercase">常见问题</p>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-brand-navy-deep mt-2">高频问答</h2>
         </div>
         <div className="space-y-3">
           {list.map((item, i) => {
@@ -33,8 +33,8 @@ export default function CompanyFaqAccordion({ faq }: { faq?: FaqItem[] | null })
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left hover:bg-[#F4F9F8] transition-colors"
                 >
-                  <span className="font-semibold text-[#0D2B4E]">{item.question}</span>
-                  <span className={`shrink-0 text-[#00A896] font-bold text-xl transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}>
+                  <span className="font-semibold text-brand-navy-deep">{item.question}</span>
+                  <span className={`shrink-0 text-clinical-teal-bright font-bold text-xl transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}>
                     +
                   </span>
                 </button>

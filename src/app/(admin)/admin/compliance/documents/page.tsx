@@ -88,7 +88,7 @@ export default function ComplianceDocumentsPage() {
           <div key={d.id} className="bg-white rounded-xl border border-gray-200 p-5">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-[#0A2647]">{d.title}</h3>
+                <h3 className="font-semibold text-brand-navy">{d.title}</h3>
                 <span className={`text-[11px] px-2 py-0.5 rounded-full ${d.isPlaceholder ? 'bg-gray-100 text-gray-500' : 'bg-green-100 text-green-700'}`}>
                   {d.isPlaceholder ? '待补充' : '已上传'}
                 </span>
@@ -110,13 +110,13 @@ export default function ComplianceDocumentsPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">文件名称</label>
                     <input value={editForm.title}
                       onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">分类</label>
                     <select value={editForm.category}
                       onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]">
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
                       {Object.entries(CATEGORIES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                     </select>
                   </div>
@@ -132,7 +132,7 @@ export default function ComplianceDocumentsPage() {
 
                 <div className="flex gap-2">
                   <button onClick={handleSave} disabled={saving}
-                    className="px-4 py-2 bg-[#0A2647] text-white rounded-lg text-sm font-semibold hover:bg-[#0d3060] disabled:opacity-60">
+                    className="px-4 py-2 bg-brand-navy text-white rounded-lg text-sm font-semibold hover:bg-brand-navy-soft disabled:opacity-60">
                     {saving ? '保存中...' : '保存'}
                   </button>
                   <button onClick={() => { setEditId(null); setEditForm(null) }}

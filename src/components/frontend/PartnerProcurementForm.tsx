@@ -11,7 +11,7 @@ interface Product { id: number; name: string; nickname: string | null }
 interface Supplement { id: number; name: string; madeIn: string | null }
 interface Package { id: number; title: string; type: string }
 
-const inputCls = 'w-full px-4 py-3 rounded-xl border border-[#E5D8D2] bg-white text-[#201A18] text-sm placeholder:text-[#A89B94] focus:outline-none focus:ring-2 focus:ring-[#A65A6A]/40 focus:border-[#A65A6A] transition'
+const inputCls = 'w-full px-4 py-3 rounded-xl border border-[#E5D8D2] bg-white text-[#201A18] text-sm placeholder:text-[#A89B94] focus:outline-none focus:ring-2 focus:ring-aesthetics-rose/40 focus:border-aesthetics-rose transition'
 const labelCls = 'block text-sm font-medium text-[#5C4A44] mb-1.5'
 
 export default function PartnerProcurementForm({ products, supplements, packages }: {
@@ -39,7 +39,7 @@ export default function PartnerProcurementForm({ products, supplements, packages
   }
 
   const checkboxCls = (checked: boolean) =>
-    `inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-sm cursor-pointer transition-colors ${checked ? 'border-[#A65A6A] bg-[#A65A6A]/10 text-[#A65A6A]' : 'border-[#E5D8D2] text-[#5C4A44] hover:border-[#A65A6A]/40'}`
+    `inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-sm cursor-pointer transition-colors ${checked ? 'border-aesthetics-rose bg-aesthetics-rose/10 text-aesthetics-rose' : 'border-[#E5D8D2] text-[#5C4A44] hover:border-aesthetics-rose/40'}`
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -78,7 +78,7 @@ export default function PartnerProcurementForm({ products, supplements, packages
   if (done) {
     return (
       <div className="text-center py-10">
-        <CheckCircle2 className="w-12 h-12 text-[#A65A6A] mx-auto mb-4" />
+        <CheckCircle2 className="w-12 h-12 text-aesthetics-rose mx-auto mb-4" />
         <h3 className="text-2xl font-bold text-[#201A18] mb-2" style={{ fontFamily: "'Noto Serif SC','Songti SC',serif" }}>詢價已收到</h3>
         <p className="text-sm text-[#5C4A44]">感謝您的採購意向，我們的商務團隊會盡快與您聯絡並提供報價。</p>
       </div>
@@ -92,11 +92,11 @@ export default function PartnerProcurementForm({ products, supplements, packages
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className={labelCls}>公司名稱 <span className="text-[#A65A6A]">*</span></label>
+          <label className={labelCls}>公司名稱 <span className="text-aesthetics-rose">*</span></label>
           <input className={inputCls} value={form.companyName} onChange={(e) => set('companyName', e.target.value)} maxLength={100} placeholder="您的機構/公司" />
         </div>
         <div>
-          <label className={labelCls}>聯絡人 <span className="text-[#A65A6A]">*</span></label>
+          <label className={labelCls}>聯絡人 <span className="text-aesthetics-rose">*</span></label>
           <input className={inputCls} value={form.contactName} onChange={(e) => set('contactName', e.target.value)} maxLength={50} placeholder="姓名" />
         </div>
       </div>
@@ -165,12 +165,12 @@ export default function PartnerProcurementForm({ products, supplements, packages
       {error && <p className="text-sm text-[#B0444A]">{error}</p>}
 
       <button type="submit" disabled={submitting}
-        className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#A65A6A] text-white text-sm font-semibold hover:bg-[#8E4A59] transition-colors disabled:opacity-60 shadow-lg shadow-[#A65A6A]/25">
+        className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-aesthetics-rose text-white text-sm font-semibold hover:bg-[#8E4A59] transition-colors disabled:opacity-60 shadow-lg shadow-aesthetics-rose/25">
         {submitting ? '提交中...' : '提交採購詢價'} <Send className="w-4 h-4" />
       </button>
 
       <p className="text-xs text-[#A89B94] leading-relaxed">
-        提交即表示您同意我們按<a href="/compliance/privacy-policy" className="text-[#A65A6A] underline">私隱政策</a>處理您的聯絡資料；報價與交易細節將由商務團隊線下與您確認。
+        提交即表示您同意我們按<a href="/compliance/privacy-policy" className="text-aesthetics-rose underline">私隱政策</a>處理您的聯絡資料；報價與交易細節將由商務團隊線下與您確認。
       </p>
     </form>
   )

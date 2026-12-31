@@ -86,11 +86,11 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="w-64 min-h-screen bg-[#0A2647] text-white flex flex-col">
+    <aside className="w-64 min-h-screen bg-brand-navy text-white flex flex-col">
 
       {/* ── Logo ── */}
       <div className="px-6 py-5 border-b border-white/10 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-lg bg-[#C9A84C] flex items-center justify-center font-bold text-[#0A2647] text-base shrink-0">
+        <div className="w-9 h-9 rounded-lg bg-brand-gold flex items-center justify-center font-bold text-brand-navy text-base shrink-0">
           G
         </div>
         <div>
@@ -113,7 +113,7 @@ export default function Sidebar() {
                 <span className="text-[10px] font-semibold tracking-widest uppercase text-white/35">
                   {group}
                   {activeCount > 0 && (
-                    <span className="ml-2 text-[#C9A84C] normal-case tracking-normal">{`(${activeCount})`}</span>
+                    <span className="ml-2 text-brand-gold normal-case tracking-normal">{`(${activeCount})`}</span>
                   )}
                 </span>
                 <ChevronDown className={`w-3.5 h-3.5 text-white/35 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : ''}`} />
@@ -129,7 +129,7 @@ export default function Sidebar() {
                           href={item.href}
                           className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-all duration-150 ${
                             active
-                              ? 'bg-[#C9A84C] text-[#0A2647] font-semibold'
+                              ? 'bg-brand-gold text-brand-navy font-semibold'
                               : 'text-white/70 hover:bg-white/10 hover:text-white'
                           }`}
                         >

@@ -102,7 +102,7 @@ export function DataTable<T>({
         aria-label="資料載入中"
       >
         <table className="w-full text-left text-sm">
-          <thead className="bg-[#0A2647] text-white">
+          <thead className="bg-brand-navy text-white">
             <tr>
               {selectable && <th className="w-10 px-3 py-3" />}
               {columns.map((c) => (
@@ -137,14 +137,14 @@ export function DataTable<T>({
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm" role="table">
-          <thead className="bg-[#0A2647] text-white">
+          <thead className="bg-brand-navy text-white">
             <tr>
               {selectable && (
                 <th className="w-10 px-3 py-3">
                   <input
                     ref={selectAllRef}
                     type="checkbox"
-                    className="h-4 w-4 cursor-pointer accent-[#C9A84C]"
+                    className="h-4 w-4 cursor-pointer accent-brand-gold"
                     checked={allSelected}
                     onChange={toggleAll}
                     aria-label="全選"
@@ -184,7 +184,7 @@ export function DataTable<T>({
                       <td className="px-3 py-3">
                         <input
                           type="checkbox"
-                          className="h-4 w-4 cursor-pointer accent-[#C9A84C]"
+                          className="h-4 w-4 cursor-pointer accent-brand-gold"
                           checked={checked}
                           onChange={() => toggleRow(key)}
                           aria-label={`選取第 ${i + 1} 列`}

@@ -42,7 +42,7 @@ export default function NewsFeed({ articles }: { articles: FeedArticle[] }) {
             key={t}
             onClick={() => setTag(t)}
             className={`px-3.5 py-1.5 text-sm rounded-full border transition-colors ${
-              tag === t ? 'bg-[#0F2D52] text-white border-[#0F2D52]' : 'bg-white text-gray-600 border-gray-200 hover:border-[#0E7C7B]'
+              tag === t ? 'bg-clinical-navy text-white border-clinical-navy' : 'bg-white text-gray-600 border-gray-200 hover:border-clinical-teal'
             }`}
           >
             {t}
@@ -52,7 +52,7 @@ export default function NewsFeed({ articles }: { articles: FeedArticle[] }) {
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
           placeholder="搜索关键词..."
-          className="ml-auto px-3 py-1.5 text-sm border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0E7C7B] w-44"
+          className="ml-auto px-3 py-1.5 text-sm border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-clinical-teal w-44"
         />
       </div>
 

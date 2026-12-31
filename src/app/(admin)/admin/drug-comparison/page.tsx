@@ -110,54 +110,54 @@ export default function DrugComparisonAdminPage() {
             <label className="block text-xs text-gray-500 mb-1">化学通用名 *</label>
             <input value={addForm.genericName} onChange={e => setAF('genericName', e.target.value)}
               placeholder="如：苯磺酸氨氯地平"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">英文通用名</label>
             <input value={addForm.genericNameEn} onChange={e => setAF('genericNameEn', e.target.value)}
               placeholder="如：Amlodipine Besylate"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">内地商品名 *</label>
             <input value={addForm.cnBrandName} onChange={e => setAF('cnBrandName', e.target.value)}
               placeholder="如：络活喜"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">香港商品名 *</label>
             <input value={addForm.hkBrandName} onChange={e => setAF('hkBrandName', e.target.value)}
               placeholder="如：Norvasc 健壓樂"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">香港注册编号</label>
             <input value={addForm.hkRegNo} onChange={e => setAF('hkRegNo', e.target.value)}
               placeholder="如：HK-33731"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">活性成分（英文）</label>
             <input value={addForm.activeIngredient} onChange={e => setAF('activeIngredient', e.target.value)}
               placeholder="如：amlodipine (as besilate)"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">剂量/规格</label>
             <input value={addForm.dosage} onChange={e => setAF('dosage', e.target.value)}
               placeholder="如：5mg"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">适应症</label>
             <input value={addForm.indication} onChange={e => setAF('indication', e.target.value)}
               placeholder="如：高血压；慢性稳定型心绞痛"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">分类 *</label>
             <select value={addForm.category} onChange={e => setAF('category', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]">
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
               {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
@@ -165,11 +165,11 @@ export default function DrugComparisonAdminPage() {
             <label className="block text-xs text-gray-500 mb-1">排序</label>
             <input type="number" min={0} value={addForm.sortOrder}
               onChange={e => setAF('sortOrder', parseInt(e.target.value) || 0)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
         </div>
         <button type="submit" disabled={saving}
-          className="px-4 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-50">
+          className="px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-50">
           {saving ? '添加中...' : '+ 添加对照条目'}
         </button>
       </form>
@@ -203,40 +203,40 @@ export default function DrugComparisonAdminPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">化学通用名 *</label>
                             <input value={editForm.genericName} onChange={e => setEditForm({ ...editForm, genericName: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">英文通用名</label>
                             <input value={editForm.genericNameEn || ''} onChange={e => setEditForm({ ...editForm, genericNameEn: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">内地商品名</label>
                             <input value={editForm.cnBrandName} onChange={e => setEditForm({ ...editForm, cnBrandName: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">香港商品名</label>
                             <input value={editForm.hkBrandName} onChange={e => setEditForm({ ...editForm, hkBrandName: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">香港注册编号</label>
                             <input value={editForm.hkRegNo || ''} onChange={e => setEditForm({ ...editForm, hkRegNo: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">活性成分</label>
                             <input value={editForm.activeIngredient || ''} onChange={e => setEditForm({ ...editForm, activeIngredient: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">剂量/规格</label>
                             <input value={editForm.dosage || ''} onChange={e => setEditForm({ ...editForm, dosage: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">适应症</label>
                             <input value={editForm.indication || ''} onChange={e => setEditForm({ ...editForm, indication: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">分类</label>
                             <select value={editForm.category} onChange={e => setEditForm({ ...editForm, category: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]">
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
                               {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}</select></div>
                           <div><label className="block text-xs font-medium text-gray-600 mb-1">排序</label>
                             <input type="number" min={0} value={editForm.sortOrder}
                               onChange={e => setEditForm({ ...editForm, sortOrder: parseInt(e.target.value) || 0 })}
-                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" /></div>
+                              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" /></div>
                         </div>
                         <div className="flex gap-3">
                           <button onClick={handleEditSave} disabled={editSaving}
-                            className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] disabled:opacity-60">
+                            className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft disabled:opacity-60">
                             {editSaving ? '保存中...' : '保存'}</button>
                           <button onClick={() => { setEditId(null); setEditForm(null) }}
                             className="px-5 py-2 bg-gray-100 text-gray-600 text-sm font-semibold rounded-lg hover:bg-gray-200">取消</button>
@@ -258,7 +258,7 @@ export default function DrugComparisonAdminPage() {
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <button onClick={() => startEdit(item)} className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5">编辑</button>
+                        <button onClick={() => startEdit(item)} className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5">编辑</button>
                         <button onClick={() => handleToggle(item)} className="px-3 py-1.5 text-xs font-medium text-gray-500 border border-gray-200 rounded-lg hover:bg-gray-100">{item.isActive ? '禁用' : '启用'}</button>
                         <button onClick={() => handleDelete(item.id)} className="px-3 py-1.5 text-xs font-medium text-red-500 border border-red-200 rounded-lg hover:bg-red-50">删除</button>
                       </div>

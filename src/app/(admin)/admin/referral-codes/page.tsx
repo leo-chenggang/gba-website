@@ -19,7 +19,7 @@ interface ReferralPartner {
   allowedSkuIds?: string | null
 }
 
-const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#A65A6A]'
+const inputCls = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-aesthetics-rose'
 
 // 十六进制 → 相对亮度 → 对比度（WCAG 4.5:1 校验）
 function hexToRgb(hex: string): [number, number, number] | null {
@@ -103,7 +103,7 @@ export default function ReferralCodesAdminPage() {
         <div className="p-5 border-b border-gray-100 flex flex-wrap gap-3 bg-gray-50">
           <input className={`${inputCls} max-w-xs`} placeholder="機構名稱 *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <input className={`${inputCls} max-w-[180px] font-mono`} placeholder="機構代碼 *" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
-          <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-[#A65A6A] text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59] shrink-0"><Plus className="w-4 h-4" />新增機構</button>
+          <button onClick={add} className="inline-flex items-center justify-center gap-1 px-4 py-2 bg-aesthetics-rose text-white text-sm font-semibold rounded-lg hover:bg-[#8E4A59] shrink-0"><Plus className="w-4 h-4" />新增機構</button>
         </div>
 
         {loading ? (
@@ -158,7 +158,7 @@ export default function ReferralCodesAdminPage() {
                       <input className={`${inputCls} font-mono`} placeholder='[1,3,5] 或留空' value={edit.allowedSkuIds || ''} onChange={(e) => setEdit({ ...edit, allowedSkuIds: e.target.value })} />
                     </div>
                     <div className="md:col-span-2 flex gap-2">
-                      <button onClick={saveEdit} className="px-5 py-2 bg-[#A65A6A] text-white text-sm font-semibold rounded-lg">保存</button>
+                      <button onClick={saveEdit} className="px-5 py-2 bg-aesthetics-rose text-white text-sm font-semibold rounded-lg">保存</button>
                       <button onClick={() => setEditId(null)} className="px-5 py-2 bg-gray-100 text-gray-600 text-sm rounded-lg">取消</button>
                     </div>
                   </div>
@@ -178,7 +178,7 @@ export default function ReferralCodesAdminPage() {
                     <button onClick={() => toggle(r.id, r.isActive)} className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${r.isActive ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-gray-200 text-gray-500 hover:bg-gray-300'}`}>{r.isActive ? '已啟用' : '已停用'}</button>
                   </td>
                   <td className="px-5 py-3 text-right space-x-2">
-                    <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-[#A65A6A] hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>
+                    <button onClick={() => { setEditId(r.id); setEdit(r) }} className="p-1.5 text-aesthetics-rose hover:bg-rose-50 rounded"><Pencil className="w-4 h-4" /></button>
                     <button onClick={() => del(r.id)} className="p-1.5 text-red-500 hover:bg-red-50 rounded"><Trash2 className="w-4 h-4" /></button>
                   </td>
                 </tr>

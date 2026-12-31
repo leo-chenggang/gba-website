@@ -41,7 +41,7 @@ export default async function NewsListPage({
         </div>
         <Link
           href="/admin/news/new"
-          className="px-4 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors"
+          className="px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors"
         >
           + 发布新闻
         </Link>
@@ -52,7 +52,7 @@ export default async function NewsListPage({
         <Link
           href="/admin/news"
           className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-            !showDeleted ? 'bg-[#0A2647] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-[#0A2647]'
+            !showDeleted ? 'bg-brand-navy text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-brand-navy'
           }`}
         >
           全部文章
@@ -76,8 +76,8 @@ export default async function NewsListPage({
               href={cat === '全部' ? '/admin/news' : `/admin/news?category=${encodeURIComponent(cat)}`}
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                 (category || '全部') === cat
-                  ? 'bg-[#0A2647] text-white'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:border-[#0A2647] hover:text-[#0A2647]'
+                  ? 'bg-brand-navy text-white'
+                  : 'bg-white text-gray-600 border border-gray-200 hover:border-brand-navy hover:text-brand-navy'
               }`}
             >
               {cat}
@@ -133,7 +133,7 @@ export default async function NewsListPage({
                     {showDeleted ? (
                       <RestoreNewsButton id={a.id} />
                     ) : (
-                      <Link href={`/admin/news/${a.id}`} className="text-[#1E6FBF] hover:underline font-medium">
+                      <Link href={`/admin/news/${a.id}`} className="text-brand-blue hover:underline font-medium">
                         编辑
                       </Link>
                     )}

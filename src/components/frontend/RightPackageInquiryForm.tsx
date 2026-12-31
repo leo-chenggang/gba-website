@@ -155,7 +155,7 @@ export default function RightPackageInquiryForm() {
       {error && <p className="text-sm text-[#B0444A]">{error}</p>}
 
       <button type="submit" disabled={submitting}
-        className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--brand-navy)] text-white text-sm font-semibold hover:bg-[#0d3060] transition-colors disabled:opacity-60 shadow-lg shadow-[var(--brand-navy)]/25">
+        className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--brand-navy)] text-white text-sm font-semibold hover:bg-brand-navy-soft transition-colors disabled:opacity-60 shadow-lg shadow-[var(--brand-navy)]/25">
         {submitting ? '提交中...' : '提交意向登記'} <Send className="w-4 h-4" />
       </button>
 

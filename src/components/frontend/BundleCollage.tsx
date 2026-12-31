@@ -31,11 +31,11 @@ function ItemCell({ item, className = '' }: { item: CollageItem; className?: str
       <img src={item.imageUrl} alt={item.name} className="w-full h-full object-contain" loading="lazy" />
       {/* 左上角：分类标签 */}
       {cat && (
-        <span className="absolute top-1.5 left-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#0F2D52]/85 text-white">{cat}</span>
+        <span className="absolute top-1.5 left-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded bg-clinical-navy/85 text-white">{cat}</span>
       )}
       {/* 右下角：盒数角标 */}
       {item.count && (
-        <span className="absolute bottom-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#0E7C7B] text-white">{item.count}</span>
+        <span className="absolute bottom-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-clinical-teal text-white">{item.count}</span>
       )}
     </div>
   )
@@ -59,7 +59,7 @@ export default function BundleCollage({ items, className = '' }: { items: Collag
         <ItemCell item={shown[0]} className="border-r border-[#E5E7EB]" />
         <ItemCell item={shown[1]} className="" />
         {/* 中间连接徽标 */}
-        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0E7C7B] text-white flex items-center justify-center text-[10px] font-bold shadow">
+        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-clinical-teal text-white flex items-center justify-center text-[10px] font-bold shadow">
           +
         </span>
       </div>
@@ -90,7 +90,7 @@ export default function BundleCollage({ items, className = '' }: { items: Collag
       <div className="relative">
         <ItemCell item={shown[3]} className="h-full" />
         {overflow > 0 && (
-          <div className="absolute inset-0 bg-[#0F2D52]/60 flex items-center justify-center">
+          <div className="absolute inset-0 bg-clinical-navy/60 flex items-center justify-center">
             <span className="text-white font-extrabold text-lg">+{overflow}</span>
           </div>
         )}

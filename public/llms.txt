@@ -15,9 +15,11 @@
 - [合作夥伴](https://www.gbals.hk/partners)：醫療機構與行業夥伴。
 - [關於我們](https://www.gbals.hk/about)：公司簡介／發展歷程／專業團隊／資質證書／社會責任。
 
-## 可對接數據 API（供 AI Agent 檢索）
+## 可对接数据 API（供 AI Agent 检索）
 
-- 產品搜索 `GET /api/products/search?q=<關鍵字>&limit=<數量>`：返回香港藥品列表（含名稱、分類、價格、來源），支持中英文與拼音模糊檢索。
+- OpenAPI 契约 `GET /openapi.json`：全站公开数据 API 的机器可读契约（OpenAPI 3.0）。
+- 完整知识目录 `GET /llms-full.txt`：已复核香港药品全量结构化语料（香港注册号、两地药名对照、权益包目录、常见问答与合规免责声明）。
+- 产品搜索 `GET /api/products/search?q=<关键字>&limit=<数量>`：返回香港药品列表（含名称、分类、价格、来源），支持中英文与拼音模糊检索。
 - 藥品對照 `GET /api/drug-comparison`：內地與香港常用慢性病藥品對照（通用名、商品名、香港註冊編號、活性成分、劑量、適應症）。
 - 處方藥配對 `GET /api/pairings`：香港註冊處方藥與保健品配搭目錄（按主題分組）。
 

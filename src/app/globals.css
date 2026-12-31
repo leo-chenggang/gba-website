@@ -12,6 +12,53 @@
   /* LC-ONE V4.0 白标换肤变量（B端 org_code 主题注入覆盖点，默认对齐港壹医品牌色） */
   --brand-navy: #0A2647;
   --brand-gold: #C9A84C;
+
+  /* === V5.0 T3.2 完整语义 Token（05 §2.2，支持 org_code 白标覆盖）=== */
+  --brand-navy-deep: #0D2B4E;
+  --brand-navy-soft: #0d3060;
+  --brand-accent-blue: #1E6FBF;
+
+  /* 临床与权益包频道 */
+  --clinical-navy: #0F2D52;
+  --clinical-teal: #0E7C7B;
+  --clinical-teal-bright: #00A896;
+  --clinical-canvas: #F6F8FA;
+
+  /* 医美频道 */
+  --aesthetics-rose: #A65A6A;
+
+  /* 药剂师工作台 */
+  --pharmacist-deep: #064E3B;
+  --pharmacist-accent: #059669;
+
+  /* 语义状态色（禁止白标覆盖，保障医疗警示识别一致性） */
+  --status-danger: #C62828;
+  --status-danger-bg: #FDECEA;
+  --status-warn: #B45309;
+  --status-warn-bg: #FEF3C7;
+  --status-info: #1D4ED8;
+  --status-info-bg: #EFF6FF;
+  --status-success: #059669;
+  --status-success-bg: #ECFDF5;
+}
+
+@theme inline {
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-deep: var(--brand-navy-deep);
+  --color-brand-navy-soft: var(--brand-navy-soft);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-blue: var(--brand-accent-blue);
+  --color-clinical-navy: var(--clinical-navy);
+  --color-clinical-teal: var(--clinical-teal);
+  --color-clinical-teal-bright: var(--clinical-teal-bright);
+  --color-clinical-canvas: var(--clinical-canvas);
+  --color-aesthetics-rose: var(--aesthetics-rose);
+  --color-pharmacist-deep: var(--pharmacist-deep);
+  --color-pharmacist-accent: var(--pharmacist-accent);
+  --color-status-danger: var(--status-danger);
+  --color-status-warn: var(--status-warn);
+  --color-status-info: var(--status-info);
+  --color-status-success: var(--status-success);
 }
 
 body {

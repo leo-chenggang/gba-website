@@ -60,7 +60,7 @@ export default function ContactForm({ email }: { email: string }) {
           <p className="text-sm text-gray-500">我们将在 1-2 个工作日内回复</p>
           <button
             onClick={() => setSent(false)}
-            className="mt-4 text-sm text-[#1E6FBF] hover:underline"
+            className="mt-4 text-sm text-brand-blue hover:underline"
           >
             发送新消息
           </button>
@@ -119,7 +119,7 @@ export default function ContactForm({ email }: { email: string }) {
           <button
             type="submit"
             disabled={sending || !email}
-            className="w-full px-6 py-3 bg-[var(--brand-navy)] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-50"
+            className="w-full px-6 py-3 bg-[var(--brand-navy)] text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-50"
           >
             {!email ? '请先设置联系邮箱' : sending ? '发送中...' : '发送消息'}
           </button>

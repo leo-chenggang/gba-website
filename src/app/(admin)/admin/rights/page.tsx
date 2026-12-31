@@ -31,7 +31,7 @@ const EMPTY_FORM = {
   sortOrder: 0,
 }
 
-const FIELD = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]'
+const FIELD = 'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy'
 const LABEL = 'block text-xs font-medium text-gray-600 mb-1'
 
 export default function RightsPage() {
@@ -127,7 +127,7 @@ export default function RightsPage() {
           <div><label className={LABEL}>排序权重</label>
             <input type="number" min={0} value={form.sortOrder} onChange={(e) => setF('sortOrder', parseInt(e.target.value) || 0)} className={FIELD} /></div>
         </div>
-        <button type="submit" disabled={saving} className="mt-4 px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">
+        <button type="submit" disabled={saving} className="mt-4 px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60">
           {saving ? '添加中...' : '+ 添加'}
         </button>
       </form>
@@ -163,7 +163,7 @@ export default function RightsPage() {
                     <div className="flex items-end"><label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" checked={editForm.isActive} onChange={(e) => setE('isActive', e.target.checked)} />前台显示</label></div>
                   </div>
                   <div className="flex gap-3">
-                    <button onClick={handleEditSave} disabled={editSaving} className="px-5 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60">{editSaving ? '保存中...' : '保存'}</button>
+                    <button onClick={handleEditSave} disabled={editSaving} className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60">{editSaving ? '保存中...' : '保存'}</button>
                     <button onClick={() => { setEditId(null); setEditForm(null) }} className="px-5 py-2 bg-gray-100 text-gray-600 text-sm font-semibold rounded-lg hover:bg-gray-200 transition-colors">取消</button>
                   </div>
                 </div>
@@ -180,7 +180,7 @@ export default function RightsPage() {
                   </div>
                   <div className="text-xs text-gray-400 w-10 text-center flex-shrink-0"><span className="block text-gray-500 font-medium">{p.sortOrder}</span><span className="text-gray-400">排序</span></div>
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <button onClick={() => startEdit(p)} className="px-3 py-1.5 text-xs font-medium text-[#0A2647] border border-[#0A2647]/20 rounded-lg hover:bg-[#0A2647]/5 transition-colors">编辑</button>
+                    <button onClick={() => startEdit(p)} className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5 transition-colors">编辑</button>
                     <button onClick={() => handleDelete(p.id)} className="px-3 py-1.5 text-xs font-medium text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-colors">删除</button>
                   </div>
                 </div>

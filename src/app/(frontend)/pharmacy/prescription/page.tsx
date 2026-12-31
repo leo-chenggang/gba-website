@@ -13,7 +13,7 @@ export default async function PrescriptionPage() {
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-[#0d3060] text-white py-16">
+      <section className="bg-gradient-to-br from-[var(--brand-navy)] to-brand-navy-soft text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold mb-3">处方药</h1>
           <p className="text-gray-300">专业药品</p>
@@ -45,7 +45,7 @@ export default async function PrescriptionPage() {
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-gray-800">{p.name}</h3>
                     {p.nameEn && <p className="text-xs text-gray-400">{p.nameEn}</p>}
-                    <span className="inline-block mt-1 px-2 py-0.5 bg-[#F4F7FB] text-[#1E6FBF] text-xs rounded-full">{p.category}</span>
+                    <span className="inline-block mt-1 px-2 py-0.5 bg-[#F4F7FB] text-brand-blue text-xs rounded-full">{p.category}</span>
                     {p.description && <p className="text-xs text-gray-500 mt-2 line-clamp-2">{p.description}</p>}
                   </div>
                 </div>

@@ -58,9 +58,9 @@ const safetyChecks = [
 ]
 
 const severityMeta: Record<string, { icon: string; label: string; cls: string }> = {
-  block: { icon: '🔴', label: '强阻断', cls: 'bg-[#FDECEA] text-[#C62828]' },
-  warn: { icon: '🟡', label: '交互警告', cls: 'bg-[#FEF3C7] text-[#B45309]' },
-  review: { icon: '🟠', label: '标记审方', cls: 'bg-[#EFF6FF] text-[#1D4ED8]' },
+  block: { icon: '🔴', label: '强阻断', cls: 'bg-[#FDECEA] text-status-danger' },
+  warn: { icon: '🟡', label: '交互警告', cls: 'bg-[#FEF3C7] text-status-warn' },
+  review: { icon: '🟠', label: '标记审方', cls: 'bg-[#EFF6FF] text-status-info' },
 }
 
 export default async function B2bRightsPage() {
@@ -81,7 +81,7 @@ export default async function B2bRightsPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0F2D52] via-[#123a66] to-[#0E7C7B] text-white py-16">
+      <section className="bg-gradient-to-br from-clinical-navy via-[#123a66] to-clinical-teal text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <Link href="/rights" className="text-sm text-[#a9c0d8] hover:text-white transition-colors">← 返回消费者版</Link>
@@ -105,18 +105,18 @@ export default async function B2bRightsPage() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">SCENARIO MATCHER</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">客群场景与预算梯度选品看板</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">SCENARIO MATCHER</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">客群场景与预算梯度选品看板</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {scenarios.map((s) => (
               <div key={s.title} className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
                 <div className="text-3xl mb-3">{s.icon}</div>
                 <div className="flex items-center gap-2 mb-2">
-                  <h3 className="text-lg font-extrabold text-[#0F2D52]">{s.title}</h3>
-                  <span className="text-[10px] text-[#0E7C7B] font-bold tracking-wider">{s.en}</span>
+                  <h3 className="text-lg font-extrabold text-clinical-navy">{s.title}</h3>
+                  <span className="text-[10px] text-clinical-teal font-bold tracking-wider">{s.en}</span>
                 </div>
-                <p className="text-sm font-bold text-[#0E7C7B] mb-2">{s.range}</p>
+                <p className="text-sm font-bold text-clinical-teal mb-2">{s.range}</p>
                 <p className="text-sm text-gray-600 leading-relaxed mb-3">{s.desc}</p>
                 <p className="text-xs text-gray-500 leading-relaxed">{s.examples}</p>
               </div>
@@ -129,8 +129,8 @@ export default async function B2bRightsPage() {
       <section className="py-16 bg-[#F6F8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">SKU MATRIX</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">全量 57 款 SKU 多维筛选表</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">SKU MATRIX</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">全量 57 款 SKU 多维筛选表</h2>
             <p className="text-gray-500 mt-3">按病症 / 原研仿制 / 周期 / 心口贴 / 价位段多维筛选，点击「医学档案」查看完整药学信息。</p>
           </div>
           <SkuFilterTable
@@ -148,15 +148,15 @@ export default async function B2bRightsPage() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">CLINICAL GOVERNANCE</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">临床风控与客诉防控透明中心</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">CLINICAL GOVERNANCE</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">临床风控与客诉防控透明中心</h2>
             <p className="text-gray-500 mt-3">将终端客户用药安全与客诉风险防控前置为平台核心竞争壁垒。</p>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {guardrails.map((g) => (
               <div key={g.n} className="bg-[#F6F8FA] border border-gray-100 rounded-2xl p-6">
-                <div className="w-10 h-10 rounded-full bg-[#0E7C7B] text-white font-bold flex items-center justify-center mb-4 text-sm">{g.n}</div>
-                <h3 className="text-base font-bold text-[#0F2D52] mb-2">{g.t}</h3>
+                <div className="w-10 h-10 rounded-full bg-clinical-teal text-white font-bold flex items-center justify-center mb-4 text-sm">{g.n}</div>
+                <h3 className="text-base font-bold text-clinical-navy mb-2">{g.t}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">{g.d}</p>
               </div>
             ))}
@@ -168,8 +168,8 @@ export default async function B2bRightsPage() {
       <section className="py-16 bg-[#F6F8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">SAFETY GUARDRAIL ENGINE</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">5 项智能用药安全自测引擎</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">SAFETY GUARDRAIL ENGINE</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">5 项智能用药安全自测引擎</h2>
             <p className="text-gray-500 mt-3">与 C 端「预约香港处方申领」实时联动，命中高危即前端拦截，为机构采购方提供客户用药安全的可解释背书。</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -178,7 +178,7 @@ export default async function B2bRightsPage() {
               return (
                 <div key={c.id} className="bg-white border border-gray-100 rounded-2xl p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-base font-bold text-[#0F2D52]">{c.title}</h3>
+                    <h3 className="text-base font-bold text-clinical-navy">{c.title}</h3>
                     <span className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full ${m.cls}`}>{m.icon} {m.label}</span>
                   </div>
                   <p className="text-xs text-gray-400 mb-2">触发范围：{c.triggers}</p>
@@ -194,8 +194,8 @@ export default async function B2bRightsPage() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">CUSTOM CONFIGURATOR</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">专属定制权益包配置器</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">CUSTOM CONFIGURATOR</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">专属定制权益包配置器</h2>
             <p className="text-gray-500 mt-3">为保险 / 银行 / 企业定制专属包，支持 30 款备选膳食补充剂替换，一键切换安全组合。</p>
           </div>
           <B2bCustomizer
@@ -212,13 +212,13 @@ export default async function B2bRightsPage() {
       <section className="py-16 bg-[#F6F8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">DELIVERY SLA</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">标准化医疗服务与供应链保障</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">DELIVERY SLA</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">标准化医疗服务与供应链保障</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {delivery.map((d) => (
               <div key={d.t} className="bg-white border border-gray-100 rounded-2xl p-6">
-                <h3 className="text-base font-bold text-[#0F2D52] mb-2">✓ {d.t}</h3>
+                <h3 className="text-base font-bold text-clinical-navy mb-2">✓ {d.t}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">{d.d}</p>
               </div>
             ))}
@@ -227,14 +227,14 @@ export default async function B2bRightsPage() {
       </section>
 
       {/* 商务对接 */}
-      <section className="py-16 bg-gradient-to-br from-[#0F2D52] to-[#0E7C7B] text-white">
+      <section className="py-16 bg-gradient-to-br from-clinical-navy to-clinical-teal text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-bold">定制采购与系统对接预约</h2>
           <p className="text-[#cfe0f2] mt-3">
             提供机构类型、预估客群规模、偏好病症与价位段、对接方式（官网专属兑换码 / H5 嵌入 / API 对接），香港商务团队直连。
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className="inline-block px-8 py-3 bg-white text-[#0F2D52] font-bold rounded-xl hover:bg-[#F6F8FA] transition-colors">
+            <Link href="/contact" className="inline-block px-8 py-3 bg-white text-clinical-navy font-bold rounded-xl hover:bg-[#F6F8FA] transition-colors">
               预约商务对接
             </Link>
             <Link href="/rights/b2b/api" className="inline-block px-8 py-3 border border-white/40 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors">

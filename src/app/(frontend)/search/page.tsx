@@ -84,7 +84,7 @@ function SearchPageInner() {
           placeholder="搜尋藥品名稱、成份或症狀..."
           className="w-full pl-12 pr-4 py-3.5 rounded-xl border-2 border-gray-200 focus:border-[var(--brand-navy)] focus:ring-4 focus:ring-[var(--brand-navy)]/10 outline-none text-base placeholder-gray-400 bg-white transition-all"
         />
-        <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-1.5 bg-[var(--brand-navy)] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060]">
+        <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-1.5 bg-[var(--brand-navy)] text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft">
           搜索
         </button>
       </form>

@@ -69,7 +69,7 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
   return (
     <div>
       {/* Hero + 智能找药 */}
-      <section className="bg-gradient-to-br from-[#0F2D52] via-[#123a66] to-[#0E7C7B]/80 text-white py-20 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-clinical-navy via-[#123a66] to-clinical-teal/80 text-white py-20 relative overflow-hidden">
         <div className="absolute right-[-120px] top-[-120px] w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(14,124,123,.3),transparent_70%)]" />
         <div className="absolute left-[-80px] bottom-[-120px] w-[300px] h-[300px] rounded-full bg-[radial-gradient(circle,rgba(29,78,216,.25),transparent_70%)]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -110,8 +110,8 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">5 DISEASE CATEGORIES</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">五大慢病场景</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">5 DISEASE CATEGORIES</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">五大慢病场景</h2>
             <p className="text-gray-500 mt-3">按病症直达，覆盖 57 款权益包 SKU。</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -121,12 +121,12 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
                 <Link
                   key={g.cat}
                   href={`/rights?disease=${encodeURIComponent(g.cat)}`}
-                  className="group bg-white border border-gray-100 rounded-2xl p-6 text-center transition-all hover:border-[#0E7C7B] hover:shadow-md"
+                  className="group bg-white border border-gray-100 rounded-2xl p-6 text-center transition-all hover:border-clinical-teal hover:shadow-md"
                 >
                   <div className="text-3xl mb-3">{meta.icon}</div>
-                  <h3 className="text-base font-bold text-[#0F2D52]">{g.cat}</h3>
+                  <h3 className="text-base font-bold text-clinical-navy">{g.cat}</h3>
                   <p className="text-[10px] text-gray-400 tracking-wider mt-0.5">{meta.en}</p>
-                  <p className="text-xs text-[#0E7C7B] font-semibold mt-2">{g.skuCount} 款 SKU</p>
+                  <p className="text-xs text-clinical-teal font-semibold mt-2">{g.skuCount} 款 SKU</p>
                   <p className="text-xs text-gray-500 mt-1">RMB {g.min.toLocaleString()} 起</p>
                   <p className="text-xs text-gray-400 mt-1.5 leading-snug">{g.families.map((f) => f.hkBrandName).join(' · ')}</p>
                 </Link>
@@ -140,13 +140,13 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
       <section className="py-20 bg-[#F6F8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">11 DRUG FAMILIES</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">十一大港版慢病药系列</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">11 DRUG FAMILIES</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">十一大港版慢病药系列</h2>
             <p className="text-gray-500 mt-3">原研 / 国际大厂品牌仿制透明标注，点击进入三阶配置器锁定你的权益包。</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {disease && (
-              <p className="text-sm text-[#0E7C7B] font-semibold mb-4">当前筛选病症：{disease}（{displayFamilies.length} 个药品系列）</p>
+              <p className="text-sm text-clinical-teal font-semibold mb-4">当前筛选病症：{disease}（{displayFamilies.length} 个药品系列）</p>
             )}
             {displayFamilies.map((f) => {
               const prices = f.skus.map((s) => s.price)
@@ -156,13 +156,13 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
                 <Link
                   key={f.id}
                   href={`/rights/${f.slug}`}
-                  className="group bg-white border border-gray-100 rounded-2xl p-6 transition-all hover:border-[#0E7C7B] hover:shadow-lg hover:-translate-y-0.5 flex flex-col"
+                  className="group bg-white border border-gray-100 rounded-2xl p-6 transition-all hover:border-clinical-teal hover:shadow-lg hover:-translate-y-0.5 flex flex-col"
                 >
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <OriginatorBadge isOriginator={f.isOriginator} />
                     <span className="text-[10px] text-gray-400 whitespace-nowrap">{f.skus.length} 款</span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-[#0F2D52] group-hover:text-[#0E7C7B] transition-colors">{f.hkBrandName}</h3>
+                  <h3 className="text-lg font-extrabold text-clinical-navy group-hover:text-clinical-teal transition-colors">{f.hkBrandName}</h3>
                   <p className="text-sm text-gray-600 mt-0.5">{f.genericName}</p>
                   {f.mainlandBrand && <p className="text-xs text-gray-400 mt-1">内地常用名：{f.mainlandBrand}</p>}
                   <div className="mt-3 flex items-center justify-between">
@@ -170,14 +170,14 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
                   </div>
                   {f.dosageOptions && (
                     <p className="text-xs text-gray-500 mt-3">
-                      规格：<span className="font-semibold text-[#0F2D52] tabular-nums">{f.dosageOptions.split(',').join(' / ')}</span>
+                      规格：<span className="font-semibold text-clinical-navy tabular-nums">{f.dosageOptions.split(',').join(' / ')}</span>
                     </p>
                   )}
                   <div className="mt-auto pt-4 flex items-baseline gap-2">
-                    <span className="text-lg font-extrabold text-[#0E7C7B]">RMB {min.toLocaleString()}</span>
+                    <span className="text-lg font-extrabold text-clinical-teal">RMB {min.toLocaleString()}</span>
                     {max > min && <span className="text-xs text-gray-400">– {max.toLocaleString()}</span>}
                     <span className="text-xs text-gray-400">起</span>
-                    <span className="ml-auto text-[#0F2D52] group-hover:translate-x-1 transition-transform text-sm font-semibold">→</span>
+                    <span className="ml-auto text-clinical-navy group-hover:translate-x-1 transition-transform text-sm font-semibold">→</span>
                   </div>
                 </Link>
               )
@@ -190,19 +190,19 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">PACKAGE TIERS</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">权益包分层，10 秒看懂升级价值</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">PACKAGE TIERS</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">权益包分层，10 秒看懂升级价值</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
             {tiers.map((t) => (
               <div key={t.name} className="bg-[#F6F8FA] border border-gray-100 rounded-2xl p-6">
                 <div className="text-2xl mb-3">{t.icon}</div>
                 <div className="flex items-center gap-2 mb-2">
-                  <h3 className="text-lg font-extrabold text-[#0F2D52]">{t.name}</h3>
-                  <span className="text-[10px] text-[#0E7C7B] font-bold tracking-wider">{t.en}</span>
+                  <h3 className="text-lg font-extrabold text-clinical-navy">{t.name}</h3>
+                  <span className="text-[10px] text-clinical-teal font-bold tracking-wider">{t.en}</span>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">{t.desc}</p>
-                <p className="text-xs font-semibold text-[#0E7C7B] mt-3">{t.extra}</p>
+                <p className="text-xs font-semibold text-clinical-teal mt-3">{t.extra}</p>
               </div>
             ))}
           </div>
@@ -213,8 +213,8 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
       <section className="py-20 bg-[#F6F8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">CARE JOURNEY</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">香港慢病服务闭环</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">CARE JOURNEY</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">香港慢病服务闭环</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {[
@@ -224,8 +224,8 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
               ['04', '居家心电科技闭环', '乐普 ER1 连续 24h 心电采集 → AI-ECG 初筛（1 分钟出报告）→ 人工复核 + 专家终审。'],
             ].map(([n, t, d]) => (
               <div key={n} className="bg-white rounded-xl p-6 border border-gray-100 relative">
-                <div className="w-10 h-10 rounded-full bg-[#0E7C7B] text-white font-bold flex items-center justify-center mb-4 text-sm">{n}</div>
-                <h3 className="text-base font-bold text-[#0F2D52]">{t}</h3>
+                <div className="w-10 h-10 rounded-full bg-clinical-teal text-white font-bold flex items-center justify-center mb-4 text-sm">{n}</div>
+                <h3 className="text-base font-bold text-clinical-navy">{t}</h3>
                 <p className="text-sm text-gray-600 mt-2 leading-relaxed">{d}</p>
               </div>
             ))}
@@ -237,8 +237,8 @@ export default async function RightsPage({ searchParams }: { searchParams: Promi
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-sm font-bold tracking-[2px] text-[#0E7C7B] uppercase">预约申领</p>
-            <h2 className="text-3xl font-bold text-[#0F2D52] mt-2">香港处方申领与服务意向登记</h2>
+            <p className="text-sm font-bold tracking-[2px] text-clinical-teal uppercase">预约申领</p>
+            <h2 className="text-3xl font-bold text-clinical-navy mt-2">香港处方申领与服务意向登记</h2>
             <p className="text-gray-500 mt-3">本页为服务介绍与信息登记，不提供诊疗、开方、售药及支付功能；留下意向，服务专员将在 1 个工作日内与您联系。</p>
           </div>
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">

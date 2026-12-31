@@ -28,21 +28,21 @@ export default function ServicesPreviewTabs({ services }: { services?: ValueAdde
     <section id="services" className="py-20 bg-[#F4F9F8] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-sm font-bold tracking-[2px] text-[#00A896] uppercase">权益包与增值服务</p>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#0D2B4E] mt-2">权益与生态 · 慢病管理一站配齐</h2>
+          <p className="text-sm font-bold tracking-[2px] text-clinical-teal-bright uppercase">权益包与增值服务</p>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-brand-navy-deep mt-2">权益与生态 · 慢病管理一站配齐</h2>
         </div>
 
         {/* 权益包分类 */}
         <div className="grid md:grid-cols-2 gap-6 mb-10">
           {DISEASE_PACKS.map((pack) => (
             <div key={pack.name} className="bg-white rounded-2xl border border-gray-100 p-7">
-              <h3 className="font-bold text-[#0D2B4E] mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#00A896]" />
+              <h3 className="font-bold text-brand-navy-deep mb-4 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-clinical-teal-bright" />
                 {pack.name}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {pack.items.map((item) => (
-                  <span key={item} className="px-3.5 py-1.5 rounded-full bg-[#F4F9F8] text-sm text-[#0D2B4E] border border-gray-200">
+                  <span key={item} className="px-3.5 py-1.5 rounded-full bg-[#F4F9F8] text-sm text-brand-navy-deep border border-gray-200">
                     {item}
                   </span>
                 ))}
@@ -57,7 +57,7 @@ export default function ServicesPreviewTabs({ services }: { services?: ValueAdde
             <div
               key={t.label}
               className={`rounded-xl p-5 text-center border ${
-                t.highlight ? 'bg-[#0D2B4E] text-white border-[#0D2B4E]' : 'bg-white text-[#0D2B4E] border-gray-100'
+                t.highlight ? 'bg-brand-navy-deep text-white border-brand-navy-deep' : 'bg-white text-brand-navy-deep border-gray-100'
               }`}
             >
               <p className="text-lg font-extrabold">{t.label}</p>
@@ -69,8 +69,8 @@ export default function ServicesPreviewTabs({ services }: { services?: ValueAdde
         <div className="flex items-center justify-center gap-2 mb-12">
           {SEASONS.map((s, i) => (
             <div key={s} className="flex items-center gap-2">
-              <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#0D2B4E] border border-gray-200">{s}</span>
-              {i < SEASONS.length - 1 && <span className="text-[#00A896]">→</span>}
+              <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-navy-deep border border-gray-200">{s}</span>
+              {i < SEASONS.length - 1 && <span className="text-clinical-teal-bright">→</span>}
             </div>
           ))}
         </div>
@@ -80,7 +80,7 @@ export default function ServicesPreviewTabs({ services }: { services?: ValueAdde
           {svc.map((s) => (
             <div key={s.title} className="bg-white rounded-2xl border border-gray-100 p-6 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-bold text-[#0D2B4E]">{s.title}</h3>
+                <h3 className="font-bold text-brand-navy-deep">{s.title}</h3>
                 <span className="text-xs font-semibold text-[#D97706] bg-[#FEF3C7] rounded-full px-2.5 py-1">{s.tag}</span>
               </div>
               <p className="text-sm text-gray-600 leading-relaxed">{s.desc}</p>
@@ -95,7 +95,7 @@ export default function ServicesPreviewTabs({ services }: { services?: ValueAdde
           </p>
           <Link
             href="/rights"
-            className="shrink-0 px-6 py-3 bg-[#00A896] text-white font-bold rounded-xl hover:bg-[#009184] transition-colors"
+            className="shrink-0 px-6 py-3 bg-clinical-teal-bright text-white font-bold rounded-xl hover:bg-[#009184] transition-colors"
           >
             查看权益包详情
           </Link>

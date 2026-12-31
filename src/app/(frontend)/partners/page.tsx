@@ -48,7 +48,7 @@ export default async function PartnersPage() {
                       <div className="h-16 flex items-center justify-center text-gray-300 mb-3"><Handshake className="w-8 h-8" /></div>
                     )}
                     <h3 className="font-semibold text-gray-800">{p.name}</h3>
-                    <p className="text-xs text-[#1E6FBF] mt-1">{p.category}</p>
+                    <p className="text-xs text-brand-blue mt-1">{p.category}</p>
                   </div>
                 )
                 return p.websiteUrl ? (

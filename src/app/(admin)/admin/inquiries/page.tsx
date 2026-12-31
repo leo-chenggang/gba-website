@@ -75,12 +75,12 @@ export default function InquiriesAdminPage() {
               <tbody className="divide-y divide-gray-50">
                 {list.map((r) => (
                   <tr key={r.id} className="hover:bg-gray-50">
-                    <td className="px-5 py-3 font-medium text-gray-800">{r.name}{r.familyHelp ? <span className="text-xs text-[#C9A84C] ml-1">家人代詢</span> : null}</td>
+                    <td className="px-5 py-3 font-medium text-gray-800">{r.name}{r.familyHelp ? <span className="text-xs text-brand-gold ml-1">家人代詢</span> : null}</td>
                     <td className="px-5 py-3 text-gray-500">{r.phone || '-'}</td>
                     <td className="px-5 py-3 text-gray-500">{r.city || '-'}</td>
                     <td className="px-5 py-3 text-gray-500">{r.serviceInterest || '-'}</td>
                     <td className="px-5 py-3 text-gray-500">{r.period || '-'}</td>
-                    <td className="px-5 py-3"><span className="font-mono text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">{r.referralOrg}</span>{r.referralName ? <span className="text-[#C9A84C] text-xs ml-1"> · {r.referralName}</span> : null}</td>
+                    <td className="px-5 py-3"><span className="font-mono text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">{r.referralOrg}</span>{r.referralName ? <span className="text-brand-gold text-xs ml-1"> · {r.referralName}</span> : null}</td>
                     <td className="px-5 py-3 text-gray-500 line-clamp-1 max-w-xs">{r.healthConcern || '-'}</td>
                     <td className="px-5 py-3 text-gray-400">{new Date(r.createdAt).toLocaleString('zh-HK')}</td>
                     <td className="px-5 py-3">

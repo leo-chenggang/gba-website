@@ -48,7 +48,7 @@ export default function ClinicalInfoTabs({ info }: { info: ClinicalInfo }) {
             key={t.key}
             onClick={() => setActive(t.key)}
             className={`whitespace-nowrap px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-              active === t.key ? 'bg-[#0F2D52] text-white' : 'bg-white text-gray-600 hover:bg-[#F6F8FA] border border-gray-100'
+              active === t.key ? 'bg-clinical-navy text-white' : 'bg-white text-gray-600 hover:bg-[#F6F8FA] border border-gray-100'
             }`}
           >
             <span className="mr-1">{t.icon}</span>

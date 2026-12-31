@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import ExcelJS from 'exceljs'
 import { withRouteHandler } from '@/lib/api-handler'
+import { writeAdminAuditLog } from '@/lib/audit-log'
 
 // 联络信息统一导出 Excel —— 4 个联络入口各一个 sheet，集成下载
 // 逆向方法論（世界頂級 CRM/Notion 導出）：後端生成多 sheet .xlsx，前端點擊下載
@@ -15,7 +16,7 @@ const fmt = (d: Date | string) => (d ? new Date(d).toLocaleString('zh-HK') : '')
 
 export const GET = withRouteHandler({
   auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN'] },
-  handler: async () => {
+  handler: async ({ auth, requestId }) => {
   const [contacts, appointments, procurements, inquiries] = await Promise.all([
     prisma.contactMessage.findMany({ orderBy: { createdAt: 'desc' } }),
     prisma.aestheticAppointment.findMany({ orderBy: { createdAt: 'desc' } }),
@@ -102,6 +103,13 @@ export const GET = withRouteHandler({
   })
 
   const buffer = await wb.xlsx.writeBuffer()
+  await writeAdminAuditLog({
+    requestId,
+    auth,
+    action: 'EXPORT',
+    resourceType: 'Lead',
+    afterJson: JSON.stringify({ contacts: contacts.length, appointments: appointments.length, procurements: procurements.length, inquiries: inquiries.length }),
+  })
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, '')
   return new NextResponse(buffer as ArrayBuffer, {
     headers: {

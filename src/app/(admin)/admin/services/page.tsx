@@ -98,7 +98,7 @@ export default function ServicesManagePage() {
                   <input
                     value={form.title}
                     onChange={(e) => setForm({ ...form, title: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                   />
                 </div>
                 <div>
@@ -106,7 +106,7 @@ export default function ServicesManagePage() {
                   <input
                     value={form.titleEn}
                     onChange={(e) => setForm({ ...form, titleEn: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
                   />
                 </div>
                 <div className="md:col-span-2">
@@ -115,7 +115,7 @@ export default function ServicesManagePage() {
                     value={form.description}
                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                     rows={3}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-y"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy resize-y"
                   />
                 </div>
               </div>
@@ -130,7 +130,7 @@ export default function ServicesManagePage() {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="px-4 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] disabled:opacity-50"
+                  className="px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft disabled:opacity-50"
                 >
                   {saving ? '保存中...' : '保存'}
                 </button>
@@ -144,7 +144,7 @@ export default function ServicesManagePage() {
               <div
                 key={s.key}
                 onClick={() => openEdit(s)}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 cursor-pointer hover:shadow-md hover:border-[#0A2647]/30 transition-all group"
+                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 cursor-pointer hover:shadow-md hover:border-brand-navy/30 transition-all group"
               >
                 <div className="w-full h-32 bg-gray-50 rounded-lg mb-3 overflow-hidden flex items-center justify-center">
                   {s.imageUrl ? (
@@ -158,7 +158,7 @@ export default function ServicesManagePage() {
                 {s.description && (
                   <p className="text-xs text-gray-500 mt-1 line-clamp-2">{s.description}</p>
                 )}
-                <p className="text-xs text-[#1E6FBF] mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <p className="text-xs text-brand-blue mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
                   点击编辑 →
                 </p>
               </div>

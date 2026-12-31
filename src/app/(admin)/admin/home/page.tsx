@@ -115,7 +115,7 @@ export default function HomeManagePage() {
       </div>
 
       {/* 新增 / 编辑表单（共用） */}
-      <div className={`bg-white rounded-xl shadow-sm border p-5 mb-6 ${editingId ? 'border-[#0A2647]/30 ring-1 ring-[#0A2647]/10' : 'border-gray-100'}`}>
+      <div className={`bg-white rounded-xl shadow-sm border p-5 mb-6 ${editingId ? 'border-brand-navy/30 ring-1 ring-brand-navy/10' : 'border-gray-100'}`}>
         <h3 className="text-sm font-semibold text-gray-700 mb-4">
           {editingId ? `编辑 Banner #${editingId}` : '添加 Banner'}
         </h3>
@@ -124,13 +124,13 @@ export default function HomeManagePage() {
             <label className="block text-xs text-gray-500 mb-1">标题 *</label>
             <input value={form.title} onChange={(e) => setF('title', e.target.value)}
               placeholder="主标题"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">副标题</label>
             <input value={form.subtitle} onChange={(e) => setF('subtitle', e.target.value)}
               placeholder="副标题（可选）"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <ImageUploader value={form.imageUrl} onChange={(v) => setF('imageUrl', v)} folder="banners"
@@ -140,17 +140,17 @@ export default function HomeManagePage() {
             <label className="block text-xs text-gray-500 mb-1">链接 URL</label>
             <input value={form.linkUrl} onChange={(e) => setF('linkUrl', e.target.value)}
               placeholder="点击跳转链接（可选，如 /services）"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
           <div>
             <label className="block text-xs text-gray-500 mb-1">排序（越小越靠前，也可在列表用上下箭头调整）</label>
             <input type="number" value={form.sortOrder} onChange={(e) => setF('sortOrder', parseInt(e.target.value) || 0)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]" />
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy" />
           </div>
         </div>
         <div className="flex gap-3">
           <button onClick={handleSubmit} disabled={saving}
-            className="px-4 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-50">
+            className="px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-50">
             {saving ? '保存中...' : editingId ? '保存修改' : '+ 添加 Banner'}
           </button>
           {editingId && (
@@ -174,16 +174,16 @@ export default function HomeManagePage() {
         <div className="space-y-3">
           {banners.map((b, index) => (
             <div key={b.id}
-              className={`bg-white rounded-xl shadow-sm border p-4 flex items-center gap-4 ${editingId === b.id ? 'border-[#0A2647]/40 ring-1 ring-[#0A2647]/10' : 'border-gray-100'}`}>
+              className={`bg-white rounded-xl shadow-sm border p-4 flex items-center gap-4 ${editingId === b.id ? 'border-brand-navy/40 ring-1 ring-brand-navy/10' : 'border-gray-100'}`}>
               {/* 排序序号 */}
               <div className="flex flex-col items-center gap-0.5 shrink-0">
                 <button onClick={() => move(index, -1)} disabled={index === 0}
-                  aria-label="上移" className="p-0.5 text-gray-400 hover:text-[#0A2647] disabled:opacity-30 disabled:cursor-not-allowed">
+                  aria-label="上移" className="p-0.5 text-gray-400 hover:text-brand-navy disabled:opacity-30 disabled:cursor-not-allowed">
                   <ChevronUp className="w-4 h-4" />
                 </button>
                 <span className="text-xs text-gray-500 font-medium w-6 text-center">{index + 1}</span>
                 <button onClick={() => move(index, 1)} disabled={index === banners.length - 1}
-                  aria-label="下移" className="p-0.5 text-gray-400 hover:text-[#0A2647] disabled:opacity-30 disabled:cursor-not-allowed">
+                  aria-label="下移" className="p-0.5 text-gray-400 hover:text-brand-navy disabled:opacity-30 disabled:cursor-not-allowed">
                   <ChevronDown className="w-4 h-4" />
                 </button>
               </div>
@@ -206,13 +206,13 @@ export default function HomeManagePage() {
                   </span>
                 </div>
                 {b.subtitle && <p className="text-xs text-gray-500 truncate mb-1">{b.subtitle}</p>}
-                {b.linkUrl && <p className="text-xs text-[#1E6FBF] truncate">{b.linkUrl}</p>}
+                {b.linkUrl && <p className="text-xs text-brand-blue truncate">{b.linkUrl}</p>}
               </div>
 
               {/* 操作按钮 */}
               <div className="flex items-center gap-2 shrink-0">
                 <button onClick={() => startEdit(b)}
-                  className="px-3 py-1.5 text-xs rounded-lg border border-[#0A2647]/20 text-[#0A2647] hover:bg-[#0A2647]/5">
+                  className="px-3 py-1.5 text-xs rounded-lg border border-brand-navy/20 text-brand-navy hover:bg-brand-navy/5">
                   编辑
                 </button>
                 <button onClick={() => handleToggle(b)}

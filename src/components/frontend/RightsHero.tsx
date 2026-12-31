@@ -173,7 +173,7 @@ export default function RightsHero({
 
       {/* 右侧：三阶配置器 */}
       <div className="bg-white rounded-2xl p-6 text-gray-800 shadow-xl">
-        <h2 className="text-lg font-extrabold text-[#0F2D52] mb-5">三阶配置器 · 3 步锁定你的权益包</h2>
+        <h2 className="text-lg font-extrabold text-clinical-navy mb-5">三阶配置器 · 3 步锁定你的权益包</h2>
         <TierConfigurator slug={family.slug} skus={skus} onDosageChange={setDosage} />
       </div>
     </div>

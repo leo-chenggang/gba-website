@@ -21,7 +21,7 @@ export default function BrandHeroSection({
   const m = metrics && metrics.length > 0 ? metrics : DEFAULT_METRICS
 
   return (
-    <section className="relative bg-gradient-to-br from-[#0D2B4E] via-[#103a63] to-[#144d7c] text-white overflow-hidden">
+    <section className="relative bg-gradient-to-br from-brand-navy-deep via-[#103a63] to-[#144d7c] text-white overflow-hidden">
       {/* 背景光斑 */}
       <div className="absolute right-[-140px] top-[-140px] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(0,168,150,.30),transparent_70%)]" />
       <div className="absolute left-[-100px] bottom-[-100px] w-[360px] h-[360px] rounded-full bg-[radial-gradient(circle,rgba(201,168,76,.20),transparent_70%)]" />
@@ -31,7 +31,7 @@ export default function BrandHeroSection({
           {/* 左：主标题 + 副标语 */}
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[2px] text-[var(--brand-gold)] uppercase bg-white/10 border border-white/15 rounded-full px-4 py-1.5 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00A896]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-clinical-teal-bright" />
               立足香港 · 布局湾区 · 联通世界
             </p>
             <h1 className="text-3xl md:text-5xl font-extrabold leading-tight">
@@ -43,7 +43,7 @@ export default function BrandHeroSection({
             <div className="mt-6 flex flex-wrap gap-2 text-sm">
               {['只做复诊 · 不做首诊', '医药分家 · 药费留港', '人病药三方匹配'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full px-3.5 py-1.5">
-                  <span className="text-[#00A896] font-bold">✓</span>{t}
+                  <span className="text-clinical-teal-bright font-bold">✓</span>{t}
                 </span>
               ))}
             </div>
@@ -53,8 +53,8 @@ export default function BrandHeroSection({
           <div className="relative">
             <div className="rounded-3xl overflow-hidden border border-white/15 bg-gradient-to-br from-white/10 to-white/5 aspect-[4/3] flex items-center justify-center">
               <div className="text-center px-8">
-                <div className="w-16 h-16 mx-auto rounded-2xl bg-[#00A896]/20 border border-[#00A896]/40 flex items-center justify-center mb-4">
-                  <svg className="w-8 h-8 text-[#00A896]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+                <div className="w-16 h-16 mx-auto rounded-2xl bg-clinical-teal-bright/20 border border-clinical-teal-bright/40 flex items-center justify-center mb-4">
+                  <svg className="w-8 h-8 text-clinical-teal-bright" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M4 6h10a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z" />
                   </svg>
                 </div>

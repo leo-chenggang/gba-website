@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { withRouteHandler } from '@/lib/api-handler'
 import { UpdateSiteSettingsSchema } from '@/lib/validators/settings.schema'
+import { writeAdminAuditLog } from '@/lib/audit-log'
 
 // GET 公开读（仅公开字段；后续按需过滤内部开关/私钥/测试标志）
 export const GET = withRouteHandler({
@@ -16,11 +17,19 @@ export const GET = withRouteHandler({
 export const POST = withRouteHandler({
   auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN'] },
   bodySchema: UpdateSiteSettingsSchema,
-  handler: async ({ body }) => {
+  handler: async ({ body, auth, requestId }) => {
     const existing = await prisma.siteSettings.findFirst()
     const settings = existing
       ? await prisma.siteSettings.update({ where: { id: existing.id }, data: body })
       : await prisma.siteSettings.create({ data: body })
+    await writeAdminAuditLog({
+      requestId,
+      auth,
+      action: 'UPDATE',
+      resourceType: 'SiteSettings',
+      resourceId: settings.id,
+      afterJson: JSON.stringify({ siteName: settings.siteName }),
+    })
     return NextResponse.json(settings)
   },
 })

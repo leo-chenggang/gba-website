@@ -56,14 +56,14 @@ export default function RedeemPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0F2D52] via-[#123a66] to-[#0E7C7B] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-clinical-navy via-[#123a66] to-clinical-teal flex items-center justify-center p-4">
       <div className="w-full max-w-lg">
         <div className="flex justify-end mb-3">
           <LangSwitcher />
         </div>
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
           {/* 头 */}
-          <div className="bg-gradient-to-r from-[#0F2D52] to-[#0E7C7B] text-white px-6 py-6">
+          <div className="bg-gradient-to-r from-clinical-navy to-clinical-teal text-white px-6 py-6">
             <p className="text-xs font-bold tracking-[3px] text-[#7fd1cf] uppercase">REDEMPTION PORTAL</p>
             <h1 className="text-2xl font-extrabold mt-1">权益包兑换通道</h1>
             <p className="text-sm text-[#cfe0f2] mt-2">输入机构发放的兑换码，核销您的香港慢病权益包。</p>
@@ -76,12 +76,12 @@ export default function RedeemPage() {
               value={code}
               onChange={(e) => setCode(e.target.value)}
               placeholder="GBALS-2026-XXXX"
-              className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-[#0E7C7B]"
+              className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-clinical-teal"
             />
             <button
               onClick={redeem}
               disabled={checking || !code.trim()}
-              className="mt-4 w-full px-6 py-3 bg-[#0E7C7B] text-white font-semibold rounded-xl hover:bg-[#0b6362] transition-colors disabled:opacity-60"
+              className="mt-4 w-full px-6 py-3 bg-clinical-teal text-white font-semibold rounded-xl hover:bg-[#0b6362] transition-colors disabled:opacity-60"
             >
               {checking ? '核销中...' : '核销兑换码'}
             </button>
@@ -94,12 +94,12 @@ export default function RedeemPage() {
                 <div className="bg-[#F6F8FA] border border-gray-100 rounded-xl p-5">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="text-2xl">✅</span>
-                    <p className="text-lg font-bold text-[#0F2D52]">兑换成功</p>
+                    <p className="text-lg font-bold text-clinical-navy">兑换成功</p>
                   </div>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-500">权益包</span>
-                      <span className="font-semibold text-[#0F2D52]">{result.sku.drugFamily.hkBrandName} · {tierLabel[result.sku.tier]}</span>
+                      <span className="font-semibold text-clinical-navy">{result.sku.drugFamily.hkBrandName} · {tierLabel[result.sku.tier]}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-500">核心药品</span>
@@ -111,18 +111,18 @@ export default function RedeemPage() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-500">零售指导价</span>
-                      <span className="font-bold text-[#0E7C7B]">RMB {result.sku.price.toLocaleString()}</span>
+                      <span className="font-bold text-clinical-teal">RMB {result.sku.price.toLocaleString()}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-[#B45309] mt-3">⚠ {result.safety}</p>
+                  <p className="text-xs text-status-warn mt-3">⚠ {result.safety}</p>
                 </div>
               ) : (
-                <div className="bg-[#FDECEA] border border-[#C62828]/20 rounded-xl p-5">
+                <div className="bg-[#FDECEA] border border-status-danger/20 rounded-xl p-5">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-xl">❌</span>
-                    <p className="text-sm font-bold text-[#C62828]">核销失败</p>
+                    <p className="text-sm font-bold text-status-danger">核销失败</p>
                   </div>
-                  <p className="text-xs text-[#C62828] leading-relaxed">{result.msg}</p>
+                  <p className="text-xs text-status-danger leading-relaxed">{result.msg}</p>
                 </div>
               )}
             </div>
@@ -130,7 +130,7 @@ export default function RedeemPage() {
 
           {/* 脚 */}
           <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
-            <Link href="/rights/b2b/api" className="text-xs text-[#1D4ED8] hover:underline">对接文档中心</Link>
+            <Link href="/rights/b2b/api" className="text-xs text-status-info hover:underline">对接文档中心</Link>
             <Link href="/rights" className="text-xs text-gray-400 hover:text-gray-600">返回权益包频道</Link>
           </div>
         </div>

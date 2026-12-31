@@ -171,7 +171,7 @@ export function AuditDiffViewer({ before, after }: AuditDiffViewerProps) {
 
   return (
     <div className="overflow-hidden rounded-lg border border-gray-200">
-      <div className="flex border-b border-gray-200 bg-[#0A2647] text-xs font-medium text-white">
+      <div className="flex border-b border-gray-200 bg-brand-navy text-xs font-medium text-white">
         <div className="w-40 flex-none border-r border-white/10 px-3 py-2">欄位</div>
         <div className="flex-1 border-r border-white/10 px-3 py-2">變更前</div>
         <div className="flex-1 px-3 py-2">變更後</div>

@@ -80,7 +80,7 @@ export default function LeadsAdminPage() {
         <a
           href="/api/leads/export"
           download
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors"
         >
           <Download className="w-4 h-4" />导出 Excel（4 模块集成）
         </a>
@@ -93,7 +93,7 @@ export default function LeadsAdminPage() {
           const count = t.key === 'contact' ? contacts.length : t.key === 'appointment' ? appointments.length : t.key === 'procurement' ? procurements.length : inquiries.length
           return (
             <button key={t.key} onClick={() => setTab(t.key)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${tab === t.key ? 'bg-[#0A2647] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}>
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${tab === t.key ? 'bg-brand-navy text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}>
               <Icon className="w-4 h-4" />{t.label}<span className="text-xs opacity-70">({count})</span>
             </button>
           )
@@ -114,14 +114,14 @@ export default function LeadsAdminPage() {
                   <tr key={r.id} className={`hover:bg-gray-50 ${!r.read ? 'bg-blue-50/40' : ''}`}>
                     <td className="px-4 py-3 font-medium text-gray-800">
                       {r.name}
-                      {!r.read && <span className="ml-2 px-1.5 py-0.5 bg-[#1E6FBF] text-white text-[10px] rounded-full">新</span>}
+                      {!r.read && <span className="ml-2 px-1.5 py-0.5 bg-brand-blue text-white text-[10px] rounded-full">新</span>}
                     </td>
                     <td className={td}>{r.email}</td>
                     <td className={`${td} line-clamp-2 max-w-sm`}>{r.message}</td>
                     <td className="px-4 py-3"><span className="font-mono text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">{r.referralOrg || '-'}</span></td>
                     <td className={td}>{r.referralName || '-'}</td>
                     <td className="px-4 py-3 text-gray-400">{new Date(r.createdAt).toLocaleString('zh-HK')}</td>
-                    <td className="px-4 py-3">{!r.read && <button onClick={() => markRead(r.id)} className="px-2 py-1 text-xs text-[#1E6FBF] hover:bg-blue-50 rounded">标记已读</button>}</td>
+                    <td className="px-4 py-3">{!r.read && <button onClick={() => markRead(r.id)} className="px-2 py-1 text-xs text-brand-blue hover:bg-blue-50 rounded">标记已读</button>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -163,7 +163,7 @@ export default function LeadsAdminPage() {
                   <tr key={r.id} className="hover:bg-gray-50">
                     <td className="px-4 py-3 font-medium text-gray-800">{r.companyName}</td>
                     <td className={td}>{r.contactName}</td>
-                    <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full text-xs bg-[#A65A6A]/10 text-[#A65A6A]">{r.category}</span></td>
+                    <td className="px-4 py-3"><span className="px-2 py-0.5 rounded-full text-xs bg-aesthetics-rose/10 text-aesthetics-rose">{r.category}</span></td>
                     <td className={`${td} line-clamp-2 max-w-sm`}>{r.items}</td>
                     <td className="px-4 py-3"><span className="font-mono text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">{r.referralOrg || '-'}</span></td>
                     <td className="px-4 py-3 text-gray-400">{new Date(r.createdAt).toLocaleString('zh-HK')}</td>
@@ -189,7 +189,7 @@ export default function LeadsAdminPage() {
                     <td className={td}>{r.city || '-'}</td>
                     <td className={td}>{r.serviceInterest || '-'}</td>
                     <td className={td}>{r.period || '-'}</td>
-                    <td className="px-4 py-3"><span className="font-mono text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">{r.referralOrg}</span>{r.referralName ? <span className="text-[#C9A84C] text-xs ml-1"> · {r.referralName}</span> : null}</td>
+                    <td className="px-4 py-3"><span className="font-mono text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded">{r.referralOrg}</span>{r.referralName ? <span className="text-brand-gold text-xs ml-1"> · {r.referralName}</span> : null}</td>
                     <td className="px-4 py-3 text-gray-400">{new Date(r.createdAt).toLocaleString('zh-HK')}</td>
                     <td className="px-4 py-3"><select value={r.status} onChange={(e) => updateInqStatus(r.id, e.target.value)} className="px-2 py-1 rounded-lg text-xs border border-gray-200">{Object.entries(STATUS_INQ).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td>
                   </tr>

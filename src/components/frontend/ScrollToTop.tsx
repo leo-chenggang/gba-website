@@ -23,7 +23,7 @@ export default function ScrollToTop() {
         fixed bottom-24 right-6 z-50
         w-10 h-10 rounded-full
         bg-[var(--brand-navy)] text-white
-        shadow-lg hover:bg-[#0d3060]
+        shadow-lg hover:bg-brand-navy-soft
         flex items-center justify-center
         transition-all duration-300
         ${visible ? 'opacity-100 scale-100' : 'opacity-0 scale-75 pointer-events-none'}

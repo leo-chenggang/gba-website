@@ -53,7 +53,7 @@ export default async function PharmacyPage() {
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-gray-800">{p.name}</h3>
                     {p.nameEn && <p className="text-xs text-gray-400">{p.nameEn}</p>}
-                    <span className="inline-block mt-1 px-2 py-0.5 bg-[#F4F7FB] text-[#1E6FBF] text-xs rounded-full">
+                    <span className="inline-block mt-1 px-2 py-0.5 bg-[#F4F7FB] text-brand-blue text-xs rounded-full">
                       {p.category}
                     </span>
                     {p.description && (

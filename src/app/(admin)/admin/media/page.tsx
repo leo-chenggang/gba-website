@@ -78,7 +78,7 @@ export default function MediaPage() {
         {/* 上传区 */}
         <div className="flex items-center gap-3">
           <select value={folder} onChange={(e) => setFolder(e.target.value)}
-            className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+            className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
           >
             <option value="misc">通用</option>
             <option value="logo">Logo</option>
@@ -91,7 +91,7 @@ export default function MediaPage() {
           <label className={`px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer transition-colors ${
             uploading
               ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              : 'bg-[#0A2647] text-white hover:bg-[#0d3060]'
+              : 'bg-brand-navy text-white hover:bg-brand-navy-soft'
           }`}>
             {uploading ? '上传中...' : '📤 上传图片'}
             <input ref={inputRef} type="file" accept="image/*" className="hidden"

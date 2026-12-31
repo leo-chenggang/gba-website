@@ -54,7 +54,7 @@ export default function NewTeamPage() {
           <input
             required value={form.name}
             onChange={(e) => set('name', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
             placeholder="成员姓名"
           />
         </div>
@@ -64,7 +64,7 @@ export default function NewTeamPage() {
           <input
             required value={form.title}
             onChange={(e) => set('title', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
             placeholder="职位名称"
           />
         </div>
@@ -74,7 +74,7 @@ export default function NewTeamPage() {
           <select
             value={form.category}
             onChange={(e) => set('category', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
           >
             <option value="医疗团队">医疗团队</option>
             <option value="管理团队">管理团队</option>
@@ -88,7 +88,7 @@ export default function NewTeamPage() {
             value={form.bio}
             onChange={(e) => set('bio', e.target.value)}
             rows={4}
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647] resize-none"
+            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy resize-none"
             placeholder="个人简介（可选）"
           />
         </div>
@@ -98,7 +98,7 @@ export default function NewTeamPage() {
           <input
             value={form.specialties}
             onChange={(e) => set('specialties', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
             placeholder="用逗号分隔，如：内科,心血管,糖尿病"
           />
         </div>
@@ -118,7 +118,7 @@ export default function NewTeamPage() {
           <input
             type="number" min={0} value={form.order}
             onChange={(e) => set('order', parseInt(e.target.value) || 0)}
-            className="w-32 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2647]"
+            className="w-32 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"
           />
           <p className="text-xs text-gray-400 mt-1">数字越小排越前</p>
         </div>
@@ -127,7 +127,7 @@ export default function NewTeamPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-2 bg-[#0A2647] text-white text-sm font-semibold rounded-lg hover:bg-[#0d3060] transition-colors disabled:opacity-60"
+            className="px-6 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-navy-soft transition-colors disabled:opacity-60"
           >
             {loading ? '保存中...' : '保存成员'}
           </button>
