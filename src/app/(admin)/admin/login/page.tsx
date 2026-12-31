@@ -10,6 +10,9 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [email, setEmail] = useState('')
+  const [totpCode, setTotpCode] = useState('')
+  const [needTotp, setNeedTotp] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -20,13 +23,19 @@ export default function LoginPage() {
       const res = await fetch('/api/auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ email, password, totpCode: needTotp ? totpCode : undefined }),
       })
 
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.needTotp) {
+        setNeedTotp(true)
+        setLoading(false)
+        return
+      }
       if (res.ok) {
         router.push('/admin')
       } else {
-        setError('密码错误，请重试')
+        setError(data.error || '登录失败')
         setLoading(false)
       }
     } catch (err) {
@@ -51,6 +60,19 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
+              邮箱（可选，多角色账号登录）
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="admin@gbals.hk"
+              className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
               管理员密码
             </label>
             <div className="relative">
@@ -72,6 +94,23 @@ export default function LoginPage() {
               </button>
             </div>
           </div>
+
+          {needTotp && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                两步验证动态码
+              </label>
+              <input
+                value={totpCode}
+                onChange={(e) => setTotpCode(e.target.value)}
+                placeholder="输入 6 位动态码"
+                maxLength={6}
+                inputMode="numeric"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent"
+              />
+              <p className="text-xs text-gray-400 mt-1">已启用两步验证，请输入 Authenticator 动态码</p>
+            </div>
+          )}
 
           {error && (
             <p className="text-sm text-red-500 text-center">{error}</p>
