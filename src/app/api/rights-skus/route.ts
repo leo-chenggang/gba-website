@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { syncSkuKnowledgeChunks, validateSkuBundle } from '@/lib/rag/sync'
+import { withRouteHandler } from '@/lib/api-handler'
 
 export async function GET() {
   const list = await prisma.rightsSku.findMany({
@@ -10,7 +11,9 @@ export async function GET() {
   return NextResponse.json(list)
 }
 
-export async function POST(req: NextRequest) {
+export const POST = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req }) => {
   try {
     const b = await req.json()
     if (!b.code) return NextResponse.json({ error: 'SKU 编码为必填项' }, { status: 400 })
@@ -41,4 +44,5 @@ export async function POST(req: NextRequest) {
     console.error('[POST /api/rights-skus]', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})

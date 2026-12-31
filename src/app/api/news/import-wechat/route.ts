@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import fs from 'fs/promises'
 import path from 'path'
 import type { ContentBlock } from '@/lib/contentBlocks'
+import { withRouteHandler } from '@/lib/api-handler'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -156,64 +157,67 @@ function parseBodyToBlocks(html: string): { blocks: ContentBlock[]; imgUrls: str
   return { blocks, imgUrls }
 }
 
-export async function POST(req: NextRequest) {
-  const { url } = await req.json().catch(() => ({ url: '' }))
-  if (!url || !url.includes('mp.weixin.qq.com')) {
-    return NextResponse.json({ error: '请输入有效的微信公众号文章链接' }, { status: 400 })
+export const POST = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req }) => {
+    const { url } = await req.json().catch(() => ({ url: '' }))
+    if (!url || !url.includes('mp.weixin.qq.com')) {
+      return NextResponse.json({ error: '请输入有效的微信公众号文章链接' }, { status: 400 })
+    }
+
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36' },
+        signal: AbortSignal.timeout(20000),
+        redirect: 'follow',
+      })
+      if (!res.ok) {
+        return NextResponse.json({ error: `微信页面抓取失败 HTTP ${res.status}（微信可能限制自动访问，请尝试「全文复制粘贴」方式）` }, { status: 502 })
+      }
+      const html = await res.text()
+
+      const titleMatch = html.match(/<h1[^>]*class="[^"]*rich_media_title[^"]*"[^>]*>([\s\S]*?)<\/h1>/) || html.match(/<meta[^>]*property="og:title"[^>]*content="([^"]+)"/)
+      const title = titleMatch ? stripTags(titleMatch[1] || '') : ''
+
+      const coverMatch = html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/) || html.match(/msg_cdn_url\s*=\s*['"]([^'"]+)['"]/)
+      const coverRaw = coverMatch ? coverMatch[1] : ''
+
+      const summaryMatch = html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/)
+      const summary = summaryMatch ? decodeEntities(summaryMatch[1]) : ''
+
+      const bodyMatch = html.match(/<div[^>]*id="js_content"[^>]*>([\s\S]*?)<\/div>\s*<\/div>\s*<script/)
+        || html.match(/<div[^>]*class="rich_media_content[^"]*"[^>]*>([\s\S]*?)<\/div>/)
+      const bodyHtml = bodyMatch ? bodyMatch[1] : html
+
+      const cleaned = bodyHtml.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
+
+      // 解析为块（表格/引用/标题/图片/段落）
+      const { blocks, imgUrls } = parseBodyToBlocks(cleaned)
+
+      // 图片转存（替换 image 块的 url）
+      const localMap: Record<string, string> = {}
+      for (const u of imgUrls.slice(0, 30)) {
+        const local = await downloadWechatImage(u)
+        localMap[u] = local || u
+      }
+      const finalBlocks = blocks.map((b) => (b.type === 'image' ? { ...b, url: localMap[b.url] || b.url } : b))
+
+      // 封面转存
+      let coverImageUrl = ''
+      if (coverRaw && coverRaw.startsWith('http')) {
+        coverImageUrl = (await downloadWechatImage(coverRaw)) || ''
+      }
+
+      return NextResponse.json({
+        title,
+        coverImageUrl,
+        summary,
+        blocks: finalBlocks,
+        imageCount: imgUrls.length,
+        note: imgUrls.length > 0 && Object.values(localMap).some((u) => !u.startsWith('/uploads/')) ? '部分图片转存失败，请检查' : undefined,
+      })
+    } catch (err) {
+      return NextResponse.json({ error: '抓取失败：' + String(err) }, { status: 500 })
+    }
   }
-
-  try {
-    const res = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36' },
-      signal: AbortSignal.timeout(20000),
-      redirect: 'follow',
-    })
-    if (!res.ok) {
-      return NextResponse.json({ error: `微信页面抓取失败 HTTP ${res.status}（微信可能限制自动访问，请尝试「全文复制粘贴」方式）` }, { status: 502 })
-    }
-    const html = await res.text()
-
-    const titleMatch = html.match(/<h1[^>]*class="[^"]*rich_media_title[^"]*"[^>]*>([\s\S]*?)<\/h1>/) || html.match(/<meta[^>]*property="og:title"[^>]*content="([^"]+)"/)
-    const title = titleMatch ? stripTags(titleMatch[1] || '') : ''
-
-    const coverMatch = html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/) || html.match(/msg_cdn_url\s*=\s*['"]([^'"]+)['"]/)
-    const coverRaw = coverMatch ? coverMatch[1] : ''
-
-    const summaryMatch = html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/)
-    const summary = summaryMatch ? decodeEntities(summaryMatch[1]) : ''
-
-    const bodyMatch = html.match(/<div[^>]*id="js_content"[^>]*>([\s\S]*?)<\/div>\s*<\/div>\s*<script/)
-      || html.match(/<div[^>]*class="rich_media_content[^"]*"[^>]*>([\s\S]*?)<\/div>/)
-    const bodyHtml = bodyMatch ? bodyMatch[1] : html
-
-    const cleaned = bodyHtml.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
-
-    // 解析为块（表格/引用/标题/图片/段落）
-    const { blocks, imgUrls } = parseBodyToBlocks(cleaned)
-
-    // 图片转存（替换 image 块的 url）
-    const localMap: Record<string, string> = {}
-    for (const u of imgUrls.slice(0, 30)) {
-      const local = await downloadWechatImage(u)
-      localMap[u] = local || u
-    }
-    const finalBlocks = blocks.map((b) => (b.type === 'image' ? { ...b, url: localMap[b.url] || b.url } : b))
-
-    // 封面转存
-    let coverImageUrl = ''
-    if (coverRaw && coverRaw.startsWith('http')) {
-      coverImageUrl = (await downloadWechatImage(coverRaw)) || ''
-    }
-
-    return NextResponse.json({
-      title,
-      coverImageUrl,
-      summary,
-      blocks: finalBlocks,
-      imageCount: imgUrls.length,
-      note: imgUrls.length > 0 && Object.values(localMap).some((u) => !u.startsWith('/uploads/')) ? '部分图片转存失败，请检查' : undefined,
-    })
-  } catch (err) {
-    return NextResponse.json({ error: '抓取失败：' + String(err) }, { status: 500 })
-  }
-}
+})

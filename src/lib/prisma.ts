@@ -1,5 +1,5 @@
 import path from 'path'
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient, Prisma } from '@prisma/client'
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import Database from 'better-sqlite3'
 
@@ -45,3 +45,28 @@ prisma
   .catch((e) => console.warn('[prisma] synchronous 初始化失败:', e))
 
 export default prisma
+
+// ════════════════════════════════════════════════════════════════
+// withTransaction：统一事务包装器（SQLITE_BUSY 指数退避重试）
+// 强制用于：多表写、业务写 + KnowledgeChunk 热同步 + AdminAuditLog 记录
+// ════════════════════════════════════════════════════════════════
+export async function withTransaction<T>(
+  fn: (tx: Prisma.TransactionClient) => Promise<T>,
+  options: { maxRetries?: number; timeout?: number } = {}
+): Promise<T> {
+  const { maxRetries = 3, timeout = 10_000 } = options
+  let lastErr: unknown
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await prisma.$transaction(fn, { timeout })
+    } catch (err: unknown) {
+      lastErr = err
+      const msg = err instanceof Error ? err.message : ''
+      const isBusy = msg.includes('SQLITE_BUSY') || msg.includes('database is locked')
+      if (!isBusy || attempt === maxRetries) throw err
+      const backoffMs = 50 * Math.pow(2, attempt) + Math.floor(Math.random() * 50)
+      await new Promise((r) => setTimeout(r, backoffMs))
+    }
+  }
+  throw lastErr
+}

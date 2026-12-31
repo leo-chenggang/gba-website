@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { syncDrugFamilyKnowledgeChunks } from '@/lib/rag/sync'
+import { withRouteHandler } from '@/lib/api-handler'
 
 export async function GET() {
   const list = await prisma.drugFamily.findMany({
@@ -10,7 +11,9 @@ export async function GET() {
   return NextResponse.json(list)
 }
 
-export async function POST(req: NextRequest) {
+export const POST = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req }) => {
   try {
     const b = await req.json()
     if (!b.slug) return NextResponse.json({ error: 'slug 为必填项' }, { status: 400 })
@@ -39,4 +42,5 @@ export async function POST(req: NextRequest) {
     console.error('[POST /api/drug-families]', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})

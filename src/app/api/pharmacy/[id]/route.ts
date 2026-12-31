@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { withRouteHandler } from '@/lib/api-handler'
 
 type Ctx = { params: Promise<{ id: string }> }
 
 // PUT — 更新藥品
-export async function PUT(req: NextRequest, { params }: Ctx) {
-  const { id: idStr } = await params
+export const PUT = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req, params }) => {
+  const { id: idStr } = params
   const id = parseInt(idStr)
   if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
 
@@ -30,11 +33,14 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
     console.error('[PUT /api/pharmacy/[id]] Error:', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})
 
 // DELETE — 刪除藥品
-export async function DELETE(_: NextRequest, { params }: Ctx) {
-  const { id: idStr } = await params
+export const DELETE = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ params }) => {
+  const { id: idStr } = params
   const id = parseInt(idStr)
   if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
 
@@ -45,4 +51,5 @@ export async function DELETE(_: NextRequest, { params }: Ctx) {
     console.error('[DELETE /api/pharmacy/[id]] Error:', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})

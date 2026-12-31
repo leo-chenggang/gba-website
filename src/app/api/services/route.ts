@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { withRouteHandler } from '@/lib/api-handler'
 
 // GET — 取得所有服務區塊
 export async function GET() {
@@ -10,21 +11,24 @@ export async function GET() {
 }
 
 // PUT — 依 key 批量更新
-export async function PUT(req: NextRequest) {
-  try {
-    const body = await req.json()
-    const { key, title, titleEn, description, imageUrl } = body
+export const PUT = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req }) => {
+    try {
+      const body = await req.json()
+      const { key, title, titleEn, description, imageUrl } = body
 
-    if (!key) return NextResponse.json({ error: 'key 为必填项' }, { status: 400 })
+      if (!key) return NextResponse.json({ error: 'key 为必填项' }, { status: 400 })
 
-    const section = await prisma.serviceSection.upsert({
-      where: { key },
-      update: { title, titleEn, description, imageUrl },
-      create: { key, title, titleEn: titleEn ?? null, description: description ?? null, imageUrl: imageUrl ?? null },
-    })
-    return NextResponse.json(section)
-  } catch (err) {
-    console.error('[PUT /api/services] Error:', err)
-    return NextResponse.json({ error: String(err) }, { status: 500 })
+      const section = await prisma.serviceSection.upsert({
+        where: { key },
+        update: { title, titleEn, description, imageUrl },
+        create: { key, title, titleEn: titleEn ?? null, description: description ?? null, imageUrl: imageUrl ?? null },
+      })
+      return NextResponse.json(section)
+    } catch (err) {
+      console.error('[PUT /api/services] Error:', err)
+      return NextResponse.json({ error: String(err) }, { status: 500 })
+    }
   }
-}
+})

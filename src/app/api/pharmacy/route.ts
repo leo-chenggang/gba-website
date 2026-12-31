@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { withRouteHandler } from '@/lib/api-handler'
 
 // GET — 取得所有藥品
 export async function GET() {
@@ -10,7 +11,9 @@ export async function GET() {
 }
 
 // POST — 新增藥品
-export async function POST(req: NextRequest) {
+export const POST = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req }) => {
   try {
     const body = await req.json()
     const { name, nameEn, category, description, imageUrl, sortOrder } = body
@@ -34,4 +37,5 @@ export async function POST(req: NextRequest) {
     console.error('[POST /api/pharmacy] Error:', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})

@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { withRouteHandler } from '@/lib/api-handler'
 
-export async function PUT(
-  req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id: idStr } = await params
+export const PUT = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req, params }) => {
+  const { id: idStr } = params
   const id = parseInt(idStr)
   if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
   try {
@@ -24,13 +24,13 @@ export async function PUT(
     console.error('[PUT /api/rights/[id]] Error:', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})
 
-export async function DELETE(
-  _req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id: idStr } = await params
+export const DELETE = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ params }) => {
+  const { id: idStr } = params
   const id = parseInt(idStr)
   if (isNaN(id)) return NextResponse.json({ error: '无效ID' }, { status: 400 })
   try {
@@ -40,4 +40,5 @@ export async function DELETE(
     console.error('[DELETE /api/rights/[id]] Error:', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})

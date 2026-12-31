@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { syncDrugFamilyKnowledgeChunks } from '@/lib/rag/sync'
+import { withRouteHandler } from '@/lib/api-handler'
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -9,9 +10,11 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   return NextResponse.json(row)
 }
 
-export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export const PUT = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req, params }) => {
   try {
-    const { id } = await params
+    const { id } = params
     const b = await req.json()
     const row = await prisma.drugFamily.update({
       where: { id: Number(id) },
@@ -37,11 +40,14 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     console.error('[PUT /api/drug-families]', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})
 
-export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export const DELETE = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ params }) => {
   try {
-    const { id } = await params
+    const { id } = params
     await prisma.drugFamily.delete({ where: { id: Number(id) } })
     await syncDrugFamilyKnowledgeChunks(Number(id)) // 下架切片（findUnique 返回 null → isActive=false）
     return NextResponse.json({ ok: true })
@@ -49,4 +55,5 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     console.error('[DELETE /api/drug-families]', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import pinyin from 'pinyin'
+import { withRouteHandler } from '@/lib/api-handler'
 
 function generateMemberSlug(name: string, nameEn?: string | null): string {
   if (nameEn && nameEn.trim()) {
@@ -19,35 +20,38 @@ export async function GET() {
   return NextResponse.json(members)
 }
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json()
-    const { name, nameEn, title, titleEn, category, bio, photoUrl, specialties, sortOrder } = body
+export const POST = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req }) => {
+    try {
+      const body = await req.json()
+      const { name, nameEn, title, titleEn, category, bio, photoUrl, specialties, sortOrder } = body
 
-    if (!name) {
-      return NextResponse.json({ error: '姓名为必填项' }, { status: 400 })
+      if (!name) {
+        return NextResponse.json({ error: '姓名为必填项' }, { status: 400 })
+      }
+
+      const baseSlug = generateMemberSlug(name, nameEn)
+      const slug = `${baseSlug}-${Date.now()}`
+
+      const member = await prisma.teamMember.create({
+        data: {
+          name,
+          nameEn:      nameEn      ?? null,
+          title,
+          titleEn:     titleEn     ?? null,
+          category,
+          bio:         bio         ?? null,
+          photoUrl:    photoUrl    ?? null,
+          specialties: specialties ?? null,
+          sortOrder:   sortOrder   ?? 0,
+          slug,
+        },
+      })
+      return NextResponse.json(member, { status: 201 })
+    } catch (err) {
+      console.error('[POST /api/team] Error:', err)
+      return NextResponse.json({ error: String(err) }, { status: 500 })
     }
-
-    const baseSlug = generateMemberSlug(name, nameEn)
-    const slug = `${baseSlug}-${Date.now()}`
-
-    const member = await prisma.teamMember.create({
-      data: {
-        name,
-        nameEn:      nameEn      ?? null,
-        title,
-        titleEn:     titleEn     ?? null,
-        category,
-        bio:         bio         ?? null,
-        photoUrl:    photoUrl    ?? null,
-        specialties: specialties ?? null,
-        sortOrder:   sortOrder   ?? 0,
-        slug,
-      },
-    })
-    return NextResponse.json(member, { status: 201 })
-  } catch (err) {
-    console.error('[POST /api/team] Error:', err)
-    return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+})

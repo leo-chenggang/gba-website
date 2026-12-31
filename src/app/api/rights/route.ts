@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { withRouteHandler } from '@/lib/api-handler'
 
 export async function GET() {
   const packages = await prisma.rightPackage.findMany({ orderBy: { sortOrder: 'asc' } })
   return NextResponse.json(packages)
 }
 
-export async function POST(req: NextRequest) {
+export const POST = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req }) => {
   try {
     const body = await req.json()
     const { key, type, title, titleEn, fit, services, drugRx, supplement, tagline, totalValue, price, discount, device, notes, ageRange, icon, sortOrder } = body
@@ -24,4 +27,5 @@ export async function POST(req: NextRequest) {
     console.error('[POST /api/rights] Error:', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})

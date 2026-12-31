@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { syncSkuKnowledgeChunks, validateSkuBundle } from '@/lib/rag/sync'
+import { withRouteHandler } from '@/lib/api-handler'
 
-export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export const PUT = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ req, params }) => {
   try {
-    const { id } = await params
+    const { id } = params
     const b = await req.json()
     // 保存前 DDI 冲突校验（命中 block_bundle 且无 overrideReason → 409 拦截）
     const bundle = await validateSkuBundle(Number(b.drugFamilyId), b.supplement, b.otc, b.bundledItemsJson)
@@ -31,11 +34,14 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     console.error('[PUT /api/rights-skus]', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})
 
-export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export const DELETE = withRouteHandler({
+  auth: { mode: 'admin' },
+  handler: async ({ params }) => {
   try {
-    const { id } = await params
+    const { id } = params
     await prisma.rightsSku.delete({ where: { id: Number(id) } })
     await syncSkuKnowledgeChunks(Number(id)) // 下架切片（findUnique 返回 null → isActive=false）
     return NextResponse.json({ ok: true })
@@ -43,4 +49,5 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     console.error('[DELETE /api/rights-skus]', err)
     return NextResponse.json({ error: String(err) }, { status: 500 })
   }
-}
+  },
+})
