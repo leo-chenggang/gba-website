@@ -92,6 +92,7 @@ export function signAdminUserToken(user: {
 }
 
 // 校验 AdminUser 密码 + 账号状态（通用错误，不暴露「账号不存在/密码错/已禁用」区分，防枚举）
+// 账号维度限流（01 §二）：失败递增 failedAttempts，5 次失败锁定 15 分钟；成功重置
 export async function validateAdminUser(
   email: string,
   password: string
@@ -99,7 +100,15 @@ export async function validateAdminUser(
   const user = await prisma.adminUser.findUnique({ where: { email } })
   if (!user || !user.isActive) return { ok: false }
   if (user.lockedUntil && user.lockedUntil > new Date()) return { ok: false }
-  if (!bcrypt.compareSync(password, user.passwordHash)) return { ok: false }
+  if (!bcrypt.compareSync(password, user.passwordHash)) {
+    const failed = user.failedAttempts + 1
+    const lockedUntil = failed >= 5 ? new Date(Date.now() + 15 * 60 * 1000) : user.lockedUntil
+    await prisma.adminUser.update({ where: { id: user.id }, data: { failedAttempts: failed, lockedUntil } })
+    return { ok: false }
+  }
+  if (user.failedAttempts > 0) {
+    await prisma.adminUser.update({ where: { id: user.id }, data: { failedAttempts: 0, lockedUntil: null } })
+  }
   return { ok: true, user: { id: user.id, email: user.email, role: user.role, tokenVersion: user.tokenVersion } }
 }
 
