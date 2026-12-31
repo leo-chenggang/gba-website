@@ -22,11 +22,14 @@ export const POST = withRouteHandler({
     if (!b.drugFamilyId) return NextResponse.json({ error: '药品家族为必填项' }, { status: 400 })
     if (!b.period) return NextResponse.json({ error: '周期为必填项' }, { status: 400 })
     if (!b.tier) return NextResponse.json({ error: '层级为必填项' }, { status: 400 })
-    // 保存前 DDI 冲突校验（命中 block_bundle 且无 overrideReason → 409 拦截）
+    // 保存前 DDI 冲突校验（仅警示：命中高危冲突仍允许上架，自动标记 ddiWarningLevel，对齐 P2_06「绝不 409 阻断」红线）
     const bundle = await validateSkuBundle(Number(b.drugFamilyId), b.supplement, b.otc, b.bundledItemsJson)
-    if (bundle.requireOverride && !b.overrideReason) {
-      return NextResponse.json({ error: '检测到高危临床冲突，禁止上架', conflictRules: bundle.conflictRules.map((r) => ({ ruleCode: r.ruleCode, riskLevel: r.riskLevel, mechanism: r.mechanism, suggestedAction: r.suggestedAction })), requireOverride: true }, { status: 409 })
-    }
+    const conflictRules = bundle.conflictRules.map((r) => ({ ruleCode: r.ruleCode, riskLevel: r.riskLevel, mechanism: r.mechanism, suggestedAction: r.suggestedAction }))
+    const ddiLevel = bundle.requireOverride
+      ? 'HIGH'
+      : bundle.conflictRules.length > 0
+        ? 'MOD_HIGH'
+        : (b.ddiWarningLevel || null)
 
     const row = await withTransaction(async (tx) => {
       const created = await tx.rightsSku.create({
@@ -38,7 +41,7 @@ export const POST = withRouteHandler({
           imageDisplayMode: b.imageDisplayMode || 'AUTO_COLLAGE', customCoverUrl: b.customCoverUrl,
           customBannerUrl: b.customBannerUrl, appendItemGallery: b.appendItemGallery ?? true,
           collageItemOrder: b.collageItemOrder,
-          bundledItemsJson: b.bundledItemsJson, altReplaceSkuId: b.altReplaceSkuId, ddiWarningLevel: b.ddiWarningLevel,
+          bundledItemsJson: b.bundledItemsJson, altReplaceSkuId: b.altReplaceSkuId, ddiWarningLevel: ddiLevel,
         },
       })
       await syncSkuKnowledgeChunks(created.id, tx) // 热同步权益包切片（同一事务）
@@ -53,6 +56,6 @@ export const POST = withRouteHandler({
       afterJson: JSON.stringify({ id: row.id, code: row.code, drugFamilyId: row.drugFamilyId, tier: row.tier, price: row.price }),
     })
     revalidateFor('RightsSku')
-    return NextResponse.json(row, { status: 201 })
+    return NextResponse.json({ ...row, conflictRules, ddiWarningLevel: ddiLevel }, { status: 201 })
   },
 })

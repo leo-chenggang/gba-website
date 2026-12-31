@@ -1,53 +1,48 @@
-import path from 'path'
 import { PrismaClient, Prisma } from '@prisma/client'
-import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
-import Database from 'better-sqlite3'
+import { PrismaPg } from '@prisma/adapter-pg'
+import { config as loadEnv } from 'dotenv'
+import { tenantIsolation } from './tenant'
 
-const globalForPrisma = globalThis as unknown as { prisma: PrismaClient }
+// tsx 脚本（seed/migrate）直接运行时不自动加载 .env，这里显式加载（不覆盖已有变量）
+loadEnv()
 
-const DB_URL = process.env.DATABASE_URL || 'file:./dev.db'
+const globalForPrisma = globalThis as unknown as { prisma: ReturnType<typeof createPrisma> }
 
-// 解析 SQLite 文件绝对路径（Prisma file:./dev.db 相对 prisma.config.ts=项目根；
-// better-sqlite3 相对 cwd，统一用 path.resolve 兜底，避免部署 cwd 漂移）
-const DB_PATH = DB_URL.startsWith('file:')
-  ? path.resolve(process.cwd(), DB_URL.replace(/^file:/, ''))
-  : DB_URL
-
-// 持久化加固（一次设置写入文件头，所有后续连接生效）：
-// journal_mode=WAL 允许读写并发，避免单体 pm2 下 SQLITE_BUSY 锁库
-if (DB_PATH !== ':memory:') {
-  try {
-    const db = new Database(DB_PATH)
-    db.pragma('journal_mode = WAL')
-    db.close()
-  } catch (e) {
-    console.warn('[prisma] WAL 初始化失败（非致命）:', e)
+// 从连接串显式解析构造 PoolConfig，规避 pg-connection-string 对 userinfo 的误解析
+function buildAdapterConfig(): {
+  host: string
+  port: number
+  user?: string
+  password?: string
+  database: string
+  ssl?: boolean
+} {
+  const raw = process.env.DATABASE_URL!
+  const url = new URL(raw)
+  const cfg: ReturnType<typeof buildAdapterConfig> = {
+    host: url.hostname || 'localhost',
+    port: Number(url.port || 5432),
+    database: decodeURIComponent(url.pathname.slice(1)) || 'postgres',
   }
+  if (url.username) cfg.user = decodeURIComponent(url.username)
+  if (url.password) cfg.password = decodeURIComponent(url.password)
+  if (url.searchParams.get('sslmode') === 'require') cfg.ssl = true
+  return cfg
 }
 
-const adapter = new PrismaBetterSqlite3({
-  url: DB_URL,
-  timeout: 5000, // busy_timeout=5000ms：写冲突等待 5s 而非立即抛错
-})
+function createPrisma() {
+  const adapter = new PrismaPg(buildAdapterConfig())
+  return new PrismaClient({ adapter }).$extends(tenantIsolation)
+}
 
-export const prisma =
-  globalForPrisma.prisma ?? new PrismaClient({ adapter })
+export const prisma = globalForPrisma.prisma ?? createPrisma()
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
-
-// 连接级加固（better-sqlite3 adapter 单连接，初始化即执行）：
-// foreign_keys=ON 强制外键一致性；synchronous=NORMAL 兼顾 WAL 性能与掉电安全
-prisma
-  .$queryRawUnsafe('PRAGMA foreign_keys = ON')
-  .catch((e) => console.warn('[prisma] foreign_keys 初始化失败:', e))
-prisma
-  .$queryRawUnsafe('PRAGMA synchronous = NORMAL')
-  .catch((e) => console.warn('[prisma] synchronous 初始化失败:', e))
 
 export default prisma
 
 // ════════════════════════════════════════════════════════════════
-// withTransaction：统一事务包装器（SQLITE_BUSY 指数退避重试）
+// withTransaction：统一事务包装器（PG 死锁/写冲突 P2034 指数退避重试）
 // 强制用于：多表写、业务写 + KnowledgeChunk 热同步 + AdminAuditLog 记录
 // ════════════════════════════════════════════════════════════════
 export async function withTransaction<T>(
@@ -58,15 +53,25 @@ export async function withTransaction<T>(
   let lastErr: unknown
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
-      return await prisma.$transaction(fn, { timeout })
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return (await prisma.$transaction(fn as any, { timeout })) as T
     } catch (err: unknown) {
       lastErr = err
       const msg = err instanceof Error ? err.message : ''
-      const isBusy = msg.includes('SQLITE_BUSY') || msg.includes('database is locked')
-      if (!isBusy || attempt === maxRetries) throw err
+      // P2034 = PG 死锁/写冲突（FOR UPDATE 场景）
+      const retriable =
+        msg.includes('P2034') ||
+        msg.includes('deadlock') ||
+        msg.includes('write conflict') ||
+        msg.includes('SQLITE_BUSY') ||
+        msg.includes('database is locked')
+      if (!retriable || attempt === maxRetries) throw err
       const backoffMs = 50 * Math.pow(2, attempt) + Math.floor(Math.random() * 50)
       await new Promise((r) => setTimeout(r, backoffMs))
     }
   }
   throw lastErr
 }
+
+// 导出 tenant 上下文助手，供机构侧接口使用
+export { runWithOrg, currentOrgId } from './tenant'

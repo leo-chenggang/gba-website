@@ -1,0 +1,871 @@
+[
+  {
+    "skuCode": "RX-01",
+    "category": "RX",
+    "name": "拜新同 Adalat GITS 30mg",
+    "genericName": "硝苯地平控释片",
+    "regNo": "HK-37008",
+    "manufacturer": "拜耳 Bayer",
+    "spec": "30mg×30片",
+    "courseMonths": 1,
+    "unitPriceCny": 320.0,
+    "price3BoxesCny": 674.49,
+    "pharmacistFee3BoxesCny": 285.51,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTIHYPERTENSIVE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "拜新同 Adalat GITS 30mg（硝苯地平控释片，HK-37008），规格 30mg×30片，每盒 1 个月疗程。硝苯地平属于二氢吡啶类钙通道阻滞剂（CCB），避免与葡萄柚汁或大量含脱氧肾上腺素感冒药同服。"
+  },
+  {
+    "skuCode": "RX-02",
+    "category": "RX",
+    "name": "益可服 Exforge 5mg/160mg",
+    "genericName": "缬沙坦氨氯地平片",
+    "regNo": "HK-60453",
+    "manufacturer": "諾華 Novartis",
+    "spec": "5mg/160mg×28片",
+    "courseMonths": 1,
+    "unitPriceCny": 430.0,
+    "price3BoxesCny": 909.09,
+    "pharmacistFee3BoxesCny": 380.91,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTIHYPERTENSIVE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "益可服 Exforge 5mg/160mg（缬沙坦氨氯地平片，HK-60453），规格 5mg/160mg×28片，每盒 1 个月疗程。复方降压药（缬沙坦+氨氯地平），不宜与高钾补充剂或脱氧肾上腺素感冒药随意联用。"
+  },
+  {
+    "skuCode": "RX-03",
+    "category": "RX",
+    "name": "健压乐 Norvasc 5mg",
+    "genericName": "苯磺酸氨氯地平片",
+    "regNo": "HK-33731",
+    "manufacturer": "暉致 Viatris",
+    "spec": "5mg×30片",
+    "courseMonths": 1,
+    "unitPriceCny": 420.0,
+    "price3BoxesCny": 909.09,
+    "pharmacistFee3BoxesCny": 350.91,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTIHYPERTENSIVE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "健压乐 Norvasc 5mg（苯磺酸氨氯地平片，HK-33731），规格 5mg×30片，每盒 1 个月疗程。氨氯地平5mg属于长效CCB，关注下肢水肿；联用脱氧肾上腺素感冒药可能削弱降压效果。"
+  },
+  {
+    "skuCode": "RX-04",
+    "category": "RX",
+    "name": "健压乐 Norvasc 10mg",
+    "genericName": "苯磺酸氨氯地平片",
+    "regNo": "HK-33732",
+    "manufacturer": "暉致 Viatris",
+    "spec": "10mg×30片",
+    "courseMonths": 1,
+    "unitPriceCny": 450.0,
+    "price3BoxesCny": 909.09,
+    "pharmacistFee3BoxesCny": 440.91,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTIHYPERTENSIVE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "健压乐 Norvasc 10mg（苯磺酸氨氯地平片，HK-33732），规格 10mg×30片，每盒 1 个月疗程。氨氯地平10mg属于高剂量CCB，严禁自行增减；与感冒药升压成分及槲皮素需错峰评估。"
+  },
+  {
+    "skuCode": "RX-05",
+    "category": "RX",
+    "name": "安脉思 Olmetec 20mg",
+    "genericName": "奥美沙坦酯片",
+    "regNo": "HK-53022",
+    "manufacturer": "輝瑞 Pfizer",
+    "spec": "20mg×28片",
+    "courseMonths": 1,
+    "unitPriceCny": 350.0,
+    "price3BoxesCny": 703.8,
+    "pharmacistFee3BoxesCny": 346.2,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTIHYPERTENSIVE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "安脉思 Olmetec 20mg（奥美沙坦酯片，HK-53022），规格 20mg×28片，每盒 1 个月疗程。奥美沙坦酯属于ARB类降压药，留意血钾与肾功能变化；避免随意叠加含升压药的感冒药。"
+  },
+  {
+    "skuCode": "RX-06",
+    "category": "RX",
+    "name": "柏域斯 Plavix 75mg",
+    "genericName": "硫酸氢氯吡格雷片",
+    "regNo": "HK-43787",
+    "manufacturer": "賽諾菲 Sanofi",
+    "spec": "75mg×28片",
+    "courseMonths": 1,
+    "unitPriceCny": 890.0,
+    "price3BoxesCny": 1935.45,
+    "pharmacistFee3BoxesCny": 734.55,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTIPLATELET"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "柏域斯 Plavix 75mg（硫酸氢氯吡格雷片，HK-43787），规格 75mg×28片，每盒 1 个月疗程。氯吡格雷为强效抗血小板药，与纳豆激酶、高剂量Omega-3或氨糖联用需药剂师评估出血风险。"
+  },
+  {
+    "skuCode": "RX-07",
+    "category": "RX",
+    "name": "Rivacryst 利伐沙班 10mg",
+    "genericName": "利伐沙班片",
+    "regNo": "HK-68376",
+    "manufacturer": "雅培 Abbott",
+    "spec": "10mg×28片",
+    "courseMonths": 1,
+    "unitPriceCny": 280.0,
+    "price3BoxesCny": 542.52,
+    "pharmacistFee3BoxesCny": 297.48,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTICOAGULANT"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "Rivacryst 利伐沙班 10mg（利伐沙班片，HK-68376），规格 10mg×28片，每盒 1 个月疗程。利伐沙班10mg为FXa抑制剂，与纳豆激酶（强纤溶活性）联用风险较高，须警惕牙龈出血或瘀斑。"
+  },
+  {
+    "skuCode": "RX-08",
+    "category": "RX",
+    "name": "Rivacryst 利伐沙班 15mg",
+    "genericName": "利伐沙班片",
+    "regNo": "HK-68377",
+    "manufacturer": "雅培 Abbott",
+    "spec": "15mg×28片",
+    "courseMonths": 1,
+    "unitPriceCny": 280.0,
+    "price3BoxesCny": 542.52,
+    "pharmacistFee3BoxesCny": 297.48,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTICOAGULANT"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "Rivacryst 利伐沙班 15mg（利伐沙班片，HK-68377），规格 15mg×28片，每盒 1 个月疗程。利伐沙班15mg通常需随餐服用以提高吸收率；严禁未经药剂师审核叠加纳豆激酶或NSAIDs。"
+  },
+  {
+    "skuCode": "RX-09",
+    "category": "RX",
+    "name": "Rivacryst 利伐沙班 20mg",
+    "genericName": "利伐沙班片",
+    "regNo": "HK-68378",
+    "manufacturer": "雅培 Abbott",
+    "spec": "20mg×28片",
+    "courseMonths": 1,
+    "unitPriceCny": 280.0,
+    "price3BoxesCny": 542.52,
+    "pharmacistFee3BoxesCny": 297.48,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTICOAGULANT"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "Rivacryst 利伐沙班 20mg（利伐沙班片，HK-68378），规格 20mg×28片，每盒 1 个月疗程。利伐沙班20mg通常需随餐服用；与纳豆激酶、鱼油/磷虾油或阿司匹林联用均增加出血倾向。"
+  },
+  {
+    "skuCode": "RX-10",
+    "category": "RX",
+    "name": "SAMJIN ASPIRIN ENTERIC-COATED 100mg",
+    "genericName": "阿司匹林肠溶片",
+    "regNo": "HK-65427",
+    "manufacturer": "SAMJIN",
+    "spec": "100mg×30片",
+    "courseMonths": 1,
+    "unitPriceCny": 90.0,
+    "price3BoxesCny": 131.97,
+    "pharmacistFee3BoxesCny": 138.03,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "ANTIPLATELET"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "SAMJIN ASPIRIN ENTERIC-COATED 100mg（阿司匹林肠溶片，HK-65427），规格 100mg×30片，每盒 1 个月疗程。低剂量肠溶阿司匹林须整片吞服；合用纳豆激酶或复方感冒药前须确认无NSAIDs及出血风险。"
+  },
+  {
+    "skuCode": "RX-11",
+    "category": "RX",
+    "name": "冠脂妥 Crestor 10mg",
+    "genericName": "瑞舒伐他汀钙片",
+    "regNo": "HK-51740",
+    "manufacturer": "阿斯利康 AstraZeneca",
+    "spec": "10mg×28片",
+    "courseMonths": 1,
+    "unitPriceCny": 490.0,
+    "price3BoxesCny": 1055.7,
+    "pharmacistFee3BoxesCny": 414.3,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "STATIN"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "冠脂妥 Crestor 10mg（瑞舒伐他汀钙片，HK-51740），规格 10mg×28片，每盒 1 个月疗程。瑞舒伐他汀10mg，**禁与含红曲的 Enerlab 超心力（SUP-04）同服**（L3硬拦截）；可关注辅酶Q10营养补充。"
+  },
+  {
+    "skuCode": "RX-12",
+    "category": "RX",
+    "name": "冠脂妥 Crestor 20mg",
+    "genericName": "瑞舒伐他汀钙片",
+    "regNo": "HK-51742",
+    "manufacturer": "阿斯利康 AstraZeneca",
+    "spec": "20mg×28片",
+    "courseMonths": 1,
+    "unitPriceCny": 700.0,
+    "price3BoxesCny": 1524.9,
+    "pharmacistFee3BoxesCny": 575.1,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "STATIN"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "冠脂妥 Crestor 20mg（瑞舒伐他汀钙片，HK-51742），规格 20mg×28片，每盒 1 个月疗程。瑞舒伐他汀20mg，**禁与红曲配方（SUP-04）同服**；关注肌肉酸痛/乏力等不良反应信号。"
+  },
+  {
+    "skuCode": "RX-13",
+    "category": "RX",
+    "name": "胆固清 Lipitor 20mg",
+    "genericName": "阿托伐他汀钙片",
+    "regNo": "HK-42329",
+    "manufacturer": "暉致 Viatris",
+    "spec": "20mg×30片",
+    "courseMonths": 1,
+    "unitPriceCny": 560.0,
+    "price3BoxesCny": 1202.34,
+    "pharmacistFee3BoxesCny": 477.66,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "STATIN"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "胆固清 Lipitor 20mg（阿托伐他汀钙片，HK-42329），规格 20mg×30片，每盒 1 个月疗程。阿托伐他汀20mg经CYP3A4代谢，**禁与红曲配方（SUP-04）同服**，联用槲皮素需药剂师评估。"
+  },
+  {
+    "skuCode": "RX-14",
+    "category": "RX",
+    "name": "胆固清 Lipitor 40mg",
+    "genericName": "阿托伐他汀钙片",
+    "regNo": "HK-42330",
+    "manufacturer": "暉致 Viatris",
+    "spec": "40mg×30片",
+    "courseMonths": 1,
+    "unitPriceCny": 790.0,
+    "price3BoxesCny": 1700.85,
+    "pharmacistFee3BoxesCny": 669.15,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "STATIN"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "胆固清 Lipitor 40mg（阿托伐他汀钙片，HK-42330），规格 40mg×30片，每盒 1 个月疗程。阿托伐他汀40mg属高强度他汀，**禁与红曲配方（SUP-04）同服**；建议定期监测肝功能与肌酸激酶。"
+  },
+  {
+    "skuCode": "RX-15",
+    "category": "RX",
+    "name": "Febuxostat Sandoz 80mg",
+    "genericName": "非布司他片",
+    "regNo": "HK-67668",
+    "manufacturer": "山德士Sandoz",
+    "spec": "80mg x 28片",
+    "courseMonths": 1,
+    "unitPriceCny": 150.0,
+    "price3BoxesCny": 258.06,
+    "pharmacistFee3BoxesCny": 191.94,
+    "boxes12m": 12,
+    "ingredientTags": [
+      "URATE_LOWERING"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "Febuxostat Sandoz 80mg（非布司他片，HK-67668），规格 80mg x 28片，每盒 1 个月疗程。非布司他用于有症状痛风高尿酸长期治疗，不建议无症状高尿酸使用；服药期间留意肝功能与痛风发作。"
+  },
+  {
+    "skuCode": "RX-16",
+    "category": "RX",
+    "name": "顾糖维长效 Glucophage XR 500mg",
+    "genericName": "盐酸二甲双胍缓释片",
+    "regNo": "HK-68753",
+    "manufacturer": "默克 Merck",
+    "spec": "500mg×60片",
+    "courseMonths": 2,
+    "unitPriceCny": 244.49,
+    "price3BoxesCny": 293.26,
+    "pharmacistFee3BoxesCny": 440.22,
+    "boxes12m": 6,
+    "ingredientTags": [
+      "ANTIDIABETIC"
+    ],
+    "reviewStatus": "PENDING_REVIEW",
+    "ragPatientSummary": "顾糖维长效 Glucophage XR 500mg（盐酸二甲双胍缓释片，HK-68753），规格 500mg×60片，每盒 2 个月疗程。唯一 `2个月/盒` 处方药；表中3盒价+审核费=733.48（暂按244.49/盒，待财务复核）。长期服用留意维生素B12水平及避免剧烈断食减肥。"
+  },
+  {
+    "skuCode": "SUP-01",
+    "category": "SPECIAL_LIVER_CARE",
+    "name": "Heptral 喜维肝 200mg",
+    "genericName": "丁二磺酸腺苷蛋氨酸肠溶片",
+    "regNo": "—（保健品）",
+    "manufacturer": "雅培 Abbott",
+    "spec": "3×10粒（30粒）",
+    "courseMonths": 1,
+    "unitPriceCny": 508.5,
+    "ingredientTags": [
+      "SPECIAL_LIVER"
+    ],
+    "reviewStatus": "PENDING_REVIEW",
+    "ragPatientSummary": "Heptral 喜维肝 200mg（丁二磺酸腺苷蛋氨酸肠溶片），规格 3×10粒（30粒），参考周期 1个月。含处方级肝病/妊娠胆汁淤积适应症宣称；**孕期及肝硬化患者须先经医生/药剂师审核**，不可与SUP-02重复选配。"
+  },
+  {
+    "skuCode": "SUP-02",
+    "category": "SPECIAL_LIVER_CARE",
+    "name": "Heptral 喜维肝 400mg",
+    "genericName": "丁二磺酸腺苷蛋氨酸肠溶片",
+    "regNo": "—（保健品）",
+    "manufacturer": "雅培 Abbott",
+    "spec": "3×10粒（30粒）",
+    "courseMonths": 1,
+    "unitPriceCny": 757.1,
+    "ingredientTags": [
+      "SPECIAL_LIVER"
+    ],
+    "reviewStatus": "PENDING_REVIEW",
+    "ragPatientSummary": "Heptral 喜维肝 400mg（丁二磺酸腺苷蛋氨酸肠溶片），规格 3×10粒（30粒），参考周期 1个月。400mg高规格腺苷蛋氨酸；**孕期及肝硬化患者须先经医生/药剂师审核**，不可与SUP-01重复选配。"
+  },
+  {
+    "skuCode": "SUP-03",
+    "category": "SUPPLEMENT",
+    "name": "Activitae 山楂果精华",
+    "genericName": "山楂果萃取物",
+    "regNo": "—（保健品）",
+    "manufacturer": "Activitae",
+    "spec": "60粒",
+    "courseMonths": 1,
+    "unitPriceCny": 528.275,
+    "ingredientTags": [
+      "HAWTHORN"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "Activitae 山楂果精华（山楂果萃取物），规格 60粒，参考周期 1个月。山楂果提取物具辅助调节血压作用；与降压药（RX-01~05）同服留意低血压头晕症状。"
+  },
+  {
+    "skuCode": "SUP-04",
+    "category": "SUPPLEMENT",
+    "name": "Enerlab 超心力胶囊",
+    "genericName": "辅酶Q10/纳豆激酶/红曲复合配方",
+    "regNo": "—（保健品）",
+    "manufacturer": "Enerlab",
+    "spec": "60粒",
+    "courseMonths": 1,
+    "unitPriceCny": 537.88,
+    "ingredientTags": [
+      "RED_YEAST_RICE",
+      "NATTOKINASE",
+      "COQ10"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "Enerlab 超心力胶囊（辅酶Q10/纳豆激酶/红曲复合配方），规格 60粒，参考周期 1个月。**高危复合配方**：含红曲（与他汀L3硬拦截）+纳豆激酶（与抗凝/抗血小板L2警告）+辅酶Q10。"
+  },
+  {
+    "skuCode": "SUP-05",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 纳豆生活（日本制造・4000FU）",
+    "genericName": "纳豆激酶",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（日本制造）",
+    "spec": "60粒／瓶",
+    "courseMonths": 1,
+    "unitPriceCny": 108.48,
+    "ingredientTags": [
+      "NATTOKINASE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 纳豆生活（日本制造・4000FU）（纳豆激酶），规格 60粒／瓶，参考周期 1个月。纳豆激酶4000FU/2粒；与抗凝/抗血小板药联用触发L2警告；不可与其他纳豆激酶产品叠加。"
+  },
+  {
+    "skuCode": "SUP-06",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 纳豆生活（美国制造・2000FU/粒）",
+    "genericName": "纳豆激酶",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（美国制造）",
+    "spec": "180粒／瓶",
+    "courseMonths": 3,
+    "unitPriceCny": 289.28,
+    "ingredientTags": [
+      "NATTOKINASE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 纳豆生活（美国制造・2000FU/粒）（纳豆激酶），规格 180粒／瓶，参考周期 3个月。3个月大瓶装（180粒）；纳豆激酶2000FU/粒，与抗凝/抗血小板药联用触发L2出血警告。"
+  },
+  {
+    "skuCode": "SUP-07",
+    "category": "SUPPLEMENT",
+    "name": "iSDG EPA+纳豆+DHA 硬胶囊",
+    "genericName": "EPA/DHA/纳豆激酶复合配方",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（纽西兰制造）",
+    "spec": "60粒／瓶",
+    "courseMonths": 1,
+    "unitPriceCny": 315.27,
+    "ingredientTags": [
+      "NATTOKINASE",
+      "OMEGA3"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG EPA+纳豆+DHA 硬胶囊（EPA/DHA/纳豆激酶复合配方），规格 60粒／瓶，参考周期 1个月。复合配方（EPA+DHA+纳豆激酶4000FU）；与抗凝/抗血小板药联用须药剂师复核。"
+  },
+  {
+    "skuCode": "SUP-08",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 辅酶Q10软胶囊",
+    "genericName": "辅酶Q10",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（纽西兰制造）",
+    "spec": "90粒／盒",
+    "courseMonths": 1,
+    "unitPriceCny": 285.89,
+    "ingredientTags": [
+      "COQ10"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 辅酶Q10软胶囊（辅酶Q10），规格 90粒／盒，参考周期 1个月。单纯辅酶Q10 200mg+黑胡椒素；他汀患者可作为正向营养养护补充（P2-TIP-03），注意勿与SUP-04/23重复。"
+  },
+  {
+    "skuCode": "SUP-09",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 新版磷虾油软胶囊",
+    "genericName": "磷虾油（磷脂型Omega-3）",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（纽西兰制造）",
+    "spec": "60粒／瓶",
+    "courseMonths": 1,
+    "unitPriceCny": 235.04,
+    "ingredientTags": [
+      "OMEGA3"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 新版磷虾油软胶囊（磷虾油（磷脂型Omega-3）），规格 60粒／瓶，参考周期 1个月。磷脂型Omega-3磷虾油；与抗凝/抗血小板药联用可能轻度增加出血倾向（L2）。"
+  },
+  {
+    "skuCode": "SUP-10",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 新款232夜间Diet酵素",
+    "genericName": "植物复合酵素",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "120粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 124.3,
+    "ingredientTags": [
+      "ENZYME_DIET"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 新款232夜间Diet酵素（植物复合酵素），规格 120粒／袋，参考周期 1个月。夜间植物酵素；与同类酵素（SUP-11~13）勿重复选配；二甲双胍患者避免借酵素过度节食。"
+  },
+  {
+    "skuCode": "SUP-11",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 232爽快酵素",
+    "genericName": "植物复合酵素",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "120粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 155.94,
+    "ingredientTags": [
+      "ENZYME_DIET"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 232爽快酵素（植物复合酵素），规格 120粒／袋，参考周期 1个月。爽快植物酵素；与同类酵素（SUP-10/12/13）勿重复选配。"
+  },
+  {
+    "skuCode": "SUP-12",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 232Diet酵素",
+    "genericName": "植物复合酵素",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "120粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 167.24,
+    "ingredientTags": [
+      "ENZYME_DIET"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 232Diet酵素（植物复合酵素），规格 120粒／袋，参考周期 1个月。232Diet植物酵素；与同类酵素（SUP-10/11/13）勿重复选配。"
+  },
+  {
+    "skuCode": "SUP-13",
+    "category": "SUPPLEMENT",
+    "name": "iSDG Diet黄金酵素",
+    "genericName": "植物复合酵素",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "120粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 167.24,
+    "ingredientTags": [
+      "ENZYME_DIET"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG Diet黄金酵素（植物复合酵素），规格 120粒／袋，参考周期 1个月。Diet黄金酵素；与同类酵素（SUP-10~12）勿重复选配。"
+  },
+  {
+    "skuCode": "SUP-14",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 叶黄素蓝莓",
+    "genericName": "叶黄素/蓝莓花青素",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "60粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 88.14,
+    "ingredientTags": [
+      "EYE_CARE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 叶黄素蓝莓（叶黄素/蓝莓花青素），规格 60粒／袋，参考周期 1个月。叶黄素与蓝莓花青素，常规眼部营养补充，目前无51品库内高危DDI冲突。"
+  },
+  {
+    "skuCode": "SUP-15",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 雪白粒",
+    "genericName": "美白抗氧化复合配方",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "60粒／盒",
+    "courseMonths": 1,
+    "unitPriceCny": 178.54,
+    "ingredientTags": [
+      "SKIN_ANTIOX"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 雪白粒（美白抗氧化复合配方），规格 60粒／盒，参考周期 1个月。美白抗氧化配方，常规美容保健，目前无51品库内高危DDI冲突。"
+  },
+  {
+    "skuCode": "SUP-16",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 活性炭",
+    "genericName": "食用活性炭",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "120粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 178.54,
+    "ingredientTags": [
+      "CHARCOAL"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 活性炭（食用活性炭），规格 120粒／袋，参考周期 1个月。**强吸附性**：须与所有处方药及保健品**间隔至少2小时服用**（P2-TIP-01），以免降低药效。"
+  },
+  {
+    "skuCode": "SUP-17",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 薏仁精华",
+    "genericName": "薏仁提取物",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "30粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 85.88,
+    "ingredientTags": [
+      "JOBS_TEARS"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 薏仁精华（薏仁提取物），规格 30粒／袋，参考周期 1个月。薏仁提取物祛湿；与SUP-28成分相同，勿重复购买（P2-DUP-07）。"
+  },
+  {
+    "skuCode": "SUP-18",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 持续吸收型维生素B",
+    "genericName": "复合维生素B族",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "60粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 122.04,
+    "ingredientTags": [
+      "VIT_B"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 持续吸收型维生素B（复合维生素B族），规格 60粒／袋，参考周期 1个月。持续吸收型复合维生素B；与SUP-29同含B族维生素，注意每日总摄入量（P2-DUP-08）。"
+  },
+  {
+    "skuCode": "SUP-19",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 甜蜜习惯Diet",
+    "genericName": "抗糖/纤体复合配方",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "60粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 133.34,
+    "ingredientTags": [
+      "ANTI_SUGAR"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 甜蜜习惯Diet（抗糖/纤体复合配方），规格 60粒／袋，参考周期 1个月。抗糖纤体复合配方；与SUP-31功能重叠（P2-DUP-05）；二甲双胍患者注意防血糖波动。"
+  },
+  {
+    "skuCode": "SUP-20",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 咀嚼钙片（橙子味）",
+    "genericName": "钙/维生素D参考",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "60片／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 66.67,
+    "ingredientTags": [
+      "CALCIUM"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 咀嚼钙片（橙子味）（钙/维生素D参考），规格 60片／袋，参考周期 1个月。咀嚼钙片（橙子味）；与处方药建议间隔2小时服用（P2-TIP-02）；与SUP-21同方不同味。"
+  },
+  {
+    "skuCode": "SUP-21",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 咀嚼钙片（草莓味）",
+    "genericName": "钙/维生素D参考",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "60片／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 66.67,
+    "ingredientTags": [
+      "CALCIUM"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 咀嚼钙片（草莓味）（钙/维生素D参考），规格 60片／袋，参考周期 1个月。咀嚼钙片（草莓味）；与处方药建议间隔2小时服用（P2-TIP-02）；与SUP-20同方不同味。"
+  },
+  {
+    "skuCode": "SUP-22",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 槲皮素营养胶囊",
+    "genericName": "槲皮素",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（纽西兰制造）",
+    "spec": "60粒／瓶",
+    "courseMonths": 1,
+    "unitPriceCny": 167.24,
+    "ingredientTags": [
+      "QUERCETIN"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 槲皮素营养胶囊（槲皮素），规格 60粒／瓶，参考周期 1个月。槲皮素可能影响CYP3A4/转运体；与他汀/降压药联用建议错峰并由药剂师评估（P2-DDI-07）。"
+  },
+  {
+    "skuCode": "SUP-23",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 共晶辅酶Q10胶囊",
+    "genericName": "高活性共晶辅酶Q10",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（纽西兰制造）",
+    "spec": "60粒／瓶",
+    "courseMonths": 1,
+    "unitPriceCny": 507.37,
+    "ingredientTags": [
+      "COQ10"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 共晶辅酶Q10胶囊（高活性共晶辅酶Q10），规格 60粒／瓶，参考周期 1个月。高活性共晶辅酶Q10；他汀患者可正向补充（P2-TIP-03），勿与SUP-04/08重复选配。"
+  },
+  {
+    "skuCode": "SUP-24",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 悠护胶囊",
+    "genericName": "女性健康复合配方",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（纽西兰制造）",
+    "spec": "60粒／瓶",
+    "courseMonths": 1,
+    "unitPriceCny": 348.04,
+    "ingredientTags": [
+      "WOMEN_CARE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 悠护胶囊（女性健康复合配方），规格 60粒／瓶，参考周期 1个月。女性健康复合配方，无库内已知L2/L3冲突；特殊孕产期人群建议先咨询医生。"
+  },
+  {
+    "skuCode": "SUP-25",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 牡蛎提取物PRO硬胶囊",
+    "genericName": "牡蛎提取物（锌/牛磺酸）",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（纽西兰制造）",
+    "spec": "60粒／瓶",
+    "courseMonths": 1,
+    "unitPriceCny": 201.14,
+    "ingredientTags": [
+      "MEN_CARE",
+      "MINERAL"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 牡蛎提取物PRO硬胶囊（牡蛎提取物（锌/牛磺酸）），规格 60粒／瓶，参考周期 1个月。牡蛎提取物（含锌/矿物质）；与处方药建议间隔2小时服用（P2-TIP-02）。"
+  },
+  {
+    "skuCode": "SUP-26",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 新版氨糖MSM",
+    "genericName": "氨糖/MSM复合配方",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "240片／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 116.39,
+    "ingredientTags": [
+      "GLUCOSAMINE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 新版氨糖MSM（氨糖/MSM复合配方），规格 240片／袋，参考周期 1个月。氨糖+MSM；与抗凝/抗血小板药联用触发L2轻度出血警告；勿与SUP-27/33重复。"
+  },
+  {
+    "skuCode": "SUP-27",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 氨糖硫酸软骨素",
+    "genericName": "氨糖/硫酸软骨素",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "240片／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 116.39,
+    "ingredientTags": [
+      "GLUCOSAMINE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 氨糖硫酸软骨素（氨糖/硫酸软骨素），规格 240片／袋，参考周期 1个月。氨糖+硫酸软骨素；与抗凝/抗血小板药联用触发L2警告；勿与SUP-26/33重复。"
+  },
+  {
+    "skuCode": "SUP-28",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 薏仁精华硬胶囊",
+    "genericName": "薏仁提取物",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "30粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 85.88,
+    "ingredientTags": [
+      "JOBS_TEARS"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 薏仁精华硬胶囊（薏仁提取物），规格 30粒／袋，参考周期 1个月。薏仁精华硬胶囊；与SUP-17同为薏仁提取物，无需重复购买（P2-DUP-07）。"
+  },
+  {
+    "skuCode": "SUP-29",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 维生素B12营养补充口服液",
+    "genericName": "维生素B12",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "100ml／瓶",
+    "courseMonths": 1,
+    "unitPriceCny": 38.194,
+    "ingredientTags": [
+      "VIT_B"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 维生素B12营养补充口服液（维生素B12），规格 100ml／瓶，参考周期 1个月。维生素B12口服液；长期服用二甲双胍（RX-16）人群可关注（P2-TIP-04）；与SUP-18注意总量。"
+  },
+  {
+    "skuCode": "SUP-30",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 新版Smart草木犀",
+    "genericName": "草木犀提取物",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG",
+    "spec": "60粒／袋",
+    "courseMonths": 1,
+    "unitPriceCny": 133.34,
+    "ingredientTags": [
+      "MELILOT"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 新版Smart草木犀（草木犀提取物），规格 60粒／袋，参考周期 1个月。草木犀提取物（祛水肿）；抗凝药使用者注意常规监测出血倾向。"
+  },
+  {
+    "skuCode": "SUP-31",
+    "category": "SUPPLEMENT",
+    "name": "iSDG 甜蜜暴击",
+    "genericName": "抗糖/纤体复合配方",
+    "regNo": "—（保健品）",
+    "manufacturer": "iSDG（纽西兰制造）",
+    "spec": "60粒／瓶",
+    "courseMonths": 1,
+    "unitPriceCny": 144.64,
+    "ingredientTags": [
+      "ANTI_SUGAR"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "iSDG 甜蜜暴击（抗糖/纤体复合配方），规格 60粒／瓶，参考周期 1个月。甜蜜暴击抗糖丸升级版；与SUP-19重叠（P2-DUP-05）；二甲双胍患者留意血糖波动。"
+  },
+  {
+    "skuCode": "SUP-32",
+    "category": "SUPPLEMENT",
+    "name": "ORIHIRO Diet植物茶（大容量）",
+    "genericName": "复合草本植物茶",
+    "regNo": "—（保健品）",
+    "manufacturer": "ORIHIRO（欧力喜乐）",
+    "spec": "60袋／包",
+    "courseMonths": 1,
+    "unitPriceCny": 61.02,
+    "ingredientTags": [
+      "DIET_TEA"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "ORIHIRO Diet植物茶（大容量）（复合草本植物茶），规格 60袋／包，参考周期 1个月。复合草本减肥茶；避免在慢病用药同时间段大量饮用，留意电解质与胃肠不适。"
+  },
+  {
+    "skuCode": "SUP-33",
+    "category": "SUPPLEMENT",
+    "name": "欧力喜乐高纯度发酵氨糖片",
+    "genericName": "发酵氨基葡萄糖",
+    "regNo": "—（保健品）",
+    "manufacturer": "ORIHIRO（欧力喜乐）",
+    "spec": "900粒／瓶",
+    "courseMonths": 3,
+    "unitPriceCny": 302.84,
+    "ingredientTags": [
+      "GLUCOSAMINE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "欧力喜乐高纯度发酵氨糖片（发酵氨基葡萄糖），规格 900粒／瓶，参考周期 3个月。3个月大瓶装高纯度氨糖（900粒）；与抗凝/抗血小板药联用触发L2警告；勿与SUP-26/27重复。"
+  },
+  {
+    "skuCode": "SUP-34",
+    "category": "OTC_ACUTE",
+    "name": "幸福无睡意幸福伤风素新配方12片",
+    "genericName": "复方感冒药（对乙酰氨基酚/脱氧肾上腺素/咖啡因）",
+    "regNo": "HK-68716",
+    "manufacturer": "幸福医药 Fortune Pharmacal",
+    "spec": "12片／盒",
+    "courseMonths": 0,
+    "unitPriceCny": 72.32,
+    "ingredientTags": [
+      "PHENYLEPHRINE_OTC",
+      "ACETAMINOPHEN"
+    ],
+    "reviewStatus": "PENDING_REVIEW",
+    "ragPatientSummary": "幸福无睡意幸福伤风素新配方12片（复方感冒药（对乙酰氨基酚/脱氧肾上腺素/咖啡因）），规格 12片／盒，参考周期 6-8片/天。**实为香港注册急性感冒药（HK-68716）**，不参与慢病按月乘算；降压药患者（P2-DDI-04）及抗凝/阿司匹林患者（P2-DDI-06）触发L2警告。"
+  },
+  {
+    "skuCode": "DEV-01",
+    "category": "DEVICE",
+    "name": "乐普心安宝 ER1（心口贴）",
+    "genericName": "穿戴式心电传感器",
+    "regNo": "20202071404 （内地二类医疗器械）",
+    "manufacturer": "乐普医疗 LEPU",
+    "spec": "24小时动态心电（单导联）",
+    "courseMonths": 0,
+    "unitPriceCny": 1810.1,
+    "ingredientTags": [
+      "ECG_DEVICE"
+    ],
+    "reviewStatus": "VERIFIED",
+    "ragPatientSummary": "乐普心安宝 ER1（心口贴）（穿戴式心电传感器，20202071404 （内地二类医疗器械）），用于心脏术后、冠心病、心律失常24小时动态心电监测。单独购买免额外跨境物流费（售价已含）。"
+  }
+]

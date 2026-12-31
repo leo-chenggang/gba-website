@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model SiteSettings {
@@ -888,4 +888,314 @@ model OutboxEvent {
   updatedAt   DateTime @updatedAt
 
   @@index([status, nextRetryAt])
+}
+
+// ══════════════════════════════════════════════════════════════════
+// P2 第二期 · 51 品动态权益包配置器 + 仅警示 DDI + 全站 CMS + 导出
+// （Prisma 7 + SQLite：去 @db.VarChar/Text 等 PG 专属；Float 价格经"厘整数"运算保精度）
+// ══════════════════════════════════════════════════════════════════
+
+// 51 品产品主数据（P2_04，对应 seed-p2-catalog.json；与 DrugFamily/RightsSku 的 57-SKU 体系并行，本表为配置器唯一基准）
+model BundleProduct {
+  id                       Int      @id @default(autoincrement())
+  skuCode                  String   @unique
+  category                 String   // RX | SUPPLEMENT | SPECIAL_LIVER_CARE | OTC_ACUTE | DEVICE
+  name                     String
+  genericName              String
+  regNo                    String?
+  manufacturer             String?
+  spec                     String?
+  courseMonths             Int      @default(1) // RX-16=2 特例；DEV/OTC_ACUTE=0
+  unitPriceCny             Float    // 单盒/瓶/台价（元；SUP-03=528.275 / SUP-29=38.194 保留 3 位小数，计价按厘整数乘算）
+  price3BoxesCny           Float?
+  pharmacistFee3BoxesCny   Float?
+  boxes12m                 Int?
+  ingredientTags           String   @default("") // 逗号分隔标准化标签，如 "RED_YEAST_RICE,NATTOKINASE,COQ10"
+  reviewStatus             String   @default("VERIFIED") // VERIFIED | PENDING_REVIEW
+  ragPatientSummary        String?
+  sortOrder                Int      @default(0)
+  isActive                 Boolean  @default(true)
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  @@index([category, isActive])
+}
+
+// 选包下单（P2_02 + P2_06 Advisory-Only 审计字段）
+model BundleOrder {
+  id                        String   @id @default(cuid())
+  orderRefNo                String   @unique // GB-YYYYMMDD-XXXX
+  status                    String   @default("DRAFT") // DRAFT | SUBMITTED | CONFIRMED | CANCELLED
+  planPeriod                Int      @default(3) // 3 | 12
+  itemsJson                 String   // JSON [{skuCode, quantity}]
+  productSubtotalCny        Float    @default(0)
+  consultationFeeCny        Float    @default(0)
+  shippingFeeCny            Float    @default(0)
+  grandTotalCny             Float    @default(0)
+  // P2_06 V2.0 Advisory-Only 审计字段（服务端写入，绝不信任客户端时钟/金额）
+  warningSnapshotJson       String?
+  highestRiskLevel          String   @default("NONE") // L3_CRITICAL_WARN | L2_MODERATE_WARN | DUP_WARN | L1_INFO_TIP | NONE
+  acknowledgedAt            DateTime?
+  ackCheckboxVersion        String?
+  pharmacistReviewRequired  Boolean  @default(false)
+  // 机构归因快照（冻结，永不随机构改名/轮换漂移）
+  partnerOrgId              String?
+  partnerOrgSnapshot        String?
+  coBrandLabelSnapshot      String?
+  attributionRule           String? // SESSION_ACTIVE | QUOTE_LOCKED | DIRECT
+  customerName              String?
+  customerPhoneMasked       String?
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  @@index([createdAt])
+  @@index([highestRiskLevel])
+}
+
+// 导出审计日志（P2_08，对齐 P2_06）
+model BundleExportLog {
+  id                        String   @id @default(cuid())
+  orderRefNo                String   @unique
+  exportFormat              String   // PDF | XLSX
+  attributionSnapId         String?
+  partnerDisplayName        String?
+  subtotalCents             Int      @default(0)
+  consultationCents         Int      @default(0)
+  shippingCents             Int      @default(0)
+  grandTotalCents           Int      @default(0)
+  skuCodes                  String   @default("") // 逗号分隔
+  pendingReviewSkus         String?
+  warningSnapshotJson       String?
+  highestRiskLevel          String   @default("NONE")
+  acknowledgedAt            DateTime?
+  ackCheckboxVersion        String?
+  pharmacistReviewRequired  Boolean  @default(false)
+  fileSha256                String   @default("")
+  fileSizeBytes             Int      @default(0)
+  durationMs                Int      @default(0)
+  clientIpHash              String?
+  createdAt                 DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([highestRiskLevel])
+}
+
+// ═══ P2_07 全站全模块后台可编辑文字 CMS ═══
+
+enum SiteContentType {
+  PLAIN_TEXT
+  RICH_SAFE_MD
+  JSON_STRUCT
+}
+
+enum SiteContentStatus {
+  DRAFT
+  PUBLISHED
+  MODIFIED
+  ARCHIVED
+}
+
+enum ContentChangeType {
+  SEED
+  SAVE_DRAFT
+  PUBLISH
+  ROLLBACK
+  LOCK_TOGGLE
+}
+
+model SiteContentBlock {
+  id                   String            @id @default(cuid())
+  key                  String            @unique // 点号命名，如 home.hero.title
+  module               String            @default("global") // global/home/ai/cny2027/festival/bundle/ddi/gate/cobrand/export
+  label                String            @default("")
+  description          String?
+  contentType          SiteContentType   @default(PLAIN_TEXT)
+  schemaKey            String?
+  allowedPlaceholders  String            @default("") // 逗号分隔
+  requiredPlaceholders String            @default("") // 逗号分隔
+  draftValue           String            @default("")
+  publishedValue       String?
+  version              Int               @default(1) // 乐观锁版本
+  status               SiteContentStatus @default(DRAFT)
+  isLocked             Boolean           @default(false)
+  requiresSuperAdmin   Boolean           @default(false)
+  updatedBy            String            @default("")
+  publishedBy          String?
+  publishedAt          DateTime?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  revisions            SiteContentRevision[]
+
+  @@index([module, status])
+  @@index([key])
+}
+
+model SiteContentRevision {
+  id          String            @id @default(cuid())
+  blockId     String
+  key         String
+  version     Int
+  value       String
+  contentType SiteContentType
+  changeType  ContentChangeType
+  diffSummary String?
+  note        String?
+  createdBy   String            @default("")
+  createdAt   DateTime          @default(now())
+  block       SiteContentBlock  @relation(fields: [blockId], references: [id], onDelete: Cascade)
+
+  @@unique([blockId, version])
+  @@index([key, createdAt])
+}
+
+model SiteContentAuditLog {
+  id        String   @id @default(cuid())
+  actorId   String   @default("")
+  actorRole String   @default("")
+  action    String   // CONTENT_DRAFT_SAVE | CONTENT_PUBLISH | CONTENT_ROLLBACK | CONTENT_XSS_REJECTED | CONTENT_FORBIDDEN
+  targetKey String?
+  ipAddress String?
+  userAgent String?
+  metadata  String?  // JSON：expectedVersion/actualVersion/rejectionReason
+  createdAt DateTime @default(now())
+
+  @@index([targetKey, createdAt])
+  @@index([actorId, createdAt])
+}
+
+// ═══ P3 第三期 · 多租户机构码准入（P3_03）═══
+// 注意：SQLite 无 FOR UPDATE 行锁 / RLS；席位竞态用 withTransaction 单写连接串行化 + 应用层 where 隔离
+
+enum PartnerOrgStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  TERMINATED
+}
+
+enum PartnerTier {
+  STRATEGIC
+  STANDARD
+  CLINIC_DEMO
+  TRIAL_ONLY
+}
+
+enum PartnerCodeType {
+  FORMAL_EMPLOYEE
+  FORMAL_CUSTOMER
+  TRIAL_TEMP
+}
+
+enum PartnerCodeStatus {
+  ACTIVE
+  SUSPENDED
+  EXPIRED
+  REVOKED
+}
+
+model PartnerOrganization {
+  id              String            @id @default(cuid())
+  slug            String            @unique
+  displayName     String            @default("")
+  shortName       String            @default("")
+  logoUrl         String?
+  status          PartnerOrgStatus  @default(PENDING)
+  tier            PartnerTier       @default(STANDARD)
+  contactName     String?
+  contactPhone    String            @default("")
+  contactEmail    String?
+  contractStart   DateTime?
+  contractEnd     DateTime?
+  coBrandEnabled  Boolean           @default(false)
+  coBrandRoleText String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  accessCodes     PartnerAccessCode[]
+  deviceSessions  PartnerDeviceSession[]
+  auditLogs       PartnerAccessAuditLog[]
+
+  @@index([status, tier])
+  @@index([contractEnd])
+}
+
+model PartnerAccessCode {
+  id               String             @id @default(cuid())
+  orgId            String
+  org              PartnerOrganization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  codeHash         String             @unique
+  codePrefix       String             @default("")
+  codeLast4        String             @default("")
+  codeSalt         String?
+  codeType         PartnerCodeType
+  label            String             @default("")
+  maxActiveDevices Int                @default(2)
+  maxTotalUses     Int?
+  usedCount        Int                @default(0)
+  singleDeviceLock Boolean            @default(false)
+  allowSwitchOut   Boolean            @default(true)
+  expiresAt        DateTime?
+  status           PartnerCodeStatus  @default(ACTIVE)
+  rotatedFromId    String?
+  issuedBy         String             @default("")
+  issuedChannel    String?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  revokedAt        DateTime?
+  deviceSessions   PartnerDeviceSession[]
+  auditLogs        PartnerAccessAuditLog[]
+
+  @@index([orgId, status])
+  @@index([codePrefix, codeLast4])
+  @@index([expiresAt, status])
+}
+
+model PartnerDeviceSession {
+  id                String             @id @default(cuid())
+  accessCodeId      String
+  accessCode        PartnerAccessCode  @relation(fields: [accessCodeId], references: [id], onDelete: Cascade)
+  orgId             String
+  org               PartnerOrganization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  sessionTokenHash  String             @unique
+  deviceKeyHash     String
+  publicKeyJwk      String? // ECDSA P-256 公钥 JSON
+  softSignalHash    String?
+  uaFamily          String?
+  osFamily          String?
+  ipSubnet          String?
+  isSharedTerminal  Boolean            @default(false)
+  reKeyCount30d     Int                @default(0)
+  lastReKeyAt       DateTime?
+  firstSeenAt       DateTime           @default(now())
+  lastSeenAt        DateTime           @default(now())
+  idleExpiresAt     DateTime
+  absoluteExpiresAt DateTime
+  lastChallengeAt   DateTime?
+  challengeNonce    String? // 服务端下发的 challenge nonce（一次性，验签后清除）
+  challengeNonceExpiresAt DateTime?
+  revokedAt         DateTime?
+  revokeReason      String?
+
+  @@index([accessCodeId, revokedAt, absoluteExpiresAt])
+  @@index([orgId, revokedAt])
+  @@index([deviceKeyHash, orgId])
+}
+
+model PartnerAccessAuditLog {
+  id           String    @id @default(cuid())
+  orgId        String?
+  org          PartnerOrganization? @relation(fields: [orgId], references: [id], onDelete: SetNull)
+  accessCodeId String?
+  accessCode   PartnerAccessCode?   @relation(fields: [accessCodeId], references: [id], onDelete: SetNull)
+  event        String   // VERIFY_SUCCESS | VERIFY_FAIL_* | RATE_LIMIT_HIT | DEVICE_SESSION_* | ADMIN_* | ATTRIBUTION_SWITCHED
+  actorType    String   @default("ANONYMOUS") // ANONYMOUS | CUSTOMER | ADMIN | SYSTEM
+  actorId      String?
+  codeHint     String? // 严禁记录完整明文码
+  ipSubnet     String?
+  uaFamily     String?
+  reason       String?
+  metadata     String?
+  createdAt    DateTime @default(now())
+
+  @@index([orgId, createdAt])
+  @@index([accessCodeId, createdAt])
 }

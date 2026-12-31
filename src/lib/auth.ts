@@ -37,7 +37,7 @@ export function validatePassword(password: string) {
 
 // 簽發管理員 JWT
 export function signAdminToken(): string {
-  return jwt.sign({ role: 'admin' }, ADMIN_JWT_SECRET, { expiresIn: SESSION_TTL })
+  return jwt.sign({ mode: 'admin' }, ADMIN_JWT_SECRET, { expiresIn: SESSION_TTL })
 }
 
 // ═══ V5.0 T2.2 多角色 AdminUser 会话（tokenVersion 踢下线）═══
@@ -61,8 +61,8 @@ export async function getAdminSession(): Promise<AdminSession | null> {
       tokenVersion?: number
       mode?: string
     }
-    // 兼容旧单一 ADMIN_PASSWORD 登录（无 id，mode='admin'）
-    if (payload.mode === 'admin' && !payload.id) {
+    // 兼容旧单一 ADMIN_PASSWORD 登录（无 id，mode='admin' 或 role='admin'）
+    if ((payload.mode === 'admin' || payload.role === 'admin') && !payload.id) {
       return { id: 'admin', email: 'admin', role: 'ADMIN', tokenVersion: 0 }
     }
     if (!payload.id) return null

@@ -65,12 +65,15 @@ export default function RightsSkusPage() {
     e.preventDefault(); setSaving(true)
     try {
       const res = await fetch('/api/rights-skus', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+      const d = await res.json().catch(() => ({}))
       if (!res.ok) {
-        const d = await res.json().catch(() => ({}))
-        if (res.status === 409) setConflict({ conflictRules: d.conflictRules || [], requireOverride: d.requireOverride, type: 'add' })
-        else alert(d.error || '添加失败')
+        alert(d.error || '添加失败')
+      } else {
+        setForm({ ...EMPTY }); load()
+        if (d.conflictRules?.length) {
+          alert(`已保存成功，但检测到 ${d.conflictRules.length} 条临床搭配冲突（已自动标记 ${d.ddiWarningLevel} 待复核）`)
+        }
       }
-      else { setForm({ ...EMPTY }); load() }
     } catch { alert('网络错误') } finally { setSaving(false) }
   }
 
@@ -78,12 +81,15 @@ export default function RightsSkusPage() {
     if (!editForm) return; setEditSaving(true)
     try {
       const res = await fetch(`/api/rights-skus/${editForm.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(editForm) })
+      const d = await res.json().catch(() => ({}))
       if (!res.ok) {
-        const d = await res.json().catch(() => ({}))
-        if (res.status === 409) setConflict({ conflictRules: d.conflictRules || [], requireOverride: d.requireOverride, type: 'edit' })
-        else alert(d.error || '保存失败')
+        alert(d.error || '保存失败')
+      } else {
+        setEditId(null); setEditForm(null); load()
+        if (d.conflictRules?.length) {
+          alert(`已保存成功，但检测到 ${d.conflictRules.length} 条临床搭配冲突（已自动标记 ${d.ddiWarningLevel} 待复核）`)
+        }
       }
-      else { setEditId(null); setEditForm(null); load() }
     } catch { alert('网络错误') } finally { setEditSaving(false) }
   }
 
