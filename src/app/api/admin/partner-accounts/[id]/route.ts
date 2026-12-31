@@ -22,7 +22,7 @@ export const PUT = withRouteHandler({
       return NextResponse.json(account)
     } catch (err) {
       console.error('[PUT /api/admin/partner-accounts/:id] Error:', err)
-      return NextResponse.json({ error: String(err) }, { status: 500 })
+      return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
     }
   }
 })
@@ -40,7 +40,7 @@ export const DELETE = withRouteHandler({
       return NextResponse.json({ success: true })
     } catch (err) {
       console.error('[DELETE /api/admin/partner-accounts/:id] Error:', err)
-      return NextResponse.json({ error: String(err) }, { status: 500 })
+      return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
     }
   }
 })

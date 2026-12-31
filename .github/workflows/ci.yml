@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      # T1.4: TS 类型门禁（ignoreBuildErrors 已关，任何类型错误阻断合并）
+      - name: Type check
+        run: npx tsc --noEmit
+
+      # 生产构建门禁（env.ts Fail-Fast 需要三套 ≥32 字符 JWT_SECRET；CI 用 dummy 值）
+      - name: Build
+        run: npm run build
+        env:
+          ADMIN_JWT_SECRET: 'ci-dummy-admin-jwt-secret-at-least-32-chars'
+          PARTNER_JWT_SECRET: 'ci-dummy-partner-jwt-secret-at-least-32'
+          PHARMACIST_JWT_SECRET: 'ci-dummy-pharmacist-jwt-secret-at-least-3'
+          DATABASE_URL: 'file:./dev.db'

@@ -29,7 +29,7 @@ export const PUT = withRouteHandler({
       return NextResponse.json(product)
     } catch (err) {
       console.error('[PUT /api/hkfcp-products/[id]] Error:', err)
-      return NextResponse.json({ error: String(err) }, { status: 500 })
+      return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
     }
   }
 })

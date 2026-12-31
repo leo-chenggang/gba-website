@@ -68,10 +68,10 @@ export default function EditNewsPage() {
         setLoading(false)
         loadRevisions()
       })
-      .catch((err) => { setError(String(err)); setLoading(false) })
+      .catch((err) => { setError('操作失败，请重试'); setLoading(false) })
   }, [id])
 
-  const set = (k: string, v: string | number | boolean) => setForm((f) => (f ? { ...f, [k]: v } : f))
+  const set = (k: string, v: string | number | boolean | null) => setForm((f) => (f ? { ...f, [k]: v } : f))
   const toggleTag = (t: string) => setTags((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]))
 
   const handleConvertTc = async () => {
@@ -116,7 +116,7 @@ export default function EditNewsPage() {
         setSaving(false)
       }
     } catch (err) {
-      alert('保存失败：' + String(err))
+      alert('保存失败，请重试')
       setSaving(false)
     }
   }

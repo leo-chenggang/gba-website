@@ -47,7 +47,7 @@ export default function ImageUploader({
         setPreview(null) // 用真实 URL 显示
       }
     } catch (err) {
-      setError(String(err))
+      setError('操作失败，请重试')
       setPreview(null)
     } finally {
       setUploading(false)

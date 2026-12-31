@@ -17,6 +17,7 @@ interface DrugFamily {
   certHolder: string | null
   regNos: string | null
   legalClass: string
+  reviewStatus: string
   dosageForm: string | null
   techIcon: string | null
   dosageOptions: string | null

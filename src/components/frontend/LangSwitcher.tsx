@@ -23,7 +23,7 @@ export default function LangSwitcher() {
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
       const nodes: Text[] = []
       while (walker.nextNode()) nodes.push(walker.currentNode as Text)
-      nodes.forEach((n) => { n.nodeValue = conv(n.nodeValue) })
+      nodes.forEach((n) => { n.nodeValue = conv(n.nodeValue ?? '') })
     } catch (e) {
       console.error('简繁转换失败', e)
     }

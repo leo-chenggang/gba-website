@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import type { ContentBlock } from '@/lib/contentBlocks'
+import type { ContentBlock, CalloutTone } from '@/lib/contentBlocks'
 
 const BLOCK_TYPES: { type: ContentBlock['type']; label: string; icon: string }[] = [
   { type: 'h2', label: '二级标题 H2', icon: 'H2' },
@@ -46,7 +46,7 @@ export default function BlockEditor({ value, onChange }: { value: ContentBlock[]
 
   const update = (i: number, patch: Partial<ContentBlock>) => {
     const next = value.map((b, bi) => (bi === i ? { ...b, ...patch } : b))
-    onChange(next)
+    onChange(next as ContentBlock[])
   }
   const move = (i: number, dir: -1 | 1) => {
     const j = i + dir
@@ -141,7 +141,7 @@ function BlockFields({ block, onChange }: { block: ContentBlock; onChange: (patc
       return (
         <div className="grid grid-cols-2 gap-2">
           <Field label="图片 URL"><input className={inputCls} value={block.url} onChange={(e) => onChange({ url: e.target.value })} /></Field>
-          <Field label="布局"><select className={inputCls} value={block.layout || 'full'} onChange={(e) => onChange({ layout: e.target.value })}><option value="full">通栏</option><option value="center">居中</option><option value="half">半宽</option></select></Field>
+          <Field label="布局"><select className={inputCls} value={block.layout || 'full'} onChange={(e) => onChange({ layout: e.target.value as 'full' | 'center' | 'half' })}><option value="full">通栏</option><option value="center">居中</option><option value="half">半宽</option></select></Field>
           <Field label="图注"><input className={inputCls} value={block.caption || ''} onChange={(e) => onChange({ caption: e.target.value })} /></Field>
           <Field label="图片来源"><input className={inputCls} value={block.source || ''} onChange={(e) => onChange({ source: e.target.value })} /></Field>
         </div>
@@ -151,7 +151,7 @@ function BlockFields({ block, onChange }: { block: ContentBlock; onChange: (patc
     case 'callout':
       return (
         <div className="grid grid-cols-2 gap-2">
-          <Field label="语义级别"><select className={inputCls} value={block.tone} onChange={(e) => onChange({ tone: e.target.value })}><option value="info">科普要点（蓝）</option><option value="warning">用药提醒（橙）</option><option value="danger">就医红线（红）</option></select></Field>
+          <Field label="语义级别"><select className={inputCls} value={block.tone} onChange={(e) => onChange({ tone: e.target.value as CalloutTone })}><option value="info">科普要点（蓝）</option><option value="warning">用药提醒（橙）</option><option value="danger">就医红线（红）</option></select></Field>
           <Field label="标题"><input className={inputCls} value={block.title || ''} onChange={(e) => onChange({ title: e.target.value })} /></Field>
           <div className="col-span-2"><Field label="内容"><textarea rows={2} className={inputCls} value={block.html} onChange={(e) => onChange({ html: e.target.value })} /></Field></div>
         </div>
@@ -188,7 +188,7 @@ function BlockFields({ block, onChange }: { block: ContentBlock; onChange: (patc
     case 'package':
       return (
         <div className="grid grid-cols-2 gap-2">
-          <Field label="类型"><select className={inputCls} value={block.targetType} onChange={(e) => onChange({ targetType: e.target.value })}><option value="PACKAGE">权益包</option><option value="PRODUCT">单品</option></select></Field>
+          <Field label="类型"><select className={inputCls} value={block.targetType} onChange={(e) => onChange({ targetType: e.target.value as 'PACKAGE' | 'PRODUCT' })}><option value="PACKAGE">权益包</option><option value="PRODUCT">单品</option></select></Field>
           <Field label="目标 ID（权益包 SKU id）"><input type="number" className={inputCls} value={block.targetId || ''} onChange={(e) => onChange({ targetId: Number(e.target.value) })} /></Field>
           <div className="col-span-2"><Field label="说明（选填）"><input className={inputCls} value={block.caption || ''} onChange={(e) => onChange({ caption: e.target.value })} /></Field></div>
         </div>

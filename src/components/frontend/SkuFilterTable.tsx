@@ -90,7 +90,7 @@ export default function SkuFilterTable({ skus }: { skus: B2bSku[] }) {
   ]
 
   // 缩略图 → base64（导出内嵌）
-  const fetchImageBase64 = async (url: string): Promise<{ base64: string; extension: string } | null> => {
+  const fetchImageBase64 = async (url: string): Promise<{ base64: string; extension: 'png' | 'jpeg' } | null> => {
     try {
       const res = await fetch(url, { mode: 'cors' })
       if (!res.ok) return null

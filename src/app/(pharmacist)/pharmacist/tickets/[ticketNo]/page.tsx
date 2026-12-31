@@ -45,8 +45,8 @@ export default async function PharmacistTicketDetailPage({
     })
   )
 
-  let riskTags: unknown[] = []
-  let messages: unknown[] = []
+  let riskTags: any[] = []
+  let messages: any[] = []
   try {
     riskTags = JSON.parse(ticket.riskTagsJson || '[]')
   } catch {

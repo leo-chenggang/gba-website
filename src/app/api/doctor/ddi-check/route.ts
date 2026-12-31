@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     hits: hits.map((h) => ({
       ruleCode: h.ruleCode,
       riskLevel: h.riskLevel,
-      mechanism: h.clinicalMechanism,
+      mechanism: h.mechanism,
       action: h.action,
       message: h.warningMessage,
       suggestedAction: h.suggestedAction,

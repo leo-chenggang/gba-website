@@ -1,15 +1,31 @@
 import { NextRequest } from 'next/server'
 import prisma from '@/lib/prisma'
 import sharp from 'sharp'
+import fs from 'fs/promises'
+import path from 'path'
+import { safeFetch } from '@/lib/security/safe-fetch'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 async function fetchBuffer(url: string): Promise<Buffer | null> {
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) })
-    if (!res.ok) return null
-    return Buffer.from(await res.arrayBuffer())
+    // SSRF 修复：本地盘直读（路径越界断言），外链走 safeFetch 白名单
+    if (url.startsWith('/uploads/')) {
+      const UPLOAD_ROOT = path.resolve(process.cwd(), 'public', 'uploads')
+      const relative = url.replace(/^\/uploads\//, '')
+      const target = path.resolve(UPLOAD_ROOT, relative)
+      if (!target.startsWith(UPLOAD_ROOT + path.sep)) return null
+      return await fs.readFile(target)
+    }
+    const hosts = (process.env.TRUSTED_IMAGE_HOSTS || 'mmbiz.qpic.cn,mmbiz.qlogo.cn')
+      .split(',').map((s) => s.trim()).filter(Boolean)
+    const { buffer } = await safeFetch(url, {
+      allowedHosts: new Set(hosts),
+      maxBytes: 10 * 1024 * 1024,
+      timeoutMs: 8000,
+    })
+    return buffer
   } catch {
     return null
   }

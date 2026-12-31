@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(appt, { status: 201 })
   } catch (err) {
     console.error('[POST /api/aesthetics/appointments] Error:', err)
-    return NextResponse.json({ error: String(err) }, { status: 500 })
+    return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
   }
 }
 
@@ -90,6 +90,6 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json(appt)
   } catch (err) {
     console.error('[PATCH /api/aesthetics/appointments] Error:', err)
-    return NextResponse.json({ error: String(err) }, { status: 500 })
+    return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
   }
 }

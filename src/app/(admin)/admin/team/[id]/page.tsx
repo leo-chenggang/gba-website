@@ -33,7 +33,7 @@ export default function EditTeamPage() {
         return r.json()
       })
       .then((data) => { setForm(data); setLoading(false) })
-      .catch((err) => { setError(String(err)); setLoading(false) })
+      .catch((err) => { setError('操作失败，请重试'); setLoading(false) })
   }, [id])
 
   const set = (k: string, v: string | number) =>
@@ -56,7 +56,7 @@ export default function EditTeamPage() {
         setSaving(false)
       }
     } catch (err) {
-      alert('保存失败：' + String(err))
+      alert('保存失败，请重试')
       setSaving(false)
     }
   }
@@ -74,7 +74,7 @@ export default function EditTeamPage() {
         setDeleting(false)
       }
     } catch (err) {
-      alert('删除失败：' + String(err))
+      alert('删除失败，请重试')
       setDeleting(false)
     }
   }

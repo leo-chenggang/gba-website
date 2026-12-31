@@ -1,8 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // T1.4: 恢复 TS 类型门禁（tsc 已 0 错误，禁止 build 吞类型错误）
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
+  // T1.4: 关闭 X-Powered-By 响应头（避免泄露框架指纹）
+  poweredByHeader: false,
   images: {
     // 本地图片已由 sharp 转 WebP（上传时），无需 next/image 二次优化
     unoptimized: true,
@@ -41,7 +44,7 @@ const nextConfig = {
         source: '/admin/:path*',
         headers: noCache,
       },
-      // 安全响应头（逆向全球顶级 admin 方案：HSTS + nosniff + frame-ancestors + referrer-policy）
+      // 安全响应头（逆向全球顶级 admin 方案：HSTS + nosniff + frame-ancestors + referrer-policy + CSP + Permissions-Policy）
       {
         source: '/(.*)',
         headers: [
@@ -49,6 +52,15 @@ const nextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+          },
+          {
+            // CSP：平衡 Next.js inline script/style 需求 + 阻断 XSS 外联/内嵌
+            key: 'Content-Security-Policy',
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+          },
         ],
       },
     ]

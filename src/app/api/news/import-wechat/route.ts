@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import fs from 'fs/promises'
 import path from 'path'
 import type { ContentBlock } from '@/lib/contentBlocks'
+import { safeFetch } from '@/lib/security/safe-fetch'
 import { withRouteHandler } from '@/lib/api-handler'
 
 export const dynamic = 'force-dynamic'
@@ -55,21 +56,21 @@ function stripTagsKeepInline(html: string): string {
     .trim()
 }
 
-// 微信图片防盗链转存到本地
+// 微信图片防盗链转存到本地（SSRF 修复：域名白名单 + DNS 私网拦截）
 async function downloadWechatImage(url: string): Promise<string | null> {
   try {
-    const res = await fetch(url, {
+    const { buffer } = await safeFetch(url, {
+      allowedHosts: new Set(['mmbiz.qpic.cn', 'mmbiz.qlogo.cn']),
+      maxBytes: 10 * 1024 * 1024,
+      timeoutMs: 15000,
       headers: { Referer: 'https://mp.weixin.qq.com/', 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)' },
-      signal: AbortSignal.timeout(15000),
     })
-    if (!res.ok) return null
-    const buf = Buffer.from(await res.arrayBuffer())
-    if (buf.length < 100) return null
+    if (buffer.length < 100) return null
     const ext = url.toLowerCase().includes('.gif') ? 'gif' : 'jpg'
     const filename = `wechat-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
     const dir = path.join(process.cwd(), 'public', 'uploads', 'news')
     await fs.mkdir(dir, { recursive: true })
-    await fs.writeFile(path.join(dir, filename), buf)
+    await fs.writeFile(path.join(dir, filename), buffer)
     return `/uploads/news/${filename}`
   } catch {
     return null
@@ -161,20 +162,25 @@ export const POST = withRouteHandler({
   auth: { mode: 'admin' },
   handler: async ({ req }) => {
     const { url } = await req.json().catch(() => ({ url: '' }))
-    if (!url || !url.includes('mp.weixin.qq.com')) {
+    // SSRF 修复：严格 hostname 白名单（严禁 includes 子串匹配）
+    let hostname = ''
+    try {
+      hostname = new URL(url).hostname.toLowerCase()
+    } catch {
+      hostname = ''
+    }
+    if (hostname !== 'mp.weixin.qq.com') {
       return NextResponse.json({ error: '请输入有效的微信公众号文章链接' }, { status: 400 })
     }
 
     try {
-      const res = await fetch(url, {
+      const { buffer: htmlBuf } = await safeFetch(url, {
+        allowedHosts: new Set(['mp.weixin.qq.com']),
+        maxBytes: 5 * 1024 * 1024,
+        timeoutMs: 20000,
         headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36' },
-        signal: AbortSignal.timeout(20000),
-        redirect: 'follow',
       })
-      if (!res.ok) {
-        return NextResponse.json({ error: `微信页面抓取失败 HTTP ${res.status}（微信可能限制自动访问，请尝试「全文复制粘贴」方式）` }, { status: 502 })
-      }
-      const html = await res.text()
+      const html = htmlBuf.toString('utf8')
 
       const titleMatch = html.match(/<h1[^>]*class="[^"]*rich_media_title[^"]*"[^>]*>([\s\S]*?)<\/h1>/) || html.match(/<meta[^>]*property="og:title"[^>]*content="([^"]+)"/)
       const title = titleMatch ? stripTags(titleMatch[1] || '') : ''
@@ -217,7 +223,7 @@ export const POST = withRouteHandler({
         note: imgUrls.length > 0 && Object.values(localMap).some((u) => !u.startsWith('/uploads/')) ? '部分图片转存失败，请检查' : undefined,
       })
     } catch (err) {
-      return NextResponse.json({ error: '抓取失败：' + String(err) }, { status: 500 })
+      return NextResponse.json({ error: '操作失败，请稍后重试' }, { status: 500 })
     }
   }
 })

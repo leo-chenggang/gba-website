@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
     return res
   } catch (err) {
     console.error('[POST /api/partner/auth] Error:', err)
-    return NextResponse.json({ error: String(err) }, { status: 500 })
+    return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
   }
 }
 

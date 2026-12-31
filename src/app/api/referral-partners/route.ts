@@ -32,7 +32,7 @@ export const POST = withRouteHandler({
       return NextResponse.json(row, { status: 201 })
     } catch (err) {
       console.error('[POST /api/referral-partners] Error:', err)
-      return NextResponse.json({ error: String(err) }, { status: 500 })
+      return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
     }
   }
 })
@@ -67,7 +67,7 @@ export const PUT = withRouteHandler({
       return NextResponse.json(row)
     } catch (err) {
       console.error('[PUT /api/referral-partners] Error:', err)
-      return NextResponse.json({ error: String(err) }, { status: 500 })
+      return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
     }
   }
 })
@@ -82,7 +82,7 @@ export const DELETE = withRouteHandler({
       return NextResponse.json({ ok: true })
     } catch (err) {
       console.error('[DELETE /api/referral-partners] Error:', err)
-      return NextResponse.json({ error: String(err) }, { status: 500 })
+      return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
     }
   }
 })

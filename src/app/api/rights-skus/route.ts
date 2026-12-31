@@ -23,7 +23,7 @@ export const POST = withRouteHandler({
     // 保存前 DDI 冲突校验（命中 block_bundle 且无 overrideReason → 409 拦截）
     const bundle = await validateSkuBundle(Number(b.drugFamilyId), b.supplement, b.otc, b.bundledItemsJson)
     if (bundle.requireOverride && !b.overrideReason) {
-      return NextResponse.json({ error: '检测到高危临床冲突，禁止上架', conflictRules: bundle.conflictRules.map((r) => ({ ruleCode: r.ruleCode, riskLevel: r.riskLevel, mechanism: r.clinicalMechanism, suggestedAction: r.suggestedAction })), requireOverride: true }, { status: 409 })
+      return NextResponse.json({ error: '检测到高危临床冲突，禁止上架', conflictRules: bundle.conflictRules.map((r) => ({ ruleCode: r.ruleCode, riskLevel: r.riskLevel, mechanism: r.mechanism, suggestedAction: r.suggestedAction })), requireOverride: true }, { status: 409 })
     }
 
     const row = await prisma.rightsSku.create({
@@ -42,7 +42,7 @@ export const POST = withRouteHandler({
     return NextResponse.json(row, { status: 201 })
   } catch (err) {
     console.error('[POST /api/rights-skus]', err)
-    return NextResponse.json({ error: String(err) }, { status: 500 })
+    return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
   }
   },
 })

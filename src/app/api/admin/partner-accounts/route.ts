@@ -34,7 +34,7 @@ export const POST = withRouteHandler({
         return NextResponse.json({ error: '该邮箱已存在' }, { status: 409 })
       }
       console.error('[POST /api/admin/partner-accounts] Error:', err)
-      return NextResponse.json({ error: String(err) }, { status: 500 })
+      return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
     }
   }
 })

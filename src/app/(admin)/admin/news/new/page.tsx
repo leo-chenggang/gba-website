@@ -113,7 +113,7 @@ export default function NewNewsPage() {
         setSaving(false)
       }
     } catch (err) {
-      alert('保存失败：' + String(err))
+      alert('保存失败，请重试')
       setSaving(false)
     }
   }

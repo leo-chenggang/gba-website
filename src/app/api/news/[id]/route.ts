@@ -80,7 +80,7 @@ export const PUT = withRouteHandler({
       })
       return NextResponse.json(article)
     } catch (err) {
-      return NextResponse.json({ error: String(err) }, { status: 500 })
+      return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
     }
   }
 })
@@ -97,7 +97,7 @@ export const DELETE = withRouteHandler({
       await prisma.newsArticle.update({ where: { id }, data: { isActive: false } })
       return NextResponse.json({ success: true })
     } catch (err) {
-      return NextResponse.json({ error: String(err) }, { status: 500 })
+      return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
     }
   }
 })
