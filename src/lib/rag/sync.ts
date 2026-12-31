@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client'
 import prisma from '@/lib/prisma'
 import { validateBundle, type BundleCheckResult } from '@/lib/guardrail/ddi-checker'
 
@@ -94,10 +95,11 @@ function citationFor(df: Record<string, unknown>): string {
 }
 
 // 同步单个 DrugFamily → 12 片 KnowledgeChunk（6 模块 × 2 角色）
-export async function syncDrugFamilyKnowledgeChunks(drugFamilyId: number): Promise<number> {
-  const df = await prisma.drugFamily.findUnique({ where: { id: drugFamilyId } })
+export async function syncDrugFamilyKnowledgeChunks(drugFamilyId: number, tx?: Prisma.TransactionClient): Promise<number> {
+  const db = tx ?? prisma
+  const df = await db.drugFamily.findUnique({ where: { id: drugFamilyId } })
   if (!df || !df.isActive) {
-    await prisma.knowledgeChunk.updateMany({ where: { drugFamilyId }, data: { isActive: false } })
+    await db.knowledgeChunk.updateMany({ where: { drugFamilyId }, data: { isActive: false } })
     return 0
   }
   const baseKeywords = buildKeywords(df as Record<string, unknown>)
@@ -121,7 +123,7 @@ export async function syncDrugFamilyKnowledgeChunks(drugFamilyId: number): Promi
         reviewStatus: df.hkRegNoStatus === 'FROZEN' ? 'VERIFIED' : 'PENDING_REVIEW',
         isActive: true,
       }
-      await prisma.knowledgeChunk.upsert({ where: { sourceKey }, update: data, create: data })
+      await db.knowledgeChunk.upsert({ where: { sourceKey }, update: data, create: data })
       count++
     }
   }
@@ -129,10 +131,11 @@ export async function syncDrugFamilyKnowledgeChunks(drugFamilyId: number): Promi
 }
 
 // 同步单个 RightsSku → 1 片 sku_overview 切片（下架即 isActive=false）
-export async function syncSkuKnowledgeChunks(skuId: number): Promise<number> {
-  const sku = await prisma.rightsSku.findUnique({ where: { id: skuId }, include: { drugFamily: true } })
+export async function syncSkuKnowledgeChunks(skuId: number, tx?: Prisma.TransactionClient): Promise<number> {
+  const db = tx ?? prisma
+  const sku = await db.rightsSku.findUnique({ where: { id: skuId }, include: { drugFamily: true } })
   if (!sku || !sku.isActive) {
-    await prisma.knowledgeChunk.updateMany({ where: { skuId }, data: { isActive: false } })
+    await db.knowledgeChunk.updateMany({ where: { skuId }, data: { isActive: false } })
     return 0
   }
   const df = sku.drugFamily
@@ -159,7 +162,7 @@ export async function syncSkuKnowledgeChunks(skuId: number): Promise<number> {
     reviewStatus: 'VERIFIED',
     isActive: true,
   }
-  await prisma.knowledgeChunk.upsert({ where: { sourceKey }, update: data, create: data })
+  await db.knowledgeChunk.upsert({ where: { sourceKey }, update: data, create: data })
   return 1
 }
 

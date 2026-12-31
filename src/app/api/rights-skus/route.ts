@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import prisma from '@/lib/prisma'
+import prisma, { withTransaction } from '@/lib/prisma'
 import { syncSkuKnowledgeChunks, validateSkuBundle } from '@/lib/rag/sync'
 import { withRouteHandler } from '@/lib/api-handler'
 
@@ -14,7 +14,6 @@ export async function GET() {
 export const POST = withRouteHandler({
   auth: { mode: 'admin' },
   handler: async ({ req }) => {
-  try {
     const b = await req.json()
     if (!b.code) return NextResponse.json({ error: 'SKU 编码为必填项' }, { status: 400 })
     if (!b.drugFamilyId) return NextResponse.json({ error: '药品家族为必填项' }, { status: 400 })
@@ -26,23 +25,22 @@ export const POST = withRouteHandler({
       return NextResponse.json({ error: '检测到高危临床冲突，禁止上架', conflictRules: bundle.conflictRules.map((r) => ({ ruleCode: r.ruleCode, riskLevel: r.riskLevel, mechanism: r.mechanism, suggestedAction: r.suggestedAction })), requireOverride: true }, { status: 409 })
     }
 
-    const row = await prisma.rightsSku.create({
-      data: {
-        code: b.code, drugFamilyId: Number(b.drugFamilyId), dosage: b.dosage,
-        period: b.period, tier: b.tier, drugCount: b.drugCount, supplement: b.supplement,
-        otc: b.otc, hasEr1: b.hasEr1 ?? false, price: Number(b.price) || 0,
-        b2bTag: b.b2bTag, sortOrder: b.sortOrder ?? 0,
-        imageDisplayMode: b.imageDisplayMode || 'AUTO_COLLAGE', customCoverUrl: b.customCoverUrl,
-        customBannerUrl: b.customBannerUrl, appendItemGallery: b.appendItemGallery ?? true,
-        collageItemOrder: b.collageItemOrder,
-        bundledItemsJson: b.bundledItemsJson, altReplaceSkuId: b.altReplaceSkuId, ddiWarningLevel: b.ddiWarningLevel,
-      },
+    const row = await withTransaction(async (tx) => {
+      const created = await tx.rightsSku.create({
+        data: {
+          code: b.code, drugFamilyId: Number(b.drugFamilyId), dosage: b.dosage,
+          period: b.period, tier: b.tier, drugCount: b.drugCount, supplement: b.supplement,
+          otc: b.otc, hasEr1: b.hasEr1 ?? false, price: Number(b.price) || 0,
+          b2bTag: b.b2bTag, sortOrder: b.sortOrder ?? 0,
+          imageDisplayMode: b.imageDisplayMode || 'AUTO_COLLAGE', customCoverUrl: b.customCoverUrl,
+          customBannerUrl: b.customBannerUrl, appendItemGallery: b.appendItemGallery ?? true,
+          collageItemOrder: b.collageItemOrder,
+          bundledItemsJson: b.bundledItemsJson, altReplaceSkuId: b.altReplaceSkuId, ddiWarningLevel: b.ddiWarningLevel,
+        },
+      })
+      await syncSkuKnowledgeChunks(created.id, tx) // 热同步权益包切片（同一事务）
+      return created
     })
-    await syncSkuKnowledgeChunks(row.id) // 热同步权益包切片
     return NextResponse.json(row, { status: 201 })
-  } catch (err) {
-    console.error('[POST /api/rights-skus]', err)
-    return NextResponse.json({ error: '服务器内部错误，请稍后重试' }, { status: 500 })
-  }
   },
 })
