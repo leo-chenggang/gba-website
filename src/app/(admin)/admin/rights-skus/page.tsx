@@ -87,6 +87,14 @@ export default function RightsSkusPage() {
     } catch { alert('网络错误') } finally { setEditSaving(false) }
   }
 
+  const handleClone = async (id: number) => {
+    try {
+      const res = await fetch(`/api/rights-skus/${id}/clone`, { method: 'POST' })
+      if (!res.ok) { const d = await res.json().catch(() => ({})); alert(d.error || '克隆失败') }
+      else load()
+    } catch { alert('克隆失败') }
+  }
+
   const handleDelete = async (id: number) => {
     if (!confirm('确定删除该 SKU？')) return
     try {
@@ -230,6 +238,7 @@ export default function RightsSkusPage() {
                 <div className="text-sm font-bold text-clinical-teal w-20 text-right flex-shrink-0">¥{s.price.toLocaleString()}</div>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <button onClick={() => { setEditId(s.id); setEditForm({ ...s }) }} className="px-3 py-1.5 text-xs font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy/5 transition-colors">编辑</button>
+                  <button onClick={() => handleClone(s.id)} className="px-3 py-1.5 text-xs font-medium text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">克隆</button>
                   <button onClick={() => handleDelete(s.id)} className="px-3 py-1.5 text-xs font-medium text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-colors">删除</button>
                 </div>
               </div>
