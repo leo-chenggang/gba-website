@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import prisma from '@/lib/prisma'
+import { SITE_URL } from '@/lib/config/site'
 import AppointmentForm from '@/components/frontend/AppointmentForm'
 import PartnerProcurementForm from '@/components/frontend/PartnerProcurementForm'
 import {
@@ -46,7 +47,7 @@ const clinicSchema = {
     addressRegion: '上環',
     addressCountry: 'HK',
   },
-  url: 'https://gbals.hk/medical-aesthetics',
+  url: `${SITE_URL}/medical-aesthetics`,
   telephone: '+852',
   makesOffer: [],
 }

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma, { withTransaction } from '@/lib/prisma'
 import { syncDrugFamilyKnowledgeChunks } from '@/lib/rag/sync'
 import { withRouteHandler } from '@/lib/api-handler'
+import { writeAdminAuditLog } from '@/lib/audit-log'
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -12,7 +13,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
 
 export const PUT = withRouteHandler({
   auth: { mode: 'admin' },
-  handler: async ({ req, params }) => {
+  handler: async ({ req, params, auth, requestId }) => {
     const { id } = params
     const b = await req.json()
     const row = await withTransaction(async (tx) => {
@@ -37,17 +38,32 @@ export const PUT = withRouteHandler({
       await syncDrugFamilyKnowledgeChunks(Number(id), tx) // 热同步知识切片（同一事务）
       return updated
     })
+    await writeAdminAuditLog({
+      requestId,
+      auth,
+      action: 'UPDATE',
+      resourceType: 'DrugFamily',
+      resourceId: row.id,
+      afterJson: JSON.stringify({ id: row.id, slug: row.slug, genericName: row.genericName, hkBrandName: row.hkBrandName, isActive: row.isActive }),
+    })
     return NextResponse.json(row)
   },
 })
 
 export const DELETE = withRouteHandler({
   auth: { mode: 'admin' },
-  handler: async ({ params }) => {
+  handler: async ({ params, auth, requestId }) => {
     const { id } = params
     await withTransaction(async (tx) => {
       await tx.drugFamily.delete({ where: { id: Number(id) } })
       await syncDrugFamilyKnowledgeChunks(Number(id), tx) // 下架切片（findUnique 返回 null → isActive=false）
+    })
+    await writeAdminAuditLog({
+      requestId,
+      auth,
+      action: 'DELETE',
+      resourceType: 'DrugFamily',
+      resourceId: id,
     })
     return NextResponse.json({ ok: true })
   },

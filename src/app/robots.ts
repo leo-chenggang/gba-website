@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { SITE_LINKS } from "@/lib/config/site"
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -18,6 +19,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/", "/login/"],
       },
     ],
-    sitemap: "https://www.gbals.hk/sitemap.xml",
+    sitemap: SITE_LINKS.sitemap,
   }
 }

@@ -2,10 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma, { withTransaction } from '@/lib/prisma'
 import { syncSkuKnowledgeChunks, validateSkuBundle } from '@/lib/rag/sync'
 import { withRouteHandler } from '@/lib/api-handler'
+import { writeAdminAuditLog } from '@/lib/audit-log'
 
 export const PUT = withRouteHandler({
   auth: { mode: 'admin' },
-  handler: async ({ req, params }) => {
+  handler: async ({ req, params, auth, requestId }) => {
     const { id } = params
     const b = await req.json()
     // 保存前 DDI 冲突校验（命中 block_bundle 且无 overrideReason → 409 拦截）
@@ -31,17 +32,32 @@ export const PUT = withRouteHandler({
       await syncSkuKnowledgeChunks(updated.id, tx) // 热同步权益包切片（同一事务，isActive=false 即下架隐身）
       return updated
     })
+    await writeAdminAuditLog({
+      requestId,
+      auth,
+      action: 'UPDATE',
+      resourceType: 'RightsSku',
+      resourceId: row.id,
+      afterJson: JSON.stringify({ id: row.id, code: row.code, drugFamilyId: row.drugFamilyId, tier: row.tier, price: row.price, isActive: row.isActive }),
+    })
     return NextResponse.json(row)
   },
 })
 
 export const DELETE = withRouteHandler({
   auth: { mode: 'admin' },
-  handler: async ({ params }) => {
+  handler: async ({ params, auth, requestId }) => {
     const { id } = params
     await withTransaction(async (tx) => {
       await tx.rightsSku.delete({ where: { id: Number(id) } })
       await syncSkuKnowledgeChunks(Number(id), tx) // 下架切片（findUnique 返回 null → isActive=false）
+    })
+    await writeAdminAuditLog({
+      requestId,
+      auth,
+      action: 'DELETE',
+      resourceType: 'RightsSku',
+      resourceId: id,
     })
     return NextResponse.json({ ok: true })
   },

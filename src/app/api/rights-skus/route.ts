@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma, { withTransaction } from '@/lib/prisma'
 import { syncSkuKnowledgeChunks, validateSkuBundle } from '@/lib/rag/sync'
 import { withRouteHandler } from '@/lib/api-handler'
+import { writeAdminAuditLog } from '@/lib/audit-log'
 
 export async function GET() {
   const list = await prisma.rightsSku.findMany({
@@ -13,7 +14,7 @@ export async function GET() {
 
 export const POST = withRouteHandler({
   auth: { mode: 'admin' },
-  handler: async ({ req }) => {
+  handler: async ({ req, auth, requestId }) => {
     const b = await req.json()
     if (!b.code) return NextResponse.json({ error: 'SKU 编码为必填项' }, { status: 400 })
     if (!b.drugFamilyId) return NextResponse.json({ error: '药品家族为必填项' }, { status: 400 })
@@ -40,6 +41,14 @@ export const POST = withRouteHandler({
       })
       await syncSkuKnowledgeChunks(created.id, tx) // 热同步权益包切片（同一事务）
       return created
+    })
+    await writeAdminAuditLog({
+      requestId,
+      auth,
+      action: 'CREATE',
+      resourceType: 'RightsSku',
+      resourceId: row.id,
+      afterJson: JSON.stringify({ id: row.id, code: row.code, drugFamilyId: row.drugFamilyId, tier: row.tier, price: row.price }),
     })
     return NextResponse.json(row, { status: 201 })
   },

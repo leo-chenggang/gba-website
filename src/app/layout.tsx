@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import "./globals.css"
 import VisitorTracker from "@/components/frontend/VisitorTracker"
+import { SITE_URL, SITE_LINKS, CONTACT_EMAIL } from "@/lib/config/site"
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.gbals.hk"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "港壹医 · 大湾区生命科技有限公司",
     template: "%s | 港壹医 · 大湾区生命科技有限公司",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://www.gbals.hk",
+    canonical: SITE_URL,
   },
 }
 
@@ -38,24 +39,24 @@ const organizationSchema = {
   "@type": "MedicalOrganization",
   "name": "大湾区生命科技有限公司",
   "alternateName": "港壹医 · 大湾区生命科技",
-  "url": "https://www.gbals.hk",
-  "logo": "https://www.gbals.hk/uploads/logo/de20d785-8f82-49b8-8874-4e9a785d4bee.png",
+  "url": SITE_URL,
+  "logo": SITE_LINKS.logo,
   "description": "連接粵港澳大灣區優質醫療資源，提供跨境遠程問診、香港原產地藥品配送、健康管理的一站式醫療服務平台。",
   "medicalSpecialty": "CrossBorderHealthcare",
   "areaServed": ["Hong Kong", "Guangdong", "Greater Bay Area"],
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer service",
-    "email": "contact@gbals.hk",
+    "email": CONTACT_EMAIL,
   },
-  "sameAs": ["https://www.gbals.hk", "https://www.gbapharmacy.com"],
+  "sameAs": [SITE_URL, SITE_LINKS.pharmacy],
 }
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "港壹医 · 大湾区生命科技有限公司",
-  "url": "https://www.gbals.hk",
+  "url": SITE_URL,
   "inLanguage": "zh-HK",
 }
 

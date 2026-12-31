@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma, { withTransaction } from '@/lib/prisma'
 import { syncDrugFamilyKnowledgeChunks } from '@/lib/rag/sync'
 import { withRouteHandler } from '@/lib/api-handler'
+import { writeAdminAuditLog } from '@/lib/audit-log'
 
 export async function GET() {
   const list = await prisma.drugFamily.findMany({
@@ -13,7 +14,7 @@ export async function GET() {
 
 export const POST = withRouteHandler({
   auth: { mode: 'admin' },
-  handler: async ({ req }) => {
+  handler: async ({ req, auth, requestId }) => {
     const b = await req.json()
     if (!b.slug) return NextResponse.json({ error: 'slug 为必填项' }, { status: 400 })
     if (!b.genericName) return NextResponse.json({ error: '内地通用名为必填项' }, { status: 400 })
@@ -38,6 +39,14 @@ export const POST = withRouteHandler({
       })
       await syncDrugFamilyKnowledgeChunks(created.id, tx) // 热同步知识切片（同一事务，失败回滚）
       return created
+    })
+    await writeAdminAuditLog({
+      requestId,
+      auth,
+      action: 'CREATE',
+      resourceType: 'DrugFamily',
+      resourceId: row.id,
+      afterJson: JSON.stringify({ id: row.id, slug: row.slug, genericName: row.genericName, hkBrandName: row.hkBrandName }),
     })
     return NextResponse.json(row, { status: 201 })
   },
