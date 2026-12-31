@@ -51,13 +51,16 @@ export const DELETE = withRouteHandler({
   handler: async ({ params, auth, requestId }) => {
     const { id } = params
     await withTransaction(async (tx) => {
-      await tx.rightsSku.delete({ where: { id: Number(id) } })
-      await syncSkuKnowledgeChunks(Number(id), tx) // 下架切片（findUnique 返回 null → isActive=false）
+      await tx.rightsSku.update({
+        where: { id: Number(id) },
+        data: { deletedAt: new Date(), isActive: false, workflowStatus: 'ARCHIVED' },
+      })
+      await syncSkuKnowledgeChunks(Number(id), tx) // isActive=false → 下架切片
     })
     await writeAdminAuditLog({
       requestId,
       auth,
-      action: 'DELETE',
+      action: 'SOFT_DELETE',
       resourceType: 'RightsSku',
       resourceId: id,
     })

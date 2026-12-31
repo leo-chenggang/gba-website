@@ -7,6 +7,7 @@ import { revalidateFor } from '@/lib/cache'
 
 export async function GET() {
   const list = await prisma.drugFamily.findMany({
+    where: { deletedAt: null },
     orderBy: { sortOrder: 'asc' },
     include: { _count: { select: { skus: true } } },
   })

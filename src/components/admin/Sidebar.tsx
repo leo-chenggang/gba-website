@@ -7,7 +7,7 @@ import {
   LayoutDashboard, Home, Building2, Stethoscope, Package, Users,
   Newspaper, Handshake, Pill, Table, Link2, Search,
   Image as ImageIcon, ShieldCheck, Globe, Settings, LogOut, BarChart3, Share2,
-  Sparkles, ClipboardList, Network, Inbox, ChevronDown, ShieldAlert, Play,
+  Sparkles, ClipboardList, Network, Inbox, ChevronDown, ShieldAlert, Play, ScrollText, Trash2,
 } from 'lucide-react'
 
 const navGroups = [
@@ -43,6 +43,8 @@ const navGroups = [
       { label: '媒体库',   href: '/admin/media',    icon: ImageIcon },
       { label: '合规模块', href: '/admin/compliance', icon: ShieldCheck },
       { label: '相关网站', href: '/admin/related-sites', icon: Globe },
+      { label: '操作审计', href: '/admin/audit-logs', icon: ScrollText },
+      { label: '回收站', href: '/admin/trash', icon: Trash2 },
       { label: '全局设置', href: '/admin/settings', icon: Settings },
     ],
   },

@@ -7,6 +7,7 @@ import { revalidateFor } from '@/lib/cache'
 
 export async function GET() {
   const list = await prisma.rightsSku.findMany({
+    where: { deletedAt: null },
     orderBy: [{ drugFamilyId: 'asc' }, { price: 'asc' }],
     include: { drugFamily: { select: { id: true, hkBrandName: true, genericName: true, diseaseCategory: true } } },
   })
