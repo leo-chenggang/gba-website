@@ -41,7 +41,7 @@ function PharmacistShell({ children }: { children: React.ReactNode }) {
             <Link
               key={n.href}
               href={n.href}
-              className={`flex items-center gap-2.5 px-5 py-2.5 text-sm transition-colors ${n.active ? 'bg-[#059669]/30 text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}
+              className={`flex items-center gap-2.5 px-5 py-2.5 text-sm transition-colors ${n.active ? 'bg-pharmacist-accent/30 text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}
             >
               <n.icon className="w-4 h-4" />
               {n.label}

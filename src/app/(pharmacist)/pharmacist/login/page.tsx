@@ -40,7 +40,7 @@ export default function PharmacistLoginPage() {
       <div className="w-full max-w-sm">
         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
           <div className="flex items-center justify-center gap-2 mb-6">
-            <ShieldCheck className="w-8 h-8 text-[#059669]" />
+            <ShieldCheck className="w-8 h-8 text-pharmacist-accent" />
             <h1 className="text-xl font-bold text-[#0F172A]">药剂师工作台</h1>
           </div>
           <form onSubmit={submit} className="space-y-4">
@@ -52,7 +52,7 @@ export default function PharmacistLoginPage() {
                 type="email"
                 required
                 placeholder="pharmacist@gbals.hk"
-                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#059669]/50 focus:ring-2 focus:ring-[#059669]/10"
+                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-pharmacist-accent/50 focus:ring-2 focus:ring-pharmacist-accent/10"
               />
             </div>
             <div>
@@ -63,14 +63,14 @@ export default function PharmacistLoginPage() {
                 type="password"
                 required
                 placeholder="••••••••"
-                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#059669]/50 focus:ring-2 focus:ring-[#059669]/10"
+                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-pharmacist-accent/50 focus:ring-2 focus:ring-pharmacist-accent/10"
               />
             </div>
             {error && <p className="text-sm text-[#DC2626]">{error}</p>}
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 bg-[#059669] text-white font-semibold rounded-xl hover:bg-[#047857] transition-colors disabled:opacity-50"
+              className="w-full py-2.5 bg-pharmacist-accent text-white font-semibold rounded-xl hover:bg-[#047857] transition-colors disabled:opacity-50"
             >
               {loading ? '登录中…' : '登录'}
             </button>

@@ -285,7 +285,7 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
                           <span className="text-xs font-semibold text-[#0F172A]">{r.ruleCode}</span>
                         </div>
                         <p className="text-xs text-gray-600 leading-relaxed">{r.clinicalMechanism}</p>
-                        {r.suggestedAction && <p className="text-xs text-[#059669] mt-1">建议：{r.suggestedAction}</p>}
+                        {r.suggestedAction && <p className="text-xs text-status-success mt-1">建议：{r.suggestedAction}</p>}
                         {r.sourceRef && <p className="text-[10px] text-gray-400 mt-1">来源：{r.sourceRef}</p>}
                       </div>
                     )
@@ -323,7 +323,7 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
               <div>
                 <p className="font-bold text-brand-navy mb-1">关键监测指标与随访建议</p>
                 <p className="whitespace-pre-wrap">{selected.adverse || '—'}</p>
-                {selected.dindNotes && <p className="text-[#059669] mt-1">DIND：{selected.dindNotes}</p>}
+                {selected.dindNotes && <p className="text-status-success mt-1">DIND：{selected.dindNotes}</p>}
               </div>
               <div>
                 <p className="font-bold text-brand-navy mb-1">官方文献来源</p>
@@ -350,7 +350,7 @@ export default function DoctorWorkbench({ drugs, ddiRules }: { drugs: Drug[]; dd
               将把当前药品「{selected.hkBrandName}」的学术上下文同步至香港注册药剂师工作台，预计 10 分钟内出具专业意见。
             </p>
             {ticketResult ? (
-              <div className="bg-[#ECFDF5] border border-[#059669]/20 rounded-xl p-4 text-sm text-[#059669]">{ticketResult}</div>
+              <div className="bg-[#ECFDF5] border border-status-success/20 rounded-xl p-4 text-sm text-status-success">{ticketResult}</div>
             ) : (
               <button
                 onClick={submitTicket}

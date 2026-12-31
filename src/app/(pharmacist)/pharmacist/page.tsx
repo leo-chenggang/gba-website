@@ -91,7 +91,7 @@ export default async function PharmacistPage({
                     {t.slaDueAt ? new Date(t.slaDueAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'}
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <Link href={`/pharmacist/tickets/${t.ticketNo}`} className="text-xs font-semibold text-[#059669] hover:underline">
+                    <Link href={`/pharmacist/tickets/${t.ticketNo}`} className="text-xs font-semibold text-pharmacist-accent hover:underline">
                       查看详情 →
                     </Link>
                   </td>

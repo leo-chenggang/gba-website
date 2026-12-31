@@ -146,7 +146,7 @@ export default function PharmacistTicketDetail({
         <div className="space-y-4">
           <div className="bg-white rounded-xl border border-gray-200 p-4">
             <h3 className="text-sm font-bold text-[#0F172A] mb-3 flex items-center gap-1.5">
-              <UserRound className="w-4 h-4 text-[#059669]" /> 来源信息
+              <UserRound className="w-4 h-4 text-pharmacist-accent" /> 来源信息
             </h3>
             {ticket.conversationMode === 'doctor' ? (
               <div className="text-sm text-gray-600 space-y-1">
@@ -206,9 +206,9 @@ export default function PharmacistTicketDetail({
         {/* 中：审核签发 */}
         <div className="bg-white rounded-xl border border-gray-200 p-5 flex flex-col">
           <h3 className="text-sm font-bold text-[#0F172A] mb-3 flex items-center gap-1.5">
-            <Stethoscope className="w-4 h-4 text-[#059669]" /> AI 参考草拟
+            <Stethoscope className="w-4 h-4 text-pharmacist-accent" /> AI 参考草拟
           </h3>
-          <div className="bg-[#F0FDF4] border border-[#059669]/20 rounded-lg p-3 text-sm text-gray-700 whitespace-pre-wrap mb-4">
+          <div className="bg-[#F0FDF4] border border-pharmacist-accent/20 rounded-lg p-3 text-sm text-gray-700 whitespace-pre-wrap mb-4">
             {aiDraft}
           </div>
 
@@ -219,7 +219,7 @@ export default function PharmacistTicketDetail({
             disabled={isResolved}
             rows={8}
             placeholder="请输入专业药事意见：审核结论、联用建议、监测指标、随访要点等"
-            className="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#059669]/50 focus:ring-2 focus:ring-[#059669]/10 disabled:bg-gray-50 disabled:text-gray-400"
+            className="w-full p-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-pharmacist-accent/50 focus:ring-2 focus:ring-pharmacist-accent/10 disabled:bg-gray-50 disabled:text-gray-400"
           />
 
           <div className="mt-4 flex gap-2">
@@ -227,7 +227,7 @@ export default function PharmacistTicketDetail({
               <button
                 onClick={() => patch('claim')}
                 disabled={busy}
-                className="flex-1 py-2.5 bg-[#059669] text-white font-semibold rounded-xl hover:bg-[#047857] transition-colors disabled:opacity-50"
+                className="flex-1 py-2.5 bg-pharmacist-accent text-white font-semibold rounded-xl hover:bg-[#047857] transition-colors disabled:opacity-50"
               >
                 接单
               </button>
@@ -237,7 +237,7 @@ export default function PharmacistTicketDetail({
                 <button
                   onClick={() => patch('resolve', { pharmacistFinalNote: note, pushedSkuIds: pushedIds })}
                   disabled={busy || !note.trim()}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-[#059669] text-white font-semibold rounded-xl hover:bg-[#047857] transition-colors disabled:opacity-50"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-pharmacist-accent text-white font-semibold rounded-xl hover:bg-[#047857] transition-colors disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-4 h-4" /> 签发
                 </button>
@@ -261,7 +261,7 @@ export default function PharmacistTicketDetail({
         {/* 右：推送商品 */}
         <div className="bg-white rounded-xl border border-gray-200 p-4 flex flex-col">
           <h3 className="text-sm font-bold text-[#0F172A] mb-3 flex items-center gap-1.5">
-            <Package className="w-4 h-4 text-[#059669]" /> 带归属推送商品
+            <Package className="w-4 h-4 text-pharmacist-accent" /> 带归属推送商品
           </h3>
           <p className="text-xs text-gray-400 mb-3">勾选权益包，签发后带 org_code 归属推送至对应 C 端</p>
           <div className="flex-1 space-y-1.5 max-h-[50vh] overflow-y-auto">
@@ -272,7 +272,7 @@ export default function PharmacistTicketDetail({
                 <label
                   key={c.id}
                   className={`flex items-center gap-2.5 p-2.5 rounded-lg border cursor-pointer transition-colors ${
-                    pushedIds.includes(c.id) ? 'border-[#059669] bg-[#F0FDF4]' : 'border-gray-100 hover:bg-gray-50'
+                    pushedIds.includes(c.id) ? 'border-pharmacist-accent bg-[#F0FDF4]' : 'border-gray-100 hover:bg-gray-50'
                   } ${isResolved ? 'opacity-50 pointer-events-none' : ''}`}
                 >
                   <input
@@ -280,7 +280,7 @@ export default function PharmacistTicketDetail({
                     checked={pushedIds.includes(c.id)}
                     onChange={() => togglePush(c.id)}
                     disabled={isResolved}
-                    className="accent-[#059669]"
+                    className="accent-pharmacist-accent"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold text-gray-700 truncate flex items-center gap-1.5">
