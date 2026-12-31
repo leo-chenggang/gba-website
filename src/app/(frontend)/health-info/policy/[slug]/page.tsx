@@ -1,9 +1,36 @@
 export const revalidate = 600
 
+import type { Metadata } from 'next'
 import prisma from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import { escapeTextToBrHtml } from '@/lib/sanitize'
 import NewsCategoryTabs from '@/components/frontend/NewsCategoryTabs'
+import { buildAlternates, excerpt } from '@/lib/seo/metadata'
+
+// 06 §一：动态 generateMetadata + canonical/hreflang
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const article = await prisma.newsArticle.findUnique({
+    where: { slug },
+    select: { title: true, summary: true, coverImageUrl: true, publishedAt: true, published: true },
+  })
+  if (!article || !article.published) {
+    return { title: '跨境医疗政策解读 | 港壹医' }
+  }
+  const desc = excerpt(article.summary, 150)
+  return {
+    title: `${article.title} | 跨境医疗政策解读`,
+    description: desc,
+    alternates: buildAlternates(`/health-info/policy/${slug}`),
+    openGraph: {
+      title: `${article.title} | 跨境医疗政策解读`,
+      description: desc,
+      type: 'article',
+      publishedTime: article.publishedAt?.toISOString(),
+      images: article.coverImageUrl ? [article.coverImageUrl] : undefined,
+    },
+  }
+}
 
 export default async function NewsDetailPage({
   params,

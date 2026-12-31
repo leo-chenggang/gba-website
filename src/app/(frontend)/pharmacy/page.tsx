@@ -1,10 +1,18 @@
 export const revalidate = 300
 
+import type { Metadata } from 'next'
 import prisma from '@/lib/prisma'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Pill } from 'lucide-react'
 import PageBanner from '@/components/frontend/PageBanner'
+import { buildAlternates } from '@/lib/seo/metadata'
+
+// 06 §一：静态 metadata + canonical/hreflang
+export const metadata: Metadata = {
+  title: '港版药品与健康中心 - 两地药名对照与查询',
+  alternates: buildAlternates('/pharmacy'),
+}
 
 export default async function PharmacyPage() {
   const products = await prisma.drugProduct.findMany({

@@ -1,5 +1,6 @@
 export const revalidate = 300
 
+import type { Metadata } from 'next'
 import prisma from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import { cookies } from 'next/headers'
@@ -7,6 +8,32 @@ import { publishScheduledArticles } from '@/lib/publishScheduled'
 import RichArticleReader from '@/components/frontend/RichArticleReader'
 import { parseBlocks, estimateReadingMinutes, type ContentBlock } from '@/lib/contentBlocks'
 import type { PackageRef } from '@/components/frontend/RichBlockRenderer'
+import { buildAlternates, excerpt } from '@/lib/seo/metadata'
+
+// 06 §一：动态 generateMetadata + canonical/hreflang
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const article = await prisma.newsArticle.findUnique({
+    where: { slug },
+    select: { title: true, summary: true, coverImageUrl: true, publishedAt: true, published: true, isActive: true },
+  })
+  if (!article || !article.published || !article.isActive) {
+    return { title: '健康资讯 | 港壹医' }
+  }
+  const desc = excerpt(article.summary, 150)
+  return {
+    title: `${article.title} | 港壹医健康资讯`,
+    description: desc,
+    alternates: buildAlternates(`/health-info/news/${slug}`),
+    openGraph: {
+      title: `${article.title} | 港壹医健康资讯`,
+      description: desc,
+      type: 'article',
+      publishedTime: article.publishedAt?.toISOString(),
+      images: article.coverImageUrl ? [article.coverImageUrl] : undefined,
+    },
+  }
+}
 
 export default async function NewsDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params

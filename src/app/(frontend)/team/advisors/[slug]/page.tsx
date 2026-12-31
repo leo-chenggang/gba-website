@@ -1,9 +1,34 @@
 export const revalidate = 600
 
+import type { Metadata } from 'next'
 import prisma from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import TeamTabs from '@/components/frontend/TeamTabs'
 import AboutTabs from '@/components/frontend/AboutTabs'
+import { buildAlternates, excerpt } from '@/lib/seo/metadata'
+
+// 06 §一：动态 generateMetadata + canonical/hreflang
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const member = await prisma.teamMember.findUnique({
+    where: { slug },
+    select: { name: true, title: true, bio: true, photoUrl: true },
+  })
+  if (!member) {
+    return { title: '专家团队 | 港壹医' }
+  }
+  const desc = excerpt(member.bio, 150)
+  return {
+    title: `${member.name} - ${member.title} | 港壹医专家团队`,
+    description: desc,
+    alternates: buildAlternates(`/team/advisors/${slug}`),
+    openGraph: {
+      title: `${member.name} - ${member.title} | 港壹医专家团队`,
+      description: desc,
+      images: member.photoUrl ? [member.photoUrl] : undefined,
+    },
+  }
+}
 
 export default async function TeamDetailPage({
   params,

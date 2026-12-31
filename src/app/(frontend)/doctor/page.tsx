@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import prisma from '@/lib/prisma'
 import DoctorWorkbench from '@/components/doctor/DoctorWorkbench'
+import { buildAlternates } from '@/lib/seo/metadata'
 
 export const metadata: Metadata = {
-  title: '医生学术协作 · 港壹医',
-  description: '香港注册药品学术参考与药剂师协作工作台（仅供医疗专业人士）',
+  title: '内地医生学术协作平台 | 港壹医',
+  description: '本平台仅面向医疗专业人士，提供学术检索与协作参考，不构成诊疗建议。',
+  alternates: buildAlternates('/doctor'),
 }
 
 export const dynamic = 'force-dynamic'

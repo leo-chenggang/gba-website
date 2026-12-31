@@ -1,7 +1,15 @@
 export const revalidate = 600
 
+import type { Metadata } from 'next'
 import prisma from '@/lib/prisma'
 import PageBanner from '@/components/frontend/PageBanner'
+import { buildAlternates } from '@/lib/seo/metadata'
+
+// 06 §一：静态 metadata + canonical/hreflang
+export const metadata: Metadata = {
+  title: '处方药与营养素配对指南 | 港壹医',
+  alternates: buildAlternates('/pairings'),
+}
 
 interface Pairing {
   id: number
