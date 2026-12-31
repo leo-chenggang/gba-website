@@ -2,12 +2,28 @@ import type { Metadata } from "next"
 import "./globals.css"
 import VisitorTracker from "@/components/frontend/VisitorTracker"
 import { SITE_URL, SITE_LINKS, CONTACT_EMAIL } from "@/lib/config/site"
+import { cookies } from "next/headers"
+import { resolveSession } from "@/lib/gate/auth-server"
+import { formatCoBrandTitle } from "@/lib/cobrand"
 
-export const metadata: Metadata = {
+// P3_02 触点9：动态 title 联名（读机构码会话 → 机构名 × 双背书 ｜ 港壹医；爬虫无会话回退双背书）
+export async function generateMetadata(): Promise<Metadata> {
+  const siteTitle = "港壹医 · 大湾区生命科技有限公司"
+  let coBrandTitle: string | null = null
+  try {
+    const pgCookieName = process.env.NODE_ENV === "production" ? "__Host-gbals_pg" : "gbals_pg_dev"
+    const pgToken = (await cookies()).get(pgCookieName)?.value
+    if (pgToken) {
+      const session = await resolveSession(pgToken)
+      if (session?.coBrandEnabled && session.orgName) coBrandTitle = formatCoBrandTitle(session.orgName)
+    }
+  } catch { /* 忽略 metadata 读取异常，回退默认 title */ }
+  const defaultTitle = coBrandTitle || siteTitle
+  return {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "港壹医 · 大湾区生命科技有限公司",
-    template: "%s | 港壹医 · 大湾区生命科技有限公司",
+    default: defaultTitle,
+    template: `%s | ${defaultTitle}`,
   },
   description: "连接粤港澳大湾区优质医疗资源，提供香港医生跨境远程问诊、香港原产地药品配送、健康管理、内地药品香港注册上市辅导等一站式医疗服务。",
   keywords: "大湾区, 粤港澳, 跨境医疗, 远程问诊, 药品配送, 香港医生, 互联网医院, 健康管理, 大湾区生命科技, 港壹医",
@@ -32,6 +48,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: SITE_URL,
   },
+  }
 }
 
 const organizationSchema = {

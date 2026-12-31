@@ -28,7 +28,7 @@ export const POST = withRouteHandler({
     const result = await verifyInstitutionCode(body.institutionCode, body.deviceKey, body.publicKeyJwk ?? null)
 
     if (!result.ok) {
-      const status = result.errorCode === 'DEVICE_LIMIT_REACHED' ? 403 : 401
+      const status = 401
       const res = NextResponse.json(
         { ok: false, error: { code: result.errorCode, message: result.message } },
         { status }
@@ -46,7 +46,6 @@ export const POST = withRouteHandler({
           shortName: result.org?.shortName,
           coBrandEnabled: result.org?.coBrandEnabled,
           coBrandText: formatCoBrandText(orgName),
-          maxDevices: result.maxDevices,
           codeType: result.codeType,
         },
       },

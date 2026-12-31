@@ -15,15 +15,15 @@ import {
 // SQLite 无 FOR UPDATE：设备席位计数用 withTransaction 单写连接串行化
 // ════════════════════════════════════════════════════════════════
 
-const TTL_BY_TYPE: Record<string, { idleDays: number; absoluteDays: number; maxDevices: number }> = {
-  FORMAL_EMPLOYEE: { idleDays: 14, absoluteDays: 90, maxDevices: 2 },
-  FORMAL_CUSTOMER: { idleDays: 30, absoluteDays: 180, maxDevices: 2 },
-  TRIAL_TEMP: { idleDays: 1, absoluteDays: 7, maxDevices: 1 },
+const TTL_BY_TYPE: Record<string, { idleDays: number; absoluteDays: number }> = {
+  FORMAL_EMPLOYEE: { idleDays: 14, absoluteDays: 90 },
+  FORMAL_CUSTOMER: { idleDays: 30, absoluteDays: 180 },
+  TRIAL_TEMP: { idleDays: 1, absoluteDays: 7 },
 }
 
 export interface VerifyResult {
   ok: boolean
-  errorCode?: 'CODE_INVALID_OR_UNAVAILABLE' | 'DEVICE_LIMIT_REACHED'
+  errorCode?: 'CODE_INVALID_OR_UNAVAILABLE'
   message?: string
   org?: {
     id: string
@@ -33,7 +33,6 @@ export interface VerifyResult {
     coBrandRoleText: string | null
   }
   sessionToken?: string
-  maxDevices?: number
   codeType?: string
 }
 
@@ -68,9 +67,8 @@ export async function verifyInstitutionCode(
   if (code.maxTotalUses != null && code.usedCount >= code.maxTotalUses) return invalid()
 
   const ttl = TTL_BY_TYPE[code.codeType] ?? TTL_BY_TYPE.FORMAL_CUSTOMER
-  const maxDevices = code.singleDeviceLock ? 1 : code.maxActiveDevices
 
-  // 设备席位检查 + 幂等复用（同 deviceKeyHash 重复核验不占新名额）
+  // 幂等复用（同 deviceKeyHash 重复核验刷新会话，不重复建 session）
   const deviceKeyHash = hashSessionToken(deviceKey)
   const sessionToken = generateSessionToken()
   const sessionTokenHash = hashSessionToken(sessionToken)
@@ -92,17 +90,6 @@ export async function verifyInstitutionCode(
           data: { lastSeenAt: now, idleExpiresAt },
         })
         return
-      }
-
-      const activeCount = await tx.partnerDeviceSession.count({
-        where: {
-          accessCodeId: code.id,
-          revokedAt: null,
-          absoluteExpiresAt: { gt: now },
-        },
-      })
-      if (activeCount >= maxDevices) {
-        throw new DeviceLimitError()
       }
 
       await tx.partnerDeviceSession.create({
@@ -131,14 +118,6 @@ export async function verifyInstitutionCode(
       })
     })
   } catch (err) {
-    if (err instanceof DeviceLimitError) {
-      return {
-        ok: false,
-        errorCode: 'DEVICE_LIMIT_REACHED',
-        message: `当前机构码已超过最多 ${maxDevices} 台绑定设备限制`,
-        maxDevices,
-      }
-    }
     throw err
   }
 
@@ -152,12 +131,9 @@ export async function verifyInstitutionCode(
       coBrandRoleText: code.org.coBrandRoleText,
     },
     sessionToken,
-    maxDevices,
     codeType: code.codeType,
   }
 }
-
-class DeviceLimitError extends Error {}
 
 // 权威校验会话（第二层 Node 权威查库，绝不单独信任 cookie）
 export async function resolveSession(token: string): Promise<{

@@ -6,6 +6,8 @@ import { ChevronDown, Sparkles, Stethoscope } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useAiChat } from '@/context/AiChatContext'
 import { FestiveNavBanner } from '@/components/festivals/FestiveNavBanner'
+import { useCoBrand } from '@/components/gate/ModalSequencer'
+import { formatCoBrandText } from '@/lib/cobrand'
 
 interface NavChildLink {
   href: string
@@ -26,6 +28,7 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
   const [open, setOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const { openDrawer } = useAiChat()
+  const cobrand = useCoBrand()
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
@@ -36,6 +39,15 @@ export default function NavbarClient({ siteName, logoUrl, navLinks }: Props) {
             <img src={logoUrl || '/uploads/logo/gangyi-mark.svg'} alt={siteName} className="h-8 w-8 shrink-0" />
             <span className="text-base sm:text-lg font-bold text-[var(--brand-navy)] leading-tight whitespace-nowrap">{siteName}</span>
           </Link>
+
+          {/* P3_02 三方联名徽章（输入机构码后显示机构名 × 双背书） */}
+          {cobrand?.coBrandEnabled && cobrand.orgName && (
+            <div className="hidden xl:flex items-center gap-2 shrink min-w-0" title={formatCoBrandText(cobrand.orgName)}>
+              <span className="w-px h-5 bg-[#B39359]/50" />
+              <span className="text-sm font-semibold text-[var(--brand-navy)] whitespace-nowrap">{cobrand.orgName}</span>
+              <span className="text-xs text-gray-400 whitespace-nowrap truncate">× 大湾区香港医生协会 × 大湾区生命科技有限公司</span>
+            </div>
+          )}
 
           {/* Desktop nav（hover 下拉） */}
           <nav className="hidden lg:flex items-center gap-1">

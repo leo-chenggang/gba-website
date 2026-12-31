@@ -1,11 +1,24 @@
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
+import { cookies } from 'next/headers'
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { normalizeUrl } from '@/lib/url'
 import SocialLinks from './SocialLinks'
+import { resolveSession } from '@/lib/gate/auth-server'
+import { formatCoBrandText } from '@/lib/cobrand'
+import { isCny2027Active } from '@/lib/config/festivals'
 
 export default async function Footer() {
   const settings = await prisma.siteSettings.findFirst()
+
+  // P3_02 三方联名：读机构码会话 → 机构名（无会话则回退双背书）
+  const pgCookieName = process.env.NODE_ENV === 'production' ? '__Host-gbals_pg' : 'gbals_pg_dev'
+  const pgToken = (await cookies()).get(pgCookieName)?.value
+  let coBrandName: string | null = null
+  if (pgToken) {
+    const session = await resolveSession(pgToken)
+    if (session?.coBrandEnabled && session.orgName) coBrandName = session.orgName
+  }
   const siteName = settings?.siteName || '港壹医 · 大湾区生命科技有限公司'
   const sites = await prisma.relatedSite.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } })
   const socials = await prisma.socialLink.findMany({ where: { isActive: true }, orderBy: { sortOrder: 'asc' } })
@@ -137,11 +150,19 @@ export default async function Footer() {
           </div>
         )}
 
+        {/* P3_02 触点8：三方联名法务条 */}
+        <div className="mt-8 pt-6 border-t border-white/10 text-center">
+          <p className="text-sm text-gray-300">联合呈现：{formatCoBrandText(coBrandName)}</p>
+        </div>
+
         {/* 底層：版權 + 法律鏈接 */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
           <div className="flex flex-col gap-1">
             <span>© {new Date().getFullYear()} {siteName}. All rights reserved.</span>
             <span className="text-gray-600">本权益服务由港壹医 · 大湾区生命科技有限公司提供；药品由香港持牌药房凭香港注册医生处方与药剂师审核配发。</span>
+            {isCny2027Active() && (
+              <span className="text-[#D4AF37]">恭祝丁未羊年安康吉祥</span>
+            )}
           </div>
           <div className="flex gap-6">
             <Link href="/compliance/privacy-policy" className="hover:text-gray-300 transition-colors">
