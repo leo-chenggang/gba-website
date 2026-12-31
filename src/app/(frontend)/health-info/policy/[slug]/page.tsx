@@ -2,6 +2,7 @@ export const revalidate = 600
 
 import prisma from '@/lib/prisma'
 import { notFound } from 'next/navigation'
+import { escapeTextToBrHtml } from '@/lib/sanitize'
 import NewsCategoryTabs from '@/components/frontend/NewsCategoryTabs'
 
 export default async function NewsDetailPage({
@@ -50,7 +51,7 @@ export default async function NewsDetailPage({
           )}
           <div
             className="prose max-w-none text-gray-600 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: article.content.replace(/\n/g, '<br/>') }}
+            dangerouslySetInnerHTML={{ __html: escapeTextToBrHtml(article.content) }}
           />
         </article>
       </section>

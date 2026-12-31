@@ -1,7 +1,8 @@
 import { cookies } from 'next/headers'
 import jwt from 'jsonwebtoken'
+import { env } from '@/lib/env'
 
-const JWT_SECRET = process.env.PARTNER_JWT_SECRET || 'partner-jwt-secret-change-me'
+const JWT_SECRET = env.PARTNER_JWT_SECRET
 const SESSION_COOKIE = 'partner_session'
 const TOKEN_TTL = 60 * 60 * 24 * 7 // 7 天
 

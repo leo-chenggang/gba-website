@@ -1,12 +1,13 @@
 import { cookies } from 'next/headers'
 import jwt from 'jsonwebtoken'
+import { env } from '@/lib/env'
 
 // ════════════════════════════════════════════════════════════════
 // LC-ONE V4.0 香港药剂师会话鉴权（src/lib/pharmacist-auth.ts）
-// 复用现有 admin/partner JWT 范式，扩展 pharmacist 角色（7 天 HttpOnly Cookie）
+// 复用现有 admin/partner JWT 范式，扩展 pharmacist 角色（HttpOnly Cookie）
 // ════════════════════════════════════════════════════════════════
 
-const JWT_SECRET = process.env.PHARMACIST_JWT_SECRET || 'pharmacist-jwt-secret-change-me'
+const JWT_SECRET = env.PHARMACIST_JWT_SECRET
 const SESSION_COOKIE = 'pharmacist_session'
 const TOKEN_TTL = 60 * 60 * 24 * 7 // 7 天
 

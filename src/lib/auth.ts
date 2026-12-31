@@ -1,11 +1,12 @@
 import { cookies } from 'next/headers'
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
+import { env } from '@/lib/env'
 
 // 管理後台鑑權：JWT 簽名（不可偽造）+ bcrypt 密碼哈希 + 24h 短 session
 // 逆向方法論（國際頂級登錄方案）：不可偽造的 session token（簽名）+ 密碼加鹽哈希 + admin 短 session + 安全 cookie
 
-const ADMIN_JWT_SECRET = process.env.ADMIN_JWT_SECRET || 'admin-jwt-secret-change-me'
+const ADMIN_JWT_SECRET = env.ADMIN_JWT_SECRET
 const ADMIN_PASSWORD_HASH_B64 = process.env.ADMIN_PASSWORD_HASH_B64 || ''
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || ''
 const SESSION_COOKIE = 'admin_session'

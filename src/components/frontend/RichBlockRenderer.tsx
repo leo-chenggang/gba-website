@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import type { ContentBlock } from '@/lib/contentBlocks'
+import { sanitizeHtml } from '@/lib/sanitize'
 
 export type PackageRef = {
   name: string
@@ -19,7 +20,7 @@ const CALLOUT_STYLE = {
 } as const
 
 function Html({ html }: { html: string }) {
-  return <span dangerouslySetInnerHTML={{ __html: html }} />
+  return <span dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
 }
 
 function CalloutBlock({ tone, title, html }: { tone: 'info' | 'warning' | 'danger'; title?: string; html: string }) {

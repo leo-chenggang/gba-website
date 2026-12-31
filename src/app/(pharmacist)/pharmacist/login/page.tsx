@@ -75,7 +75,6 @@ export default function PharmacistLoginPage() {
               {loading ? '登录中…' : '登录'}
             </button>
           </form>
-          <p className="text-xs text-gray-400 mt-4 text-center">测试账号：pharmacist@gbals.hk / Pharm@2026</p>
         </div>
       </div>
     </div>

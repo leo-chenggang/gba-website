@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import ExcelJS from 'exceljs'
+import { withRouteHandler } from '@/lib/api-handler'
 
 // 联络信息统一导出 Excel —— 4 个联络入口各一个 sheet，集成下载
 // 逆向方法論（世界頂級 CRM/Notion 導出）：後端生成多 sheet .xlsx，前端點擊下載
@@ -12,7 +13,9 @@ const STATUS_INQ: Record<string, string> = { pending: '待聯繫', contacted: '�
 
 const fmt = (d: Date | string) => (d ? new Date(d).toLocaleString('zh-HK') : '')
 
-export async function GET() {
+export const GET = withRouteHandler({
+  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN'] },
+  handler: async () => {
   const [contacts, appointments, procurements, inquiries] = await Promise.all([
     prisma.contactMessage.findMany({ orderBy: { createdAt: 'desc' } }),
     prisma.aestheticAppointment.findMany({ orderBy: { createdAt: 'desc' } }),
@@ -106,4 +109,5 @@ export async function GET() {
       'Content-Disposition': `attachment; filename="leads-${date}.xlsx"`,
     },
   })
-}
+  },
+})
