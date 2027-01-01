@@ -52,3 +52,7 @@ next-env.d.ts
 /lib/geoip/*.mmdb
 /lib/geoip/*.mmdb.aria2
 .archive/
+
+# Playwright test artifacts
+/test-results/
+/playwright-report/
