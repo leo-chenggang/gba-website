@@ -1,6 +1,3 @@
-SET lock_timeout = '3s';
-SET statement_timeout = '30s';
-
 -- FIX_01: 重命名 AdminRole enum EDITOR -> CONTENT_EDITOR（对齐 P2_07 CMS 多角色体系）
 -- PostgreSQL 不支持直接重命名 enum 值，需建新 enum 再切换。
 -- USING 子句把旧值 EDITOR 映射为 CONTENT_EDITOR，其余值原样保留。

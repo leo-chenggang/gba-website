@@ -37,9 +37,14 @@ export default function NavbarClient({
   const { openDrawer } = useAiChat()
   const cobrand = useCoBrand()
   const searchParams = useSearchParams()
-  const previewCobrand = searchParams.get('preview_cobrand') === '1'
+  // FIX_06 遗留项A：preview_cobrand 门禁化，生产默认禁用（仅显式 NEXT_PUBLIC_ENABLE_COBRAND_PREVIEW=true 才生效）
+  const allowPreviewCobrand =
+    process.env.NODE_ENV !== 'production' ||
+    process.env.NEXT_PUBLIC_ENABLE_COBRAND_PREVIEW === 'true'
+  const previewCobrand =
+    allowPreviewCobrand && searchParams.get('preview_cobrand') === '1'
 
-  // client context 优先（验码后实时更新）→ server 端 partnerName → 测试钩子 preview_cobrand
+  // client context 优先（验码后实时更新）→ server 端 partnerName → 门禁化测试钩子
   const effectiveOrgName =
     cobrand?.coBrandEnabled && cobrand.orgName
       ? cobrand.orgName

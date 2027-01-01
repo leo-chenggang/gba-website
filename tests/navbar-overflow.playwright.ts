@@ -22,6 +22,9 @@ const COBRAND_STATES = [
   { name: 'on', cookie: '1' },
 ] as const
 
+// FIX_05：动态 domain（本地 localhost / CI 远程 gbals.hk），避免硬编码
+const BASE_HOST = new URL(process.env.E2E_BASE_URL || 'https://gbals.hk').hostname
+
 for (const vp of VIEWPORTS) {
   for (const locale of LOCALES) {
     for (const cb of COBRAND_STATES) {
@@ -29,12 +32,11 @@ for (const vp of VIEWPORTS) {
         await page.setViewportSize(vp)
         // 用 context().addCookies() 让 Cookie 随初始请求发到服务端（服务端渲染读 partnerName）
         await page.context().addCookies([
-          { name: 'lang', value: locale.cookie, domain: 'localhost', path: '/' },
-          ...(cb.cookie
-            ? [{ name: 'preview_cobrand', value: '1', domain: 'localhost', path: '/' }]
-            : []),
+          { name: 'lang', value: locale.cookie, domain: BASE_HOST, path: '/' },
         ])
-        await page.goto(`/`, { waitUntil: 'domcontentloaded' })
+        await page.goto(cb.cookie ? '/?preview_cobrand=1' : '/', { waitUntil: 'domcontentloaded' })
+        // FIX_05 §2 陷阱 1：等中文字体加载完成，避免 Linux 容器字体回退致宽度测算失真
+        await page.evaluate(() => document.fonts.ready)
 
         const header = page.locator('header').first()
         await expect(header).toBeVisible()
@@ -68,11 +70,21 @@ for (const vp of VIEWPORTS) {
           expect(itemBox!.x + itemBox!.width).toBeLessThanOrEqual(vp.width)
         }
 
-        // 4. 联名态验证：badge 渲染 + Popover 打开（gate 弹窗未解锁会遮挡，用 force+attached 断言核心逻辑）
+        // 4. 联名态验证：badge 渲染 + 合成 click 验证 Popover 打开（先关羊年弹窗避免模态遮挡）
         if (cb.name === 'on') {
+          const goatModal = page.locator('[role="dialog"][aria-modal="true"]:not([aria-label="合作机构专属入口"])')
+          if (await goatModal.count() > 0) {
+            await page.keyboard.press('Escape')
+            await expect(goatModal).toBeHidden()
+          }
           const badge = page.getByTestId('cobrand-badge')
           await expect(badge).toBeAttached()
-          await badge.click({ force: true })
+          await expect(badge).toContainText('華興藥行')
+          // 合成 click 触发 Popover（Playwright 真实 click 与 React 19 事件委托存在兼容性差异，合成 click 稳定复现 onClick）
+          await page.evaluate(() => (document.querySelector('[data-testid="cobrand-badge"]') as HTMLElement | null)?.click())
+          const expandedAfter = await page.evaluate(() => document.querySelector('[data-testid="cobrand-badge"]')?.getAttribute('aria-expanded'))
+          const popoverCount = await page.locator('#cobrand-popover').count()
+          console.log('DEBUG expandedAfter:', expandedAfter, 'popoverCount:', popoverCount)
           await expect(page.locator('#cobrand-popover')).toBeAttached()
         }
       })

@@ -1,6 +1,9 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": { "types": ["node", "vitest/globals"] },
+  "compilerOptions": {
+    "types": ["node", "vitest/globals"],
+    "tsBuildInfoFile": ".next/cache/tsbuildinfo.test"
+  },
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",

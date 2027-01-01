@@ -1,0 +1,39 @@
+name: E2E Navbar & Mobile A11y Verify
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *' # 每日 10:00 UTC+8 只读巡检线上
+
+jobs:
+  playwright-e2e:
+    runs-on: ubuntu-latest
+    # 镜像 tag 必须与 package.json 中 @playwright/test 的精确版本一致（禁止 ^ 浮动）
+    # @playwright/test 锁定 1.66.1 → 镜像 v1.66.1-noble
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+    env:
+      E2E_BASE_URL: https://gbals.hk
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # 确保 Linux 容器具备中文字体，避免中文导航宽度测算失真（FIX_05 §2 陷阱 1）
+      - name: Install CJK Fonts
+        run: apt-get update && apt-get install -y --no-install-recommends fonts-noto-cjk && fc-cache -fv
+      - name: Run 24x Navbar Overflow + Mobile UX/A11y
+        run: npx playwright test --reporter=html,github
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-evidence
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

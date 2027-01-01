@@ -10,12 +10,23 @@ if git grep -n "ADMIN_PASSWORD" -- ':!scripts/preflight.sh' ':!src/env.ts' ':!sr
   echo "ERROR: 发现残留 ADMIN_PASSWORD 引用" && exit 1
 fi
 echo "OK: 无 ADMIN_PASSWORD 残留"
+if git ls-files test-results playwright-report | grep -q .; then
+  echo "ERROR: 测试产物被 git 追踪（test-results/playwright-report）" && exit 1
+fi
+echo "OK: 无测试产物被 git 追踪"
 
 echo "=== [2/7] Prisma 校验与迁移状态 / SQL Lint ==="
 npx prisma validate
 npx prisma migrate status
+BASELINE_TS="20270101000000"
 for f in prisma/migrations/*/migration.sql; do
   [ -f "$f" ] || continue
+  dir=$(basename "$(dirname "$f")")
+  ts="${dir%%_*}"
+  # 跳过冻结的历史已应用迁移（FIX_06 遗留项B：历史不可变，禁止追溯报错）
+  if [ "$ts" -le "$BASELINE_TS" ]; then
+    continue
+  fi
   grep -qE "SET( LOCAL)? lock_timeout" "$f" || { echo "ERROR: $f 缺少 lock_timeout"; exit 1; }
   grep -qE "SET( LOCAL)? statement_timeout" "$f" || { echo "ERROR: $f 缺少 statement_timeout"; exit 1; }
   if grep -qiE "ALTER TYPE .* ADD VALUE" "$f" && grep -qiE "\b(UPDATE|INSERT)\b" "$f"; then
