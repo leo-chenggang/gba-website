@@ -91,7 +91,8 @@ export function InstitutionGateModal({
       role="dialog"
       aria-modal="true"
       aria-label="合作机构专属入口"
-      className="fixed inset-0 z-[90] flex items-end justify-center bg-gradient-to-b from-[#0F3A45]/6 via-[#0F3A45]/12 to-[#0F3A45]/20 backdrop-blur-[6px] sm:items-center"
+      className="fixed inset-0 z-[var(--z-modal-backdrop)] flex items-end justify-center bg-gradient-to-b from-[#0F3A45]/6 via-[#0F3A45]/12 to-[#0F3A45]/20 backdrop-blur-[6px] sm:items-center"
+      style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="w-[calc(100vw-24px)] max-w-[440px] rounded-[20px] border border-white/60 bg-white/90 px-7 py-6 shadow-[0_24px_64px_-16px_rgba(15,58,69,0.18)] backdrop-blur-[22px] sm:px-8 sm:py-7 sm:pt-[6vh]">
         {/* 卡顶极细金线 */}
@@ -102,9 +103,10 @@ export function InstitutionGateModal({
             type="button"
             onClick={onClose}
             aria-label="关闭"
-            className="absolute right-3 top-3 rounded-full p-1.5 text-gray-400 hover:bg-gray-100"
+            className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            style={{ right: 'max(0.5rem, env(safe-area-inset-right))' }}
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         )}
 

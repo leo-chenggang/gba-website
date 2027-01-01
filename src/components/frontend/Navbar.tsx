@@ -5,7 +5,11 @@ import { resolveSession } from '@/lib/gate/auth-server'
 import { formatCoBrandText } from '@/lib/cobrand'
 import { RIBBON_TAGLINE, type Locale } from './nav.config'
 
-export default async function Navbar() {
+export default async function Navbar({
+  searchParams,
+}: {
+  searchParams?: Promise<{ preview_cobrand?: string }>
+}) {
   const settings = await prisma.siteSettings.findFirst()
   const siteName = settings?.siteName || '港壹医 · 大湾区生命科技有限公司'
   const cookieStore = await cookies()
@@ -22,6 +26,16 @@ export default async function Navbar() {
     if (session?.coBrandEnabled && session.orgName) {
       partnerName = session.orgName
     }
+  }
+  // 测试专用：preview_cobrand cookie 模拟联名态（避免生产需要真实机构码会话）
+  if (!partnerName && cookieStore.get('preview_cobrand')?.value === '1') {
+    partnerName = '華興藥行'
+  }
+
+  // 测试钩子：?preview_cobrand=1 模拟联名态（仅供 Playwright §7 测试，生产无此参数）
+  const params = searchParams ? await searchParams : undefined
+  if (!partnerName && params?.preview_cobrand === '1') {
+    partnerName = '華興藥行'
   }
 
   const fullCoBrandText = formatCoBrandText(partnerName)

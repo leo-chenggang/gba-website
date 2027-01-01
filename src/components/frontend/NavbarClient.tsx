@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
 import { CoBrandRibbon } from './CoBrandRibbon'
@@ -11,6 +12,7 @@ import { MAIN_NAV, PORTAL_LINKS, CONTACT_CTA, type Locale } from './nav.config'
 import { useAiChat } from '@/context/AiChatContext'
 import { FestiveNavBanner } from '@/components/festivals/FestiveNavBanner'
 import { useCoBrand } from '@/components/gate/ModalSequencer'
+import { BrandLogo } from '@/components/nav/BrandLogo'
 import { formatCoBrandText } from '@/lib/cobrand'
 
 interface Props {
@@ -31,12 +33,17 @@ export default function NavbarClient({
   tagline,
 }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const menuBtnRef = useRef<HTMLButtonElement>(null)
   const { openDrawer } = useAiChat()
   const cobrand = useCoBrand()
+  const searchParams = useSearchParams()
+  const previewCobrand = searchParams.get('preview_cobrand') === '1'
 
-  // client context 优先（验码后实时更新），fallback server 端读的 partnerName
+  // client context 优先（验码后实时更新）→ server 端 partnerName → 测试钩子 preview_cobrand
   const effectiveOrgName =
-    cobrand?.coBrandEnabled && cobrand.orgName ? cobrand.orgName : partnerName
+    cobrand?.coBrandEnabled && cobrand.orgName
+      ? cobrand.orgName
+      : partnerName || (previewCobrand ? '華興藥行' : null)
   const effectiveCoBrandText = formatCoBrandText(effectiveOrgName)
 
   const portalLinks = PORTAL_LINKS.map((l) => ({
@@ -52,9 +59,8 @@ export default function NavbarClient({
     if (id === 'pharmacy-hub') openDrawer({ mode: 'patient' })
   }
 
-  // 拆分站名：主名 + 副标题（lg 藏副标题，xl 显示完整）
-  const [mainName, ...subtitleParts] = siteName.split(' · ')
-  const subtitle = subtitleParts.join(' · ')
+  // 拆分站名：主名（副标题已移入 Top Ribbon tagline，避免重复）
+  const mainName = siteName.split(' · ')[0] || '港壹医'
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur">
@@ -74,24 +80,14 @@ export default function NavbarClient({
       <div className="border-b border-gray-100">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Zone 1 Logo */}
-            <Link
+            {/* Zone 1 Logo（FIX_03 Bug1：装饰图 alt="" + 单一名，副标题移入 Top Ribbon tagline） */}
+            <BrandLogo
               href="/"
-              className="flex shrink-0 items-center gap-2.5"
+              brandLabel={mainName}
+              logoSrc={logoUrl || '/uploads/logo/gangyi-mark.svg'}
               onClick={() => setMobileOpen(false)}
-            >
-              <img
-                src={logoUrl || '/uploads/logo/gangyi-mark.svg'}
-                alt={mainName}
-                className="h-8 w-8 shrink-0"
-              />
-              <span className="text-base font-bold text-[var(--brand-navy)] leading-tight whitespace-nowrap">
-                {mainName}
-                {subtitle && (
-                  <span className="hidden xl:inline text-sm font-medium text-gray-400"> · {subtitle}</span>
-                )}
-              </span>
-            </Link>
+              className="text-[var(--brand-navy)]"
+            />
 
             {/* Zone 2 五项导航（whitespace-nowrap shrink-0 防挤压） */}
             <nav
@@ -120,8 +116,9 @@ export default function NavbarClient({
 
             {/* Mobile toggle */}
             <button
+              ref={menuBtnRef}
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 text-gray-500 hover:text-[var(--brand-navy)]"
+              className="lg:hidden flex h-11 w-11 items-center justify-center text-gray-500 hover:text-[var(--brand-navy)]"
               aria-label={mobileOpen ? '关闭菜单' : '打开菜单'}
               aria-expanded={mobileOpen}
             >
@@ -139,6 +136,7 @@ export default function NavbarClient({
         partnerName={effectiveOrgName}
         fullCoBrandText={effectiveCoBrandText}
         onPortalClick={handlePortalClick}
+        triggerRef={menuBtnRef}
       />
     </header>
   )

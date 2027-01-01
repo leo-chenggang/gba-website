@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     )
   }
 
-  // 解析請求體（email 可选：有 email 走多角色 AdminUser，无则走旧 ADMIN_PASSWORD 过渡 fallback）
+  // 解析請求體（email 必填：强制多角色 AdminUser 登录，旧单一管理员密码 fallback 已移除）
   let email = ''
   let password = ''
   let totpCode = ''

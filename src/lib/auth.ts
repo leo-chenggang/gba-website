@@ -8,8 +8,6 @@ import prisma from '@/lib/prisma'
 // 逆向方法論（國際頂級登錄方案）：不可偽造的 session token（簽名）+ 密碼加鹽哈希 + admin 短 session + 安全 cookie
 
 const ADMIN_JWT_SECRET = env.ADMIN_JWT_SECRET
-const ADMIN_PASSWORD_HASH_B64 = process.env.ADMIN_PASSWORD_HASH_B64 || ''
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || ''
 const SESSION_COOKIE = 'admin_session'
 const SESSION_TTL = '24h' // admin 後台短 session，安全優先（原 7 天過長）
 

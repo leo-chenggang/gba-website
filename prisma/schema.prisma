@@ -766,7 +766,7 @@ model AiAuditLog {
 
 // ═══ V5.0 Sprint 2 T2.1 增量 Schema（多角色 RBAC + 审计 + 版本 + 行为 + 数据中台）═══
 
-// 8. 多角色管理员账户表（替代单一 ADMIN_PASSWORD）
+// 8. 多角色管理员账户表（替代单一管理员密码）
 enum AdminRole {
   SUPER_ADMIN
   ADMIN

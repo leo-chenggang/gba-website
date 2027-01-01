@@ -34,6 +34,20 @@ const EnvSchema = z.object({
 
   SITE_URL: z.string().url().default('https://www.gbals.hk'),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
+}).superRefine((_data, ctx) => {
+  // FIX_04 §4.2：检测已废弃的 ADMIN_PASSWORD，彻底移除后才可启动
+  if (process.env.ADMIN_PASSWORD !== undefined) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: '检测到已废弃的 ADMIN_PASSWORD，请从 .env 与 pm2 彻底移除后重启',
+    })
+  }
+  if (process.env.ADMIN_PASSWORD_HASH_B64 !== undefined) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: '检测到已废弃的 ADMIN_PASSWORD_HASH_B64，请从 .env 与 pm2 彻底移除后重启',
+    })
+  }
 })
 
 export const env = EnvSchema.parse(process.env)

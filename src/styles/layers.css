@@ -1,0 +1,12 @@
+/* FIX_03 §3.3 统一 Z-Index 层级 Token —— 严禁业务组件手写 z-[999] / z-50 魔数 */
+:root {
+  --z-base: 0;
+  --z-sticky-header: 40;      /* <header> 含 CoBrandRibbon + Navbar */
+  --z-dropdown: 50;           /* 桌面端 L1 下拉菜单 */
+  --z-soft-gate: 60;          /* 非模态 Soft-Gate Bottom Sheet（无全屏遮罩） */
+  --z-drawer-backdrop: 70;    /* MobileDrawer 遮罩 */
+  --z-drawer-panel: 80;       /* MobileDrawer 面板 */
+  --z-modal-backdrop: 90;     /* Hard-Gate 模态弹窗遮罩 */
+  --z-modal-panel: 100;       /* Hard-Gate 模态弹窗内容 */
+  --z-toast: 110;             /* 全局 Toast（永不被遮挡） */
+}

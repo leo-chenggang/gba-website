@@ -8,16 +8,18 @@ import {
   type ReactNode,
 } from 'react'
 import { InstitutionGateModal } from './InstitutionGateModal'
+import { SoftGateBottomSheet } from './SoftGateBottomSheet'
 import { Cny2027PopupModal } from '@/components/festivals/Cny2027PopupModal'
 import { isCny2027Active } from '@/lib/config/festivals'
 
 // ════════════════════════════════════════════════════════════════
-// P3_02 全局弹窗时序状态机：activeModal 只允许 'none' | 'gate' | 'goat_blessing'
-// 铁律：严禁 gate 与 goat 双弹窗并存。
-// 时序（2026-12-31 调整）：羊年弹窗优先启动（P2_01 首页短动画）——
-//   首次访问无论是否已验码，只要时间窗内 + 24h 频控允许，先弹 5.5s 羊年祝福，
-//   羊年弹窗关闭后：未验码 → 机构码准入 gate；已验码 → 直接进入首页。
+// FIX_03 §3.2/§3.4 双模门禁 + 单活浮层状态机
+//   GateMode：'soft'（公开页非模态 Bottom Sheet，汉堡原生可点）
+//             'hard'（受限路由模态弹窗，44×44 关闭按钮）
+//   羊年弹窗优先级最高（时间窗内先弹），关闭后未验码再接 gate
 // ════════════════════════════════════════════════════════════════
+
+export type GateMode = 'soft' | 'hard'
 
 interface CoBrandState {
   orgName: string
@@ -42,30 +44,33 @@ export function ModalSequencer({
   initialUnlocked,
   initialOrg,
   officialPhone,
+  gateMode = 'soft',
   children,
 }: {
   initialUnlocked: boolean
   initialOrg: CoBrandState | null
   officialPhone: string
+  gateMode?: GateMode
   children: ReactNode
 }) {
   const [modal, setModal] = useState<Modal>('none')
   const [org, setOrg] = useState<CoBrandState | null>(initialOrg)
-  // 羊年弹窗关闭后是否需要接 gate（未验码时）
   const [needGateAfterGoat, setNeedGateAfterGoat] = useState(false)
+  // Soft-Gate 收起后本次会话不再弹（避免反复打扰）；Hard-Gate 不适用（受限路由必须验码）
+  const [softGateDismissed, setSoftGateDismissed] = useState(false)
 
-  // 首次挂载：羊年弹窗优先启动（时间窗 + 24h 频控）
+  // 首次挂载：羊年弹窗优先启动，关闭后未验码接 gate
   useEffect(() => {
     if (canShowGoat()) {
       setNeedGateAfterGoat(!initialUnlocked)
       setModal('goat_blessing')
-    } else if (!initialUnlocked) {
-      // 频控已弹过（24h 内），未验码 → 直接 gate
+    } else if (!initialUnlocked && !(gateMode === 'soft' && softGateDismissed)) {
       setModal('gate')
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialUnlocked])
 
-  // 节日导航徽章点击重播羊年祝福（跨组件事件）
+  // 节日导航徽章点击重播羊年祝福
   useEffect(() => {
     const onReplay = () => {
       if (isCny2027Active()) setModal('goat_blessing')
@@ -74,7 +79,6 @@ export function ModalSequencer({
     return () => window.removeEventListener('gba:replay-cny', onReplay)
   }, [])
 
-  // 羊年弹窗关闭回调：未验码 → 接 gate；已验码 → 进入首页
   function handleGoatClose() {
     if (needGateAfterGoat) {
       setNeedGateAfterGoat(false)
@@ -82,6 +86,11 @@ export function ModalSequencer({
     } else {
       setModal('none')
     }
+  }
+
+  function dismissSoftGate() {
+    setSoftGateDismissed(true)
+    setModal('none')
   }
 
   function handleUnlock(payload: {
@@ -95,15 +104,27 @@ export function ModalSequencer({
       coBrandEnabled: payload.coBrandEnabled,
     })
     setNeedGateAfterGoat(false)
+    setSoftGateDismissed(true)
     setModal('none')
   }
 
   return (
     <CoBrandContext.Provider value={org}>
       {children}
-      {modal === 'gate' && (
-        <InstitutionGateModal officialPhone={officialPhone} onUnlock={handleUnlock} />
-      )}
+      {modal === 'gate' &&
+        (gateMode === 'hard' ? (
+          <InstitutionGateModal
+            officialPhone={officialPhone}
+            onUnlock={handleUnlock}
+            onClose={dismissSoftGate}
+          />
+        ) : (
+          <SoftGateBottomSheet
+            officialPhone={officialPhone}
+            onUnlock={handleUnlock}
+            onDismiss={dismissSoftGate}
+          />
+        ))}
       {modal === 'goat_blessing' && (
         <Cny2027PopupModal initialActive onClose={handleGoatClose} />
       )}
