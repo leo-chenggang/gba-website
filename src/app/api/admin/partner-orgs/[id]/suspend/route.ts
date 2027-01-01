@@ -6,7 +6,7 @@ import { suspendOrg } from '@/lib/gate/partner-admin'
 const BodySchema = z.object({ status: z.enum(['SUSPENDED', 'TERMINATED']) }).strict()
 
 export const POST = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN'] },
+  auth: { mode: 'admin', permission: 'partner_org:suspend' },
   bodySchema: BodySchema,
   handler: async ({ body, params, auth }) => {
     await suspendOrg(params.id, body.status, auth.actorId)

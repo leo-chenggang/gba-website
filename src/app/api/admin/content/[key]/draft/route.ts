@@ -17,7 +17,7 @@ const DraftBodySchema = z
   .strict()
 
 export const PUT = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN', 'EDITOR'] },
+  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN', 'CONTENT_EDITOR'] },
   bodySchema: DraftBodySchema,
   handler: async ({ params, auth, body }) => {
     const key = params.key

@@ -6,7 +6,7 @@ import { rotateCode } from '@/lib/gate/partner-admin'
 const BodySchema = z.object({ mode: z.enum(['immediate', 'grace72h']) }).strict()
 
 export const POST = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN'] },
+  auth: { mode: 'admin', permission: 'partner_code:rotate' },
   bodySchema: BodySchema,
   handler: async ({ body, params, auth }) => {
     const rotated = await rotateCode(params.id, body.mode, auth.actorId)

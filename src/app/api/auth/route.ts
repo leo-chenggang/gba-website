@@ -1,8 +1,6 @@
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import {
-  validatePassword,
-  signAdminToken,
   validateAdminUser,
   signAdminUserToken,
   SESSION_COOKIE,
@@ -63,40 +61,32 @@ export async function POST(request: Request) {
 
   const cookieStore = await cookies()
 
-  // 多角色 AdminUser 登录（email 存在时）
-  if (email) {
-    const result = await validateAdminUser(email, password)
-    if (!result.ok || !result.user) {
-      recordLoginFailure(ip)
-      // 通用錯誤訊息：不暴露「账号是否存在/密码是否正確/是否被禁用」（防枚舉）
-      return NextResponse.json({ error: '登录失败，请检查账号和密码' }, { status: 401 })
-    }
-    // TOTP 二次验证（01 §二）：启用 2FA 时，密码通过后还需验证动态码
-    if (result.user.totpEnabled) {
-      if (!totpCode) {
-        return NextResponse.json({ needTotp: true })
-      }
-      if (!result.user.totpSecretEnc || !verifyTotp(decrypt(result.user.totpSecretEnc), totpCode)) {
-        recordLoginFailure(ip)
-        return NextResponse.json({ error: '动态验证码错误' }, { status: 401 })
-      }
-    }
-    clearLoginFailures(ip)
-    const token = signAdminUserToken(result.user)
-    cookieStore.set(SESSION_COOKIE, token, COOKIE_OPTS)
-    return NextResponse.json({ success: true, role: result.user.role, displayName: undefined })
-  }
-
-  // 旧单一 ADMIN_PASSWORD 登录（过渡期 fallback，单一 ADMIN 角色）
-  if (!validatePassword(password)) {
+  // 强制多角色 AdminUser 登录（FIX_01 Phase 2：废除无邮箱旧 fallback，Fail-Closed）
+  if (!email) {
     recordLoginFailure(ip)
-    return NextResponse.json({ error: '登录失败，请检查密码' }, { status: 401 })
+    return NextResponse.json({ error: '登录失败，请检查账号和密码' }, { status: 401 })
   }
 
+  const result = await validateAdminUser(email, password)
+  if (!result.ok || !result.user) {
+    recordLoginFailure(ip)
+    // 通用錯誤訊息：不暴露「账号是否存在/密码是否正確/是否被禁用」（防枚舉）
+    return NextResponse.json({ error: '登录失败，请检查账号和密码' }, { status: 401 })
+  }
+  // TOTP 二次验证（01 §二）：启用 2FA 时，密码通过后还需验证动态码
+  if (result.user.totpEnabled) {
+    if (!totpCode) {
+      return NextResponse.json({ needTotp: true })
+    }
+    if (!result.user.totpSecretEnc || !verifyTotp(decrypt(result.user.totpSecretEnc), totpCode)) {
+      recordLoginFailure(ip)
+      return NextResponse.json({ error: '动态验证码错误' }, { status: 401 })
+    }
+  }
   clearLoginFailures(ip)
-  const token = signAdminToken()
+  const token = signAdminUserToken(result.user)
   cookieStore.set(SESSION_COOKIE, token, COOKIE_OPTS)
-  return NextResponse.json({ success: true, role: 'ADMIN' })
+  return NextResponse.json({ success: true, role: result.user.role, displayName: undefined })
 }
 
 export async function DELETE() {

@@ -26,20 +26,6 @@ export async function checkAuth() {
   }
 }
 
-// 密碼校驗：優先 bcrypt 哈希比較（base64 存儲，避免 .env 的 $ 被 dotenv-expand 展開），無 hash 時 fallback 明文（過渡期，生產必設 hash）
-export function validatePassword(password: string) {
-  if (ADMIN_PASSWORD_HASH_B64) {
-    const hash = Buffer.from(ADMIN_PASSWORD_HASH_B64, 'base64').toString('utf8')
-    return bcrypt.compareSync(password, hash)
-  }
-  return password === ADMIN_PASSWORD
-}
-
-// 簽發管理員 JWT
-export function signAdminToken(): string {
-  return jwt.sign({ mode: 'admin' }, ADMIN_JWT_SECRET, { expiresIn: SESSION_TTL })
-}
-
 // ═══ V5.0 T2.2 多角色 AdminUser 会话（tokenVersion 踢下线）═══
 export interface AdminSession {
   id: string
@@ -61,11 +47,9 @@ export async function getAdminSession(): Promise<AdminSession | null> {
       tokenVersion?: number
       mode?: string
     }
-    // 兼容旧单一 ADMIN_PASSWORD 登录（无 id，mode='admin' 或 role='admin'）
-    if ((payload.mode === 'admin' || payload.role === 'admin') && !payload.id) {
-      return { id: 'admin', email: 'admin', role: 'ADMIN', tokenVersion: 0 }
-    }
+    // Fail-Closed（FIX_01）：任何缺失 id / role / tokenVersion 的令牌直接拒绝，不再硬编码 ADMIN
     if (!payload.id) return null
+    if (!payload.role) return null
     // 查 AdminUser 表校验 isActive + tokenVersion（踢下线核心）
     const user = await prisma.adminUser.findUnique({ where: { id: payload.id } })
     if (!user || !user.isActive || user.tokenVersion !== (payload.tokenVersion ?? 0)) {

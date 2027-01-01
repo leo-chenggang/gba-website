@@ -3,7 +3,7 @@ import { withRouteHandler } from '@/lib/api-handler'
 import { listDevices } from '@/lib/gate/partner-admin'
 
 export const GET = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN'] },
+  auth: { mode: 'admin', permission: 'device:read' },
   handler: async ({ params }) => {
     const devices = await listDevices(params.id)
     // 脱敏：仅返回 deviceKeyHash 前 8 位，不含任何患者隐私/处方明细

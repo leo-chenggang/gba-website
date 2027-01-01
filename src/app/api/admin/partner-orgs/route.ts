@@ -22,8 +22,8 @@ const CreateSchema = z.object({
 
 // GET /api/admin/partner-orgs → 机构组织列表
 export const GET = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN'] },
-  handler: async () => {
+  auth: { mode: 'admin', permission: 'partner_org:read' },
+  handler: async ({ query }) => {
     const orgs = await listOrgs()
     return { orgs }
   },
@@ -31,7 +31,7 @@ export const GET = withRouteHandler({
 
 // POST /api/admin/partner-orgs → 创建机构组织
 export const POST = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN'] },
+  auth: { mode: 'admin', permission: 'partner_org:create' },
   bodySchema: CreateSchema,
   handler: async ({ body, auth }) => {
     const org = await createOrg(body, auth.actorId)

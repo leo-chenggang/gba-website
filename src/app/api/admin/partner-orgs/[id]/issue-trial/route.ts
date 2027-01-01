@@ -6,7 +6,7 @@ import { issueTrialCode } from '@/lib/gate/partner-admin'
 const BodySchema = z.object({ ttlHours: z.union([z.literal(24), z.literal(72), z.literal(168)]) }).strict()
 
 export const POST = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN'] },
+  auth: { mode: 'admin', permission: 'partner_code:issue_trial' },
   bodySchema: BodySchema,
   handler: async ({ body, params, auth }) => {
     const issued = await issueTrialCode(params.id, body.ttlHours, auth.actorId)

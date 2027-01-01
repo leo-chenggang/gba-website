@@ -10,10 +10,11 @@ import {
   requirePartner,
   requirePharmacist,
 } from './auth/guards'
+import type { Permission } from './auth/permissions'
 
 export type AuthPolicy =
   | { mode: 'public' }
-  | { mode: 'admin'; roles?: AdminRole[] }
+  | { mode: 'admin'; roles?: AdminRole[]; permission?: Permission | readonly Permission[] }
   | { mode: 'pharmacist'; roles?: Array<'PHARMACIST' | 'LEAD_PHARMACIST'> }
   | { mode: 'partner' }
   | { mode: 'cron' }
@@ -55,7 +56,10 @@ export function withRouteHandler<TBody = unknown, TQuery = unknown>(
     try {
       // 1. 鉴权
       if (policy.mode === 'admin') {
-        auth = await requireAdmin(req, policy.roles)
+        auth = await requireAdmin(req, {
+          roles: policy.roles,
+          permission: policy.permission,
+        })
       } else if (policy.mode === 'pharmacist') {
         auth = await requirePharmacist(req, policy.roles)
       } else if (policy.mode === 'partner') {

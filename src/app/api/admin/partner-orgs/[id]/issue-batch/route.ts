@@ -6,7 +6,7 @@ import { issueBatchCodes } from '@/lib/gate/partner-admin'
 const BodySchema = z.object({ count: z.number().int().min(1).max(500) }).strict()
 
 export const POST = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN'] },
+  auth: { mode: 'admin', permission: 'partner_code:issue_batch' },
   bodySchema: BodySchema,
   handler: async ({ body, params, auth }) => {
     const codes = await issueBatchCodes(params.id, body.count, auth.actorId)

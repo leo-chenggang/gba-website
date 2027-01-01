@@ -13,7 +13,7 @@ const ListQuerySchema = z
   .strict()
 
 export const GET = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN', 'EDITOR', 'AUDITOR'] },
+  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN', 'CONTENT_EDITOR', 'AUDITOR'] },
   querySchema: ListQuerySchema,
   handler: async ({ query }) => {
     const where: Record<string, unknown> = {}

@@ -770,7 +770,7 @@ model AiAuditLog {
 enum AdminRole {
   SUPER_ADMIN
   ADMIN
-  EDITOR
+  CONTENT_EDITOR
   AUDITOR
 }
 
@@ -779,7 +779,7 @@ model AdminUser {
   email          String    @unique
   displayName    String
   passwordHash   String    // bcrypt cost 12
-  role           AdminRole @default(EDITOR)
+  role           AdminRole @default(CONTENT_EDITOR)
   isActive       Boolean   @default(true)
   tokenVersion   Int       @default(0) // 改密/禁用/踢下线时 +1，旧 JWT 立即失效
   totpEnabled    Boolean   @default(false)

@@ -58,22 +58,27 @@ export default function LoginPage() {
 
         {/* 表单 */}
         <form onSubmit={handleSubmit} className="space-y-4">
+          <p className="text-xs text-gray-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-relaxed">
+            安全升级通知：后台已启用独立邮箱账号登录，请使用您的管理员邮箱登录。如尚未开通账号，请联系超级管理员。
+          </p>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              邮箱（可选，多角色账号登录）
+              管理员邮箱 <span className="text-red-500">*</span>
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@gbals.hk"
+              required
+              autoComplete="username"
               className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent"
             />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              管理员密码
+              密码
             </label>
             <div className="relative">
               <input
@@ -82,6 +87,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="请输入密码"
                 required
+                autoComplete="current-password"
                 className="w-full px-4 py-2.5 pr-10 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent"
               />
               <button

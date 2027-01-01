@@ -21,7 +21,7 @@ const UpdateSchema = z.object({
 
 // GET /api/admin/partner-orgs/[id] → 机构详情（含码列表）
 export const GET = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN'] },
+  auth: { mode: 'admin', permission: 'partner_org:read' },
   handler: async ({ params }) => {
     const org = await prisma.partnerOrganization.findUnique({
       where: { id: params.id },
@@ -37,7 +37,7 @@ export const GET = withRouteHandler({
 
 // PUT /api/admin/partner-orgs/[id] → 更新机构
 export const PUT = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN'] },
+  auth: { mode: 'admin', permission: 'partner_org:update' },
   bodySchema: UpdateSchema,
   handler: async ({ body, params }) => {
     await updateOrg(params.id, body)
@@ -47,7 +47,7 @@ export const PUT = withRouteHandler({
 
 // DELETE /api/admin/partner-orgs/[id] → 删除机构（级联删码/会话）
 export const DELETE = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN'] },
+  auth: { mode: 'admin', permission: 'partner_org:delete' },
   handler: async ({ params, auth }) => {
     await deleteOrg(params.id, auth.actorId)
     return { ok: true }

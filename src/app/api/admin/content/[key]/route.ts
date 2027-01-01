@@ -5,7 +5,7 @@ import { SITE_CONTENT_DEFAULTS } from '@/lib/content/defaults'
 import { toPlaceholderArray } from '@/lib/content/validators'
 
 export const GET = withRouteHandler({
-  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN', 'EDITOR', 'AUDITOR'] },
+  auth: { mode: 'admin', roles: ['SUPER_ADMIN', 'ADMIN', 'CONTENT_EDITOR', 'AUDITOR'] },
   handler: async ({ params }) => {
     const key = params.key
     const block = await prisma.siteContentBlock.findUnique({ where: { key } })
